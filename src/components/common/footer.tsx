@@ -21,8 +21,8 @@ const Footer = () => {
 
   return (
     <footer className="mt-auto bg-60-dark pb-24 text-60-light md:pb-0">
-      <div className="mx-auto grid max-w-site gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-        <div className="flex flex-col gap-3">
+      <div className="mx-auto grid max-w-site gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:px-8 xl:grid-cols-12">
+        <div className="flex flex-col gap-3 xl:col-span-3">
           <Link
             className="w-fit font-serif text-2xl font-semibold transition-colors hover:text-10"
             href="/"
@@ -50,7 +50,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 xl:col-span-4">
           <h2 className="text-sm font-medium uppercase tracking-widest text-60">
             Get in touch
           </h2>
@@ -67,7 +67,7 @@ const Footer = () => {
             ))}
             <li>
               <a
-                className="inline-flex min-h-11 items-center break-all hover:text-10"
+                className="inline-flex min-h-11 items-center break-words hover:text-10"
                 href={`mailto:${contact.email}`}
               >
                 {contact.email}
@@ -91,7 +91,7 @@ const Footer = () => {
 
         <nav
           aria-label="Catalogue categories"
-          className="flex flex-col gap-3 sm:col-span-2 lg:col-span-1"
+          className="flex flex-col gap-3 xl:col-span-3"
         >
           <h2 className="text-sm font-medium uppercase tracking-widest text-60">
             Categories
@@ -110,7 +110,7 @@ const Footer = () => {
           </ul>
         </nav>
 
-        <nav aria-label="Footer" className="flex flex-col gap-3">
+        <nav aria-label="Footer" className="flex flex-col gap-3 xl:col-span-2">
           <h2 className="text-sm font-medium uppercase tracking-widest text-60">
             Pages
           </h2>

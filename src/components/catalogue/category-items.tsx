@@ -137,10 +137,12 @@ const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
               <h1 className="font-serif text-4xl font-semibold sm:text-5xl">
                 {title} designs
               </h1>
-              <p className="text-30-light">
-                {items.length === 1 ? '1 design' : `${items.length} designs`},
-                each made to measure
-              </p>
+              {items.length > 0 && (
+                <p className="text-30-light">
+                  {items.length === 1 ? '1 design' : `${items.length} designs`},
+                  each made to measure
+                </p>
+              )}
             </div>
             {items.length > 0 && (
               <Search search={search} setSearch={setSearch} title={title} />
