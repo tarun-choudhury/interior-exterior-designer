@@ -1,36 +1,47 @@
 import Link from 'next/link'
 
+import jsonData from '@/assets/json/links.json'
+import ArrowRightIcon from '@/assets/svg/arrow-right-icon'
+import Option from '@/components/catalogue/option'
+
 const WhatDoWeDo = () => {
+  const links = jsonData.links
+  const featured = ['kitchen', 'living-room', 'bed-room', 'dressing-room']
+
   return (
-    <div className="flex w-full flex-col justify-center gap-10 px-4 py-20 text-30-light lg:gap-10">
-      <h2 className="font-italic ml-10 text-4xl text-60-dark md:ml-12 md:text-5xl lg:ml-20 lg:text-6xl xl:ml-24">
-        What do we do?
-      </h2>
-      <p className="md:text-lg lg:text-xl xl:text-2xl">
-        We build <span className="text-30">on demand</span> plywood or wooden
-        furniture and other room furnishings, painting jobs, renovations, etc.
-      </p>
-      <p className="md:text-lg lg:text-xl xl:text-2xl">
-        For <span className="text-30">more details</span>, visit our{' '}
-        <Link
-          className="text-60-dark underline underline-offset-8 transition-all hover:text-30"
-          href="/contact-us"
+    <section
+      aria-labelledby="services-title"
+      className="mx-auto max-w-site px-4 py-16 sm:px-6 lg:px-8"
+    >
+      <div className="mb-8 flex flex-col gap-2">
+        <h2
+          className="font-serif text-3xl font-semibold sm:text-4xl"
+          id="services-title"
         >
-          Contact Us
-        </Link>{' '}
-        page.
-      </p>
-      <p className="md:text-lg lg:text-xl xl:text-2xl">
-        To explore our <span className="text-30">past works</span>, visit our{' '}
-        <Link
-          className="text-60-dark underline underline-offset-8 transition-all hover:text-30"
-          href="/catalogue"
-        >
-          Catalogue
-        </Link>{' '}
-        page.
-      </p>
-    </div>
+          What we make
+        </h2>
+        <p className="max-w-2xl text-30-light">
+          On demand plywood and wooden furniture for every room, plus false
+          ceilings, door panelling, louvers, painting and full renovations.
+        </p>
+      </div>
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+        {links
+          .filter((i) => featured.includes(i.href))
+          .map((i) => (
+            <li key={i.index}>
+              <Option categoryName={i.title} heading="h3" link={i.href} />
+            </li>
+          ))}
+      </ul>
+      <Link
+        className="mt-8 inline-flex min-h-12 items-center gap-2 font-medium text-30 underline underline-offset-4 hover:text-30-dark"
+        href="/catalogue"
+      >
+        See all {links.length} categories
+        <ArrowRightIcon className="size-4" />
+      </Link>
+    </section>
   )
 }
 
