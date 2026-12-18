@@ -55,14 +55,35 @@ you push.
 
 Copy `.env.example` to `.env.local`. Every variable the code reads:
 
-| Variable           | Used for                                                                                        |
-| ------------------ | ----------------------------------------------------------------------------------------------- |
-| `MONGO_URI`        | MongoDB connection string                                                                       |
-| `EMAIL`            | Admin login email, and the SendGrid sender and recipient for orders (must be a verified sender) |
-| `PASSWORD`         | Admin login password                                                                            |
-| `TOKEN_SECRET`     | Secret that signs the admin login token                                                         |
-| `SENDGRID_API_KEY` | SendGrid API key with Mail Send access                                                          |
-| `CLOUDINARY_URL`   | `cloudinary://api_key:api_secret@cloud_name`, read by the Cloudinary SDK to sign uploads        |
+| Variable               | Used for                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| `MONGO_URI`            | MongoDB connection string                                                                              |
+| `EMAIL`                | Admin login email, and the SendGrid sender and recipient for orders (must be a verified sender)        |
+| `PASSWORD`             | Admin login password                                                                                   |
+| `TOKEN_SECRET`         | Secret that signs the admin login token                                                                |
+| `SENDGRID_API_KEY`     | SendGrid API key with Mail Send access                                                                 |
+| `CLOUDINARY_URL`       | `cloudinary://api_key:api_secret@cloud_name`, read by the Cloudinary SDK to sign uploads               |
+| `NEXT_PUBLIC_SITE_URL` | The real domain, for canonical URLs, the sitemap and share links. Leave unset until the domain is live |
+
+## Deploying to Vercel
+
+1. Import the repository in Vercel. It detects Next.js, so the default build
+   settings work.
+2. Under Settings → Environment Variables add `MONGO_URI`, `EMAIL`,
+   `PASSWORD`, `TOKEN_SECRET`, `SENDGRID_API_KEY` and `CLOUDINARY_URL`.
+   Don't add `NEXT_PUBLIC_SITE_URL` yet.
+3. Deploy and test on the `*.vercel.app` address. Without
+   `NEXT_PUBLIC_SITE_URL` the site uses Vercel's production URL for canonical
+   and share links, marks every page `noindex` and serves a `robots.txt` that
+   blocks all crawlers, so search engines stay away from the test address.
+4. Once the domain is connected in Vercel, set `NEXT_PUBLIC_SITE_URL` to it
+   (for example `https://interior-designers.in`) and redeploy. The value is
+   built into the pages, so it only takes effect after a new deployment. The
+   site is then indexable and `robots.txt` lists the sitemap.
+
+Keep "Automatically expose System Environment Variables" on in the project
+settings, since `src/helpers/site.ts` reads `NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`
+and `VERCEL_URL`.
 
 ## Migrations
 

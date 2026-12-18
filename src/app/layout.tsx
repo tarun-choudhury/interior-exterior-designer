@@ -5,7 +5,13 @@ import { Toaster } from 'react-hot-toast'
 import Footer from '@/common/footer'
 import Nav from '@/common/nav'
 import WhatsappButton from '@/common/whatsapp-button'
-import { description, openGraph, siteName, siteUrl } from '@/helpers/site'
+import {
+  description,
+  openGraph,
+  robots,
+  siteName,
+  siteUrl
+} from '@/helpers/site'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -26,6 +32,7 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: siteName,
+  robots,
   openGraph: {
     ...openGraph,
     title: siteName,
