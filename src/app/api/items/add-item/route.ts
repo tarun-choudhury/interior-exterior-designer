@@ -6,8 +6,6 @@ import uploadImg from '@/helpers/upload-img'
 import Category from '@/models/category'
 import Item from '@/models/item'
 
-connect()
-
 const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
 const maxImageSize = 10 * 1024 * 1024 // 10 MB
 
@@ -42,6 +40,8 @@ export async function POST(request: NextRequest) {
         message: 'Image must be 10 MB or smaller',
         success: false
       })
+
+    await connect()
 
     const data = await uploadImg({ file: image, folder: 'items' })
 

@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { useState } from 'react'
+import { use, useState } from 'react'
 import { toast } from 'react-hot-toast'
 
 import jsonData from '@/assets/json/links.json'
@@ -16,14 +16,14 @@ import useGetItemsByCat from '@/hooks/use-get-items-by-category'
 import useSendEmail from '@/hooks/use-send-email'
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 const Page = ({ params }: PageProps) => {
   const links = jsonData.links
-  const { id } = params
+  const { id } = use(params)
   const { loading, items } = useGetItemsByCat(id)
   const { loading: emailLoading, sendEmail } = useSendEmail()
   const [search, setSearch] = useState('')

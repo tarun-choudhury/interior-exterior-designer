@@ -23,7 +23,7 @@ const AddItem = () => {
   })
   const textAreaRef = useRef<HTMLTextAreaElement>(null)
   const { loading, addItem } = useAddItem()
-  useAutosizeTextArea(textAreaRef.current, inputs.desc)
+  useAutosizeTextArea(textAreaRef, inputs.desc)
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()

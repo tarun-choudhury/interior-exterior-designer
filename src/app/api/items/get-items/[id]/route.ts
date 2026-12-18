@@ -3,11 +3,17 @@ import { NextRequest, NextResponse } from 'next/server'
 import connect from '@/db/db-config'
 import Item from '@/models/item'
 
-connect()
+interface RouteProps {
+  params: Promise<{
+    id: string
+  }>
+}
 
-export async function GET(request: NextRequest) {
+export async function GET(request: NextRequest, { params }: RouteProps) {
   try {
-    const id = request.url.split('/').pop()
+    const { id } = await params
+
+    await connect()
 
     const items = await Item.find({ category: id })
 
