@@ -1,31 +1,35 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
-export function middleware(request: NextRequest) {
+import { verifyToken } from '@/helpers/token'
+
+export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname
 
   const isProtectedPath = path === '/create-items' || path === '/delete-items'
+  const isAdminApi = path.startsWith('/api/items/') && request.method !== 'GET'
 
-  const token = request.cookies.get('token')?.value || ''
+  const token = request.cookies.get('token')?.value
+  const loggedIn = await verifyToken(token)
 
-  if (isProtectedPath && !token) {
-    return NextResponse.redirect(new URL('/', request.nextUrl))
+  if (isAdminApi && !loggedIn)
+    return NextResponse.json(
+      { message: 'Unauthorized', success: false },
+      { status: 401 }
+    )
+
+  if (isProtectedPath && !loggedIn) {
+    const response = NextResponse.redirect(new URL('/', request.nextUrl))
+    // Clear a forged or expired token
+    if (token) response.cookies.delete('token')
+    return response
   }
 
-  if (!isProtectedPath && token) {
+  if (path === '/login' && loggedIn)
     return NextResponse.redirect(new URL('/create-items', request.nextUrl))
-  }
 }
 
 // See "Matching Paths" below to learn more
 export const config = {
-  matcher: [
-    '/',
-    '/catalogue/:path*',
-    '/know-about-us',
-    '/contact-us',
-    '/login',
-    '/create-items',
-    '/delete-items'
-  ]
+  matcher: ['/login', '/create-items', '/delete-items', '/api/items/:path*']
 }

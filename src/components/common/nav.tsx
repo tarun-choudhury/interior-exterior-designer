@@ -1,31 +1,17 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import HamburgerMenu from '@/assets/svg/hamburger-menu'
+import useGetSession from '@/hooks/use-get-session'
 import useLogout from '@/hooks/use-logout'
-import clientToken from '@/utils/get-client-token'
 
 import Button from './button'
 
 const Nav = () => {
   const [open, setOpen] = useState(false)
   const { loading, logout } = useLogout()
-  const [token, setToken] = useState<string | null>(null)
-
-  useEffect(() => {
-    // Set the initial token value
-    setToken(clientToken())
-
-    // Listen for changes in the token
-    const handleTokenChange = () => {
-      setToken(clientToken())
-    }
-
-    const interval = setInterval(handleTokenChange, 1000)
-
-    return () => clearInterval(interval)
-  }, [])
+  const { loggedIn } = useGetSession()
 
   const handleSubmit = async () => {
     await logout()
@@ -60,7 +46,7 @@ const Nav = () => {
           <div
             className={`dropdown-list ${!open && 'hidden'} right-4 top-14 space-y-4 rounded-none bg-60-light p-4 shadow`}
           >
-            {token ? (
+            {loggedIn ? (
               <div className="">
                 <Link
                   className="dropdown-item rounded-none transition-all hover:bg-60 focus:bg-60 focus:text-30 focus:ring-0 active:outline active:outline-1 active:outline-30 sm:text-sm"
@@ -110,7 +96,7 @@ const Nav = () => {
         </div>
 
         <div className="hidden lg:block">
-          {token ? (
+          {loggedIn ? (
             <div className="flex items-center gap-10">
               <Link
                 className="text-lg transition-all hover:text-30"

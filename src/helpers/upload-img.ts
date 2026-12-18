@@ -1,3 +1,5 @@
+import type { UploadApiResponse } from 'cloudinary'
+
 import cloudinary from '@/lib/cloudinary'
 
 interface Input {
@@ -9,17 +11,15 @@ const uploadImg = async ({ file, folder }: Input) => {
   const buffer = await file.arrayBuffer()
   const bytes = Buffer.from(buffer)
 
-  const response = await new Promise((resolve) => {
+  const response = await new Promise<UploadApiResponse>((resolve, reject) => {
     cloudinary.uploader
       .upload_stream(
         {
-          resource_type: 'auto',
+          resource_type: 'image',
           folder
         },
         (error, result) => {
-          if (error) {
-            return 'Image upload failed'
-          }
+          if (error || !result) return reject(new Error('Image upload failed'))
           return resolve(result)
         }
       )
