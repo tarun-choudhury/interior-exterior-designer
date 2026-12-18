@@ -9,25 +9,27 @@ interface ErrorProps {
 
 const CategoryError = ({ retry }: ErrorProps) => {
   return (
-    <div className="flex h-96 min-h-80 w-full flex-col items-center justify-center gap-10 p-10 text-center md:h-[calc(100vh-30rem)] lg:h-[calc(100vh-38rem)] xl:h-[calc(100vh-26rem)] xl:gap-6">
-      <h1 className="xl:text-3xl">Couldn&apos;t load the items</h1>
-      <p className="text-xs xl:text-xl">
-        Something went wrong on our side, please try again in a moment...
+    <div className="mx-auto flex max-w-xl flex-col items-start gap-5 px-4 py-20 sm:px-6">
+      <h1 className="font-serif text-4xl font-semibold">
+        We couldn&apos;t load these designs
+      </h1>
+      <p className="text-lg text-30-light">
+        Something went wrong on our side. Please try again in a moment.
       </p>
       <Button
         loading={false}
         onclick={() => {
           retry()
         }}
-        text="Try Again"
+        text="Try again"
         type="button"
         width={12}
       />
       <Link
-        className="animate-pulse text-30 underline underline-offset-8"
+        className="min-h-11 text-30 underline underline-offset-4 hover:text-30-dark"
         href="/catalogue"
       >
-        Return to Catalogue
+        Back to the catalogue
       </Link>
     </div>
   )

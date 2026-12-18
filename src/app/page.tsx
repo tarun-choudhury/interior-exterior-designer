@@ -1,11 +1,11 @@
-import { type EmblaOptionsType } from 'embla-carousel'
 import type { Metadata } from 'next'
 
+import ProcessSteps from '@/common/process-steps'
 import CallToAction from '@/components/home/call-to-action'
-import Catchphrase from '@/components/home/catchphrase'
-import CustomerBrands from '@/components/home/customer-brands'
-import EmblaCarousel from '@/components/home/hero-carousel'
+import Hero from '@/components/home/hero'
+import TrustStrip from '@/components/home/trust-strip'
 import WhatDoWeDo from '@/components/home/what-do-we-do'
+import WorkCarousel from '@/components/home/work-carousel'
 import { description, siteName, siteUrl } from '@/helpers/site'
 
 export const metadata: Metadata = {
@@ -35,25 +35,37 @@ const jsonLd = {
 }
 
 const Home = () => {
-  const options: EmblaOptionsType = { dragFree: true, loop: true }
-  const slideCount = 12
-  const slides = Array.from(Array(slideCount).keys())
   return (
-    <main className="mb-10 min-h-screen">
+    <div>
       <script
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')
         }}
         type="application/ld+json"
       />
-      <EmblaCarousel options={options} slides={slides} />
-      <div className="flex flex-col items-center justify-between gap-10 p-4 pt-0 sm:gap-20 sm:p-10 md:p-20 md:pt-0">
-        <Catchphrase />
-        <CustomerBrands />
-        <WhatDoWeDo />
+      <Hero />
+      <TrustStrip />
+      <WorkCarousel />
+      <WhatDoWeDo />
+      {/* TODO testimonials: add real customer quotes here once the business shares them, never made-up ones */}
+      <section
+        aria-labelledby="process-title"
+        className="border-t border-60 bg-white"
+      >
+        <div className="mx-auto max-w-site px-4 py-16 sm:px-6 lg:px-8">
+          <h2
+            className="mb-10 font-serif text-3xl font-semibold sm:text-4xl"
+            id="process-title"
+          >
+            How we work
+          </h2>
+          <ProcessSteps />
+        </div>
+      </section>
+      <div className="pt-16">
         <CallToAction />
       </div>
-    </main>
+    </div>
   )
 }
 

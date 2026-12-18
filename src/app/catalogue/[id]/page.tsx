@@ -47,7 +47,7 @@ const Page = async ({ params }: PageProps) => {
 
   const items = await getItemsByCat(id)
 
-  return <CategoryItems items={items} title={link.title} />
+  return <CategoryItems category={id} items={items} title={link.title} />
 }
 
 export default Page

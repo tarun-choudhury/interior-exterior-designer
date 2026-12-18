@@ -1,32 +1,48 @@
 const RouteLoadingSkeleton = () => {
+  const cardCount = 6
+
   return (
-    <div className="flex h-96 min-h-80 w-full flex-col items-center justify-center gap-4 p-10 text-center md:h-[calc(100vh-30rem)] lg:h-[calc(100vh-38rem)] xl:h-[calc(100vh-26rem)] xl:gap-6">
-      <h1 className="animate-bounce font-italic text-4xl md:text-5xl">
-        Loading.....
-      </h1>
-      <progress
-        className="progress text-30 md:w-96 xl:w-96"
-        max="100"
-      ></progress>
+    <div
+      aria-busy="true"
+      className="mx-auto max-w-site px-4 py-10 sm:px-6 lg:px-8 lg:py-16"
+    >
+      <p className="sr-only" role="status">
+        Loading
+      </p>
+      <div className="mb-10 flex max-w-2xl animate-pulse flex-col gap-3">
+        <div className="h-12 w-2/3 bg-60"></div>
+        <div className="h-5 w-full bg-60"></div>
+        <div className="h-5 w-4/5 bg-60"></div>
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {Array.from(Array(cardCount).keys()).map((i) => (
+          <div key={i} className="flex animate-pulse flex-col gap-3">
+            <div className="aspect-[4/3] w-full bg-60"></div>
+            <div className="h-7 w-1/2 bg-60"></div>
+            <div className="h-5 w-1/4 bg-60"></div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
 
 const ItemCardSkeleton = () => {
   const list = []
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 6; i++) {
     list.push(
       <div
         key={i}
-        className="col-span-1 flex w-full animate-pulse flex-col gap-2 p-6 outline outline-1 outline-60 md:h-[27rem] md:p-4 xl:h-[27rem] 2xl:w-64"
+        className="flex w-full animate-pulse flex-col border border-60 bg-white"
       >
-        <div className="h-48 w-full rounded-none bg-60 md:h-40"></div>
-        <div className="my-4 space-y-3">
-          <div className="h-5 w-28 bg-60"></div>
-          <div className="h-5 w-40 bg-60"></div>
-          <div className="h-4 w-16 bg-60"></div>
+        <div className="aspect-[4/3] w-full bg-60"></div>
+        <div className="flex flex-col gap-3 p-5">
+          <div className="h-7 w-2/3 bg-60"></div>
+          <div className="h-5 w-1/4 bg-60"></div>
+          <div className="h-4 w-full bg-60"></div>
+          <div className="mt-4 h-12 w-full bg-60"></div>
+          <div className="h-12 w-full bg-60"></div>
         </div>
-        <div className="mt-auto h-12 w-full bg-60"></div>
       </div>
     )
   }

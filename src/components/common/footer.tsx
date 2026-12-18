@@ -1,98 +1,138 @@
 import Link from 'next/link'
 
+import { default as data } from '@/assets/json/about-us.json'
 import jsonData from '@/assets/json/links.json'
-import Dot from '@/assets/svg/dot'
 
 const Footer = () => {
   const links = jsonData.links
+  const contact = data.contact
+  const pages = [
+    { href: '/catalogue', text: 'Catalogue' },
+    { href: '/know-about-us', text: 'About Us' },
+    { href: '/contact-us', text: 'Contact Us' }
+  ]
+  const socialLinks = [
+    { href: `https://wa.me/${contact.whatsapp}`, text: 'WhatsApp' },
+    // TODO: add the Facebook page URL
+    { href: '', text: 'Facebook' },
+    // TODO: add the IndiaMart page URL
+    { href: '', text: 'IndiaMart' }
+  ]
+
   return (
-    <footer className="bottom-0 mt-auto w-full bg-60 pt-10 xl:p-0">
-      <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="col-span-1 flex flex-col gap-2 px-4 sm:col-span-2 sm:px-10 lg:col-span-3 xl:col-span-2 xl:my-20">
+    <footer className="mt-auto bg-60-dark pb-24 text-60-light md:pb-0">
+      <div className="mx-auto grid max-w-site gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:px-8 xl:grid-cols-12">
+        <div className="flex flex-col gap-3 xl:col-span-3">
           <Link
-            className="w-fit text-3xl tracking-wider text-30 transition-all md:text-3xl lg:mb-2"
+            className="w-fit font-serif text-2xl font-semibold transition-colors hover:text-10"
             href="/"
           >
             Interior Exterior Designer
           </Link>
-          <div className="flex items-center px-1 text-sm">
-            <Link
-              className="w-fit tracking-wider transition-all hover:text-30"
-              // TODO: add the Facebook page URL
-              href=""
-            >
-              Facebook
-            </Link>
-            <Dot />
-            <Link
-              className="w-fit tracking-wider transition-all hover:text-30"
-              // TODO: add the IndiaMart page URL
-              href=""
-            >
-              IndiaMart
-            </Link>
-            <Dot />
-            <Link
-              className="w-fit tracking-wider transition-all hover:text-30"
-              href="https://wa.me/919007992282"
-            >
-              WhatsApp
-            </Link>
-          </div>
-          <div className="flex flex-col gap-1 px-1 font-mono text-xs font-light">
-            <Link href="mailto:tarun.choudhury@interior-designers.in">
-              tarun.choudhury@interior-designers.in
-            </Link>
-            <Link href="tel:9007992282">+91 90079 92282</Link>
-            <Link href="tel:9748113277">+91 97481 13277</Link>
-          </div>
-        </div>
-        <div className="col-span-1 grid grid-cols-2 justify-items-center py-4 text-xs sm:gap-4 sm:pl-10 md:text-sm lg:col-span-3 lg:justify-items-start lg:text-base xl:col-span-2 xl:my-20 xl:p-0">
-          <nav className="flex flex-col">
-            {links.map((i) => {
-              return (
-                i.index < 6 && (
-                  <Link
-                    key={i.index}
-                    className="mb-3 w-fit tracking-wider transition-all hover:text-30 md:mb-2"
-                    href={`/catalogue/${i.href}`}
+          <p className="text-60">
+            Custom furniture and interiors in Kolkata for over 18 years.
+          </p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            {socialLinks
+              .filter((link) => link.href !== '')
+              .map((link) => (
+                <li key={link.text}>
+                  <a
+                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-10"
+                    href={link.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
                   >
-                    {i.title}
-                  </Link>
-                )
-              )
-            })}
-          </nav>
+                    {link.text}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
 
-          <nav className="flex flex-col">
-            {links.map((i) => {
-              return (
-                i.index >= 6 && (
-                  <Link
-                    key={i.index}
-                    className="mb-3 w-fit tracking-wider transition-all hover:text-30 md:mb-2"
-                    href={`/catalogue/${i.href}`}
-                  >
-                    {i.title}
-                  </Link>
-                )
-              )
-            })}
-          </nav>
+        <div className="flex flex-col gap-3 xl:col-span-4">
+          <h2 className="text-sm font-medium uppercase tracking-widest text-60">
+            Get in touch
+          </h2>
+          <ul className="flex flex-col">
+            {contact.phones.map((phone) => (
+              <li key={phone.tel}>
+                <a
+                  className="inline-flex min-h-11 items-center hover:text-10"
+                  href={`tel:${phone.tel}`}
+                >
+                  {phone.display}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                className="inline-flex min-h-11 items-center break-words hover:text-10"
+                href={`mailto:${contact.email}`}
+              >
+                {contact.email}
+              </a>
+            </li>
+          </ul>
+          <address className="not-italic text-60">
+            {contact.address.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </address>
+          <a
+            className="w-fit underline underline-offset-4 hover:text-10"
+            href={contact.directions}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Get directions
+          </a>
         </div>
-        <div className="col-span-1 h-80 sm:size-full lg:col-span-6 lg:h-60 lg:w-full xl:col-span-2 xl:size-full">
-          <iframe
-            // allowfullscreen=""
-            className="size-full"
-            loading="lazy"
-            // referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14733.687969403227!2d88.41617166996004!3d22.600711685903697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275ff5d7c5509%3A0xad7d469c817a5b3f!2sInteriorexteriordesigner!5e0!3m2!1sen!2sin!4v1723050687541!5m2!1sen!2sin"
-          ></iframe>
-        </div>
+
+        <nav
+          aria-label="Catalogue categories"
+          className="flex flex-col gap-3 xl:col-span-3"
+        >
+          <h2 className="text-sm font-medium uppercase tracking-widest text-60">
+            Categories
+          </h2>
+          <ul className="grid grid-cols-2 gap-x-6">
+            {links.map((i) => (
+              <li key={i.index}>
+                <Link
+                  className="inline-flex min-h-10 items-center hover:text-10"
+                  href={`/catalogue/${i.href}`}
+                >
+                  {i.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Footer" className="flex flex-col gap-3 xl:col-span-2">
+          <h2 className="text-sm font-medium uppercase tracking-widest text-60">
+            Pages
+          </h2>
+          <ul className="flex flex-col">
+            {pages.map((page) => (
+              <li key={page.href}>
+                <Link
+                  className="inline-flex min-h-10 items-center hover:text-10"
+                  href={page.href}
+                >
+                  {page.text}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-      {/* <p className="text-left text-sm font-medium text-gray-600 md:text-center">
-          © Copyright 2020 Skcript Inc. All Rights Reserved.
-        </p> */}
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-site px-4 py-6 text-sm text-60 sm:px-6 lg:px-8">
+          © {new Date().getFullYear()} Interior Exterior Designer, Kolkata
+        </p>
+      </div>
     </footer>
   )
 }

@@ -64,13 +64,6 @@ const eslintConfig = defineConfig([
       ],
       'react-hooks/exhaustive-deps': 'warn'
     }
-  },
-  {
-    // Tailwind 3 loads plugins with require(), kutty has no types to import
-    files: ['tailwind.config.ts'],
-    rules: {
-      '@typescript-eslint/no-require-imports': 'off'
-    }
   }
 ])
 

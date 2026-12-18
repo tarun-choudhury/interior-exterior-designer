@@ -43,12 +43,24 @@
   },
   "ourProcess": {
     "title": "Our Process",
-    "list": [
-      "Our process is designed to ensure maximum satisfaction and convenience for our clients.",
-      "We begin with an on-site visit to take precise measurements and understand your specific requirements.",
-      "Our team then collaborates with you to create custom designs that align with your vision.",
-      "Once the designs are finalized, we manufacture the products with meticulous attention to detail and deliver them to your doorstep.",
-      "We offer free delivery within a 30 km radius, ensuring that you receive your orders promptly and without any hassle."
+    "desc": "Our process is designed to ensure maximum satisfaction and convenience for our clients.",
+    "steps": [
+      {
+        "title": "Site visit",
+        "desc": "We begin with an on-site visit to take precise measurements and understand your specific requirements."
+      },
+      {
+        "title": "Design together",
+        "desc": "Our team then collaborates with you to create custom designs that align with your vision."
+      },
+      {
+        "title": "Made and delivered",
+        "desc": "Once the designs are finalized, we manufacture the products with meticulous attention to detail and deliver them to your doorstep."
+      },
+      {
+        "title": "Free delivery",
+        "desc": "We offer free delivery within a 30 km radius, ensuring that you receive your orders promptly and without any hassle."
+      }
     ]
   },
   "ourClients": {
@@ -84,5 +96,36 @@
       }
     ],
     "desc": "At Interior Exterior Designer, we are dedicated to transforming your spaces with creativity, precision, and a commitment to excellence. Contact us today to discover how we can bring your vision to life."
-  }
+  },
+  "contact": {
+    "email": "tarun.choudhury@interior-designers.in",
+    "phones": [
+      {
+        "display": "+91 90079 92282",
+        "tel": "+919007992282"
+      },
+      {
+        "display": "+91 97481 13277",
+        "tel": "+919748113277"
+      }
+    ],
+    "whatsapp": "919007992282",
+    "address": ["BG 165/1, Jorakhana, Hanapara", "Krishnapur, Kolkata 700 102"],
+    "directions": "https://www.google.com/maps/search/?api=1&query=BG+165%2F1+Jorakhana+Hanapara+Krishnapur+Kolkata+700102",
+    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14733.687969403227!2d88.41617166996004!3d22.600711685903697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275ff5d7c5509%3A0xad7d469c817a5b3f!2sInteriorexteriordesigner!5e0!3m2!1sen!2sin!4v1723050687541!5m2!1sen!2sin"
+  },
+  "clients": [
+    {
+      "name": "Holiday Inn Express",
+      "logo": "/icons/customer-1.svg"
+    },
+    {
+      "name": "ITD Cementation",
+      "logo": "/icons/customer-2.svg"
+    },
+    {
+      "name": "SRMB Srijan",
+      "logo": "/icons/customer-3.svg"
+    }
+  ]
 }

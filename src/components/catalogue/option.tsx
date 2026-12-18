@@ -1,32 +1,36 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import ArrowRightIcon from '@/assets/svg/arrow-right-icon'
+
 interface OptionProps {
   categoryName: string
   link: string
+  heading?: 'h2' | 'h3'
 }
 
-const Option = ({ categoryName, link }: OptionProps) => {
+const Option = ({ categoryName, link, heading = 'h2' }: OptionProps) => {
+  const Heading = heading
+
   return (
-    <div className="group relative overflow-hidden">
-      <Link
-        className="flex h-36 sm:h-60 md:h-72 lg:h-80 xl:h-60"
-        href={`/catalogue/${link}`}
-      >
+    <Link
+      className="group flex flex-col gap-3 transition-all motion-safe:hover:-translate-y-1"
+      href={`/catalogue/${link}`}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-60">
         <Image
           fill
-          alt={`${categoryName} works`}
-          className="scale-110 object-cover text-xs transition duration-300 ease-in-out group-hover:scale-100 group-active:scale-100"
-          sizes="(max-width: 1280px) 50vw, 25vw"
+          alt=""
+          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+          sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"
           src={`/catalogue images/${categoryName}.webp`}
         />
-        <div className="absolute bottom-0 left-0 flex h-0 w-full flex-col justify-end overflow-hidden bg-gradient-to-t from-black px-12 text-center text-sm duration-300 ease-in-out group-hover:h-1/2 group-hover:py-3 md:group-hover:py-6 lg:group-hover:py-8 xl:group-hover:py-6">
-          <h2 className="font-medium text-60 md:text-2xl lg:text-3xl xl:text-xl">
-            {categoryName}
-          </h2>
-        </div>
-      </Link>
-    </div>
+      </div>
+      <Heading className="flex items-center justify-between gap-2 font-serif text-xl font-semibold group-hover:text-30 sm:text-2xl">
+        {categoryName}
+        <ArrowRightIcon className="size-4 shrink-0 text-30 transition-transform motion-safe:group-hover:translate-x-1" />
+      </Heading>
+    </Link>
   )
 }
 
