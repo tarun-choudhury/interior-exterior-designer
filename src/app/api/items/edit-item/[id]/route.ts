@@ -5,12 +5,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import connect from '@/db/db-config'
 import { deleteImgs } from '@/helpers/delete-img'
 import { verifyToken } from '@/helpers/token'
-import { uploadImgs } from '@/helpers/upload-img'
-import {
-  validateFields,
-  validateFiles,
-  validateImageCount
-} from '@/helpers/validate-item'
+import { type Image, isOwnUpload } from '@/helpers/upload-img'
+import { validateFields, validateImageCount } from '@/helpers/validate-item'
 import Item from '@/models/item'
 
 interface RouteProps {
@@ -19,7 +15,7 @@ interface RouteProps {
   }>
 }
 
-// order lists the final images: an existing public_id, or new:<n> for the nth uploaded file
+// images lists the final images in order: the item's own ones plus new browser uploads
 export async function POST(request: NextRequest, { params }: RouteProps) {
   try {
     if (!(await verifyToken(request.cookies.get('token')?.value)))
@@ -33,30 +29,30 @@ export async function POST(request: NextRequest, { params }: RouteProps) {
     if (!mongoose.isValidObjectId(id))
       return NextResponse.json({ message: 'Invalid item id', success: false })
 
-    const form = await request.formData()
-    const files = form.getAll('images') as (File | string)[]
-    const title = form.get('title') as string
-    const price = form.get('price') as string
-    const desc = form.get('desc') as string
-    const category = form.get('category') as string
-    let order: any
-    try {
-      order = JSON.parse((form.get('order') as string) || '[]')
-    } catch (error: any) {
-      order = null
-    }
+    const reqBody = await request.json()
+    const { title, desc, category, images } = reqBody
+    const price = String(reqBody.price ?? '')
 
     const errors = validateFields({ title, price, desc, category })
     const imageError =
-      (!Array.isArray(order) && 'Invalid image order') ||
-      validateImageCount(order.length) ||
-      validateFiles(files)
+      (!Array.isArray(images) && 'Images are required') ||
+      validateImageCount(images.length) ||
+      (!images.every((image: any) => typeof image?.public_id === 'string') &&
+        'Invalid images')
     if (imageError) errors.images = imageError
 
     if (Object.keys(errors).length !== 0)
       return NextResponse.json({
         errors,
         message: Object.values(errors)[0],
+        success: false
+      })
+
+    const publicIds: string[] = images.map((image: Image) => image.public_id)
+
+    if (new Set(publicIds).size !== publicIds.length)
+      return NextResponse.json({
+        message: 'Each image can only be used once',
         success: false
       })
 
@@ -68,7 +64,7 @@ export async function POST(request: NextRequest, { params }: RouteProps) {
       return NextResponse.json({ message: 'Item not found', success: false })
 
     // Items saved before the images field only have image_url and public_id
-    const current: { url: string; public_id: string }[] =
+    const current: Image[] =
       item.images.length !== 0
         ? item.images.map((image: any) => ({
             url: image.url,
@@ -77,42 +73,47 @@ export async function POST(request: NextRequest, { params }: RouteProps) {
         : [{ url: item.image_url, public_id: item.public_id }]
     const currentIds = current.map((image) => image.public_id)
 
-    const newIndexes = order
-      .filter((entry: any) => String(entry).startsWith('new:'))
-      .map((entry: string) => Number(entry.slice(4)))
-    const keptIds = order.filter(
-      (entry: any) => !String(entry).startsWith('new:')
+    const added = images.filter(
+      (image: Image) => !currentIds.includes(image.public_id)
     )
+    const addedIds: string[] = added.map((image: Image) => image.public_id)
 
-    if (
-      new Set(order).size !== order.length ||
-      !keptIds.every((entry: any) => currentIds.includes(entry)) ||
-      newIndexes.length !== files.length ||
-      !newIndexes.every(
-        (n: number) => Number.isInteger(n) && n >= 0 && n < files.length
-      )
+    if (!added.every(isOwnUpload))
+      return NextResponse.json({
+        message: 'Images must be uploads to our account',
+        success: false
+      })
+    else if (
+      addedIds.length !== 0 &&
+      (await Item.exists({
+        $or: [
+          { public_id: { $in: addedIds } },
+          { 'images.public_id': { $in: addedIds } }
+        ]
+      }))
     )
       return NextResponse.json({
-        message: 'Invalid image order',
+        message: 'An image already belongs to another item',
         success: false
       })
 
-    const uploaded = await uploadImgs(files as File[], 'items')
-
-    const images = order.map((entry: string) =>
-      entry.startsWith('new:')
-        ? uploaded[Number(entry.slice(4))]
-        : current.find((image) => image.public_id === entry)
+    // Kept images come from the database, so their urls can't be swapped
+    const finalImages = images.map(
+      (image: Image) =>
+        current.find((c) => c.public_id === image.public_id) || {
+          url: image.url,
+          public_id: image.public_id
+        }
     )
     const removedIds = currentIds.filter(
-      (publicId) => !keptIds.includes(publicId)
+      (publicId) => !publicIds.includes(publicId)
     )
 
     try {
       item.set({
-        image_url: images[0].url,
-        public_id: images[0].public_id,
-        images,
+        image_url: finalImages[0].url,
+        public_id: finalImages[0].public_id,
+        images: finalImages,
         title: title.trim(),
         price: Number(price),
         desc: desc.trim(),
@@ -120,7 +121,7 @@ export async function POST(request: NextRequest, { params }: RouteProps) {
       })
       await item.save()
     } catch (error: any) {
-      await deleteImgs(uploaded.map((image) => image.public_id))
+      await deleteImgs(addedIds)
       throw error
     }
 

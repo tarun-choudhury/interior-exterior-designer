@@ -8,14 +8,10 @@ const useEditItem = () => {
   const [loading, setLoading] = useState(false)
   const { globalItems, setGlobalItems } = useDeleteItemsState()
 
-  const editItem = async (id: string, data: FormData) => {
+  const editItem = async (id: string, data: any) => {
     setLoading(true)
     try {
-      const response = await axios.post(`/api/items/edit-item/${id}`, data, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      })
+      const response = await axios.post(`/api/items/edit-item/${id}`, data)
       if (response.data.error) throw new Error(response.data.error)
       if (response.data.success !== true) throw new Error(response.data.message)
       toast.success(response.data.message)
