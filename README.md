@@ -13,7 +13,9 @@ delete catalogue items.
 - Tailwind CSS 3 with the [Kutty](https://kutty.netlify.app/) plugin
 - Zustand for client state, axios for API calls, react-hot-toast for toasts
 - MongoDB through Mongoose (models are plain JS in `src/models/`)
-- Cloudinary for item images
+- Cloudinary for item images. The admin pages upload them straight from the
+  browser with a signature from `/api/items/sign-upload`, so item requests stay
+  small JSON (Vercel caps request bodies at 4.5 MB)
 - SendGrid for order emails
 - `jose` JWTs in an httpOnly cookie for the admin login
 
@@ -60,7 +62,7 @@ Copy `.env.example` to `.env.local`. Every variable the code reads:
 | `PASSWORD`         | Admin login password                                                                            |
 | `TOKEN_SECRET`     | Secret that signs the admin login token                                                         |
 | `SENDGRID_API_KEY` | SendGrid API key with Mail Send access                                                          |
-| `CLOUDINARY_URL`   | `cloudinary://api_key:api_secret@cloud_name`, read by the Cloudinary SDK                        |
+| `CLOUDINARY_URL`   | `cloudinary://api_key:api_secret@cloud_name`, read by the Cloudinary SDK to sign uploads        |
 
 ## Migrations
 

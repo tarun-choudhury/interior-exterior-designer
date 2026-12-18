@@ -12,6 +12,7 @@ import {
   validateImageCount
 } from '@/helpers/validate-item'
 import useEditItem from '@/hooks/use-edit-item'
+import useUploadImgs from '@/hooks/use-upload-imgs'
 
 interface EditItemFormProps {
   item: {
@@ -37,6 +38,13 @@ const EditItemForm = ({ item }: EditItemFormProps) => {
   )
   const [errors, setErrors] = useState<Errors>({})
   const { loading, editItem } = useEditItem()
+  const { loading: uploadLoading, uploadImgs } = useUploadImgs()
+
+  const updateImage = (key: string, change: Partial<PickedImage>) => {
+    setImages((prev) =>
+      prev.map((image) => (image.key === key ? { ...image, ...change } : image))
+    )
+  }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -47,22 +55,10 @@ const EditItemForm = ({ item }: EditItemFormProps) => {
     setErrors(newErrors)
     if (Object.keys(newErrors).length !== 0) return
 
-    // Existing images are sent by public_id, new ones as new:<n> in upload order
-    const formData = new FormData()
-    const order: string[] = []
-    images.forEach((image) => {
-      if (image.file) {
-        order.push(`new:${formData.getAll('images').length}`)
-        formData.append('images', image.file)
-      } else order.push(image.public_id as string)
-    })
-    formData.append('order', JSON.stringify(order))
-    formData.append('title', inputs.title)
-    formData.append('price', inputs.price)
-    formData.append('desc', inputs.desc)
-    formData.append('category', inputs.category)
+    const uploaded = await uploadImgs(images, updateImage)
+    if (!uploaded) return
 
-    if (await editItem(item._id, formData)) {
+    if (await editItem(item._id, { ...inputs, images: uploaded })) {
       images.forEach((image) => image.file && URL.revokeObjectURL(image.url))
       router.push('/delete-items')
     }
@@ -95,7 +91,7 @@ const EditItemForm = ({ item }: EditItemFormProps) => {
         />
         <div className="flex justify-center gap-4 pb-1 pt-6">
           <Button
-            loading={loading}
+            loading={loading || uploadLoading}
             onclick={() => {}}
             text="Save Changes"
             type="submit"

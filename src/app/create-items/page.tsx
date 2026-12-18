@@ -11,6 +11,7 @@ import {
   validateImageCount
 } from '@/helpers/validate-item'
 import useAddItem from '@/hooks/use-add-item'
+import useUploadImgs from '@/hooks/use-upload-imgs'
 
 const emptyInputs: Fields = {
   title: '',
@@ -24,6 +25,13 @@ const AddItem = () => {
   const [images, setImages] = useState<PickedImage[]>([])
   const [errors, setErrors] = useState<Errors>({})
   const { loading, addItem } = useAddItem()
+  const { loading: uploadLoading, uploadImgs } = useUploadImgs()
+
+  const updateImage = (key: string, change: Partial<PickedImage>) => {
+    setImages((prev) =>
+      prev.map((image) => (image.key === key ? { ...image, ...change } : image))
+    )
+  }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -34,14 +42,10 @@ const AddItem = () => {
     setErrors(newErrors)
     if (Object.keys(newErrors).length !== 0) return
 
-    const formData = new FormData()
-    images.forEach((image) => formData.append('images', image.file as Blob))
-    formData.append('title', inputs.title)
-    formData.append('price', inputs.price)
-    formData.append('desc', inputs.desc)
-    formData.append('category', inputs.category)
+    const uploaded = await uploadImgs(images, updateImage)
+    if (!uploaded) return
 
-    if (await addItem(formData)) {
+    if (await addItem({ ...inputs, images: uploaded })) {
       images.forEach((image) => URL.revokeObjectURL(image.url))
       setInputs(emptyInputs)
       setImages([])
@@ -75,7 +79,7 @@ const AddItem = () => {
         />
         <div className="flex justify-center pb-1 pt-6">
           <Button
-            loading={loading}
+            loading={loading || uploadLoading}
             onclick={() => {}}
             text="Add Product"
             type="submit"

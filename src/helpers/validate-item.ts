@@ -24,13 +24,17 @@ const maxImages = 8
 const validateFields = ({ title, price, desc, category }: Fields) => {
   const errors: Errors = {}
 
-  if (!title?.trim()) errors.title = 'Title is required'
+  // The routes pass a parsed JSON body, so a field can be any type
+  if (typeof title !== 'string' || !title.trim())
+    errors.title = 'Title is required'
 
-  if (!price?.trim()) errors.price = 'Price is required'
+  if (typeof price !== 'string' || !price.trim())
+    errors.price = 'Price is required'
   else if (!/^\d+(\.\d{1,2})?$/.test(price.trim()) || Number(price) <= 0)
     errors.price = 'Price must be a positive number'
 
-  if (!desc?.trim()) errors.desc = 'Description is required'
+  if (typeof desc !== 'string' || !desc.trim())
+    errors.desc = 'Description is required'
 
   if (!category) errors.category = 'Category is required'
   else if (!categories.includes(category))

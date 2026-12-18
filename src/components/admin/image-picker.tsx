@@ -9,6 +9,8 @@ interface PickedImage {
   url: string
   file?: File
   public_id?: string
+  progress?: number
+  uploaded?: { url: string; public_id: string }
 }
 
 interface ImagePickerProps {
@@ -115,6 +117,11 @@ const ImagePicker = ({
                   src={image.url}
                   unoptimized={image.file !== undefined}
                 />
+                {image.file && image.progress !== undefined && (
+                  <h1 className="absolute bottom-0 right-0 bg-10 px-1 text-xs text-30">
+                    {image.uploaded ? 'Uploaded' : image.progress + '%'}
+                  </h1>
+                )}
                 {index === 0 && (
                   <h1 className="absolute left-0 top-0 bg-10 px-1 text-xs text-30">
                     Cover

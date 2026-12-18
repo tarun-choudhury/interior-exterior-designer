@@ -4,12 +4,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import connect from '@/db/db-config'
 import { deleteImgs } from '@/helpers/delete-img'
 import { verifyToken } from '@/helpers/token'
-import { uploadImgs } from '@/helpers/upload-img'
-import {
-  validateFields,
-  validateFiles,
-  validateImageCount
-} from '@/helpers/validate-item'
+import { type Image, isOwnUpload } from '@/helpers/upload-img'
+import { validateFields, validateImageCount } from '@/helpers/validate-item'
 import Item from '@/models/item'
 
 export async function POST(request: NextRequest) {
@@ -20,15 +16,15 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       )
 
-    const form = await request.formData()
-    const files = form.getAll('images') as (File | string)[]
-    const title = form.get('title') as string
-    const price = form.get('price') as string
-    const desc = form.get('desc') as string
-    const category = form.get('category') as string
+    const reqBody = await request.json()
+    const { title, desc, category, images } = reqBody
+    const price = String(reqBody.price ?? '')
 
     const errors = validateFields({ title, price, desc, category })
-    const imageError = validateImageCount(files.length) || validateFiles(files)
+    const imageError =
+      (!Array.isArray(images) && 'Images are required') ||
+      validateImageCount(images.length) ||
+      (!images.every(isOwnUpload) && 'Images must be uploads to our account')
     if (imageError) errors.images = imageError
 
     if (Object.keys(errors).length !== 0)
@@ -38,15 +34,39 @@ export async function POST(request: NextRequest) {
         success: false
       })
 
+    const publicIds: string[] = images.map((image: Image) => image.public_id)
+
+    if (new Set(publicIds).size !== publicIds.length)
+      return NextResponse.json({
+        message: 'Each image can only be used once',
+        success: false
+      })
+
     await connect()
 
-    const images = await uploadImgs(files as File[], 'items')
+    if (
+      await Item.exists({
+        $or: [
+          { public_id: { $in: publicIds } },
+          { 'images.public_id': { $in: publicIds } }
+        ]
+      })
+    )
+      return NextResponse.json({
+        message: 'An image already belongs to another item',
+        success: false
+      })
+
+    const cleanImages = images.map((image: Image) => ({
+      url: image.url,
+      public_id: image.public_id
+    }))
 
     try {
       const item = await Item.create({
-        image_url: images[0].url,
-        public_id: images[0].public_id,
-        images,
+        image_url: cleanImages[0].url,
+        public_id: cleanImages[0].public_id,
+        images: cleanImages,
         title: title.trim(),
         price: Number(price),
         desc: desc.trim(),
@@ -63,7 +83,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(response)
     } catch (error: any) {
       // Don't leave orphaned uploads behind when the item can't be saved
-      await deleteImgs(images.map((image) => image.public_id))
+      await deleteImgs(publicIds)
       throw error
     }
   } catch (error: any) {

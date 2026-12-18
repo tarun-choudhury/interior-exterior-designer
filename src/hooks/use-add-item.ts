@@ -8,14 +8,10 @@ const useAddItem = () => {
   const [loading, setLoading] = useState(false)
   const { globalItems, setGlobalItems } = useDeleteItemsState()
 
-  const addItem = async (data: FormData) => {
+  const addItem = async (data: any) => {
     setLoading(true)
     try {
-      const response = await axios.post('/api/items/add-item', data, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      })
+      const response = await axios.post('/api/items/add-item', data)
       if (response.data.error) throw new Error(response.data.error)
       if (response.data.success !== true) throw new Error(response.data.message)
       toast.success('Item added successfully')
