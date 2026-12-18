@@ -6,7 +6,7 @@ import Button from '@/common/button'
 interface ItemCardProps {
   title: string
   image_url: string
-  price: string
+  price: number | null
   desc: string
   setImageZoom: (zoom: boolean) => void
   setImageZoomLink: (link: string) => void
