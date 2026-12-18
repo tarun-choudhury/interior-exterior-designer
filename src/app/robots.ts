@@ -1,8 +1,11 @@
 import type { MetadataRoute } from 'next'
 
-import { siteUrl } from '@/helpers/site'
+import { indexed, siteUrl } from '@/helpers/site'
 
 const robots = (): MetadataRoute.Robots => {
+  // Keep every crawler out until the real domain is connected
+  if (!indexed) return { rules: { userAgent: '*', disallow: '/' } }
+
   return {
     rules: {
       userAgent: '*',

@@ -4,7 +4,13 @@ import { Toaster } from 'react-hot-toast'
 
 import Footer from '@/common/footer'
 import Nav from '@/common/nav'
-import { description, openGraph, siteName, siteUrl } from '@/helpers/site'
+import {
+  description,
+  openGraph,
+  robots,
+  siteName,
+  siteUrl
+} from '@/helpers/site'
 import './globals.css'
 
 const juliusSansOne = Julius_Sans_One({
@@ -31,6 +37,7 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: siteName,
+  robots,
   openGraph: {
     ...openGraph,
     title: siteName,

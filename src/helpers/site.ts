@@ -1,7 +1,22 @@
 import type { Metadata } from 'next'
 
-// TODO confirm domain, taken from the business email
-const siteUrl = 'https://interior-designers.in'
+// The real domain once it's connected, then Vercel's production URL (also in the browser), then this deployment's URL (server only), then local dev
+const getSiteUrl = () => {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
+  else if (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL)
+    return `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
+  else if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  return 'http://localhost:3000'
+}
+
+const siteUrl = getSiteUrl().replace(/\/+$/, '')
+
+// Search engines only index the site once NEXT_PUBLIC_SITE_URL points at the real domain
+const indexed = Boolean(process.env.NEXT_PUBLIC_SITE_URL)
+
+const robots: Metadata['robots'] = indexed
+  ? undefined
+  : { index: false, follow: false }
 
 const siteName = 'Interior Exterior Designer'
 
@@ -51,4 +66,12 @@ const pageMetadata = ({ title, description, path }: PageMetadata): Metadata => {
   }
 }
 
-export { description, openGraph, pageMetadata, siteName, siteUrl }
+export {
+  description,
+  indexed,
+  openGraph,
+  pageMetadata,
+  robots,
+  siteName,
+  siteUrl
+}
