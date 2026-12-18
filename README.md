@@ -16,7 +16,7 @@ delete catalogue items.
 - Cloudinary for item images. The admin pages upload them straight from the
   browser with a signature from `/api/items/sign-upload`, so item requests stay
   small JSON (Vercel caps request bodies at 4.5 MB)
-- SendGrid for order emails
+- Resend for order and enquiry emails
 - `jose` JWTs in an httpOnly cookie for the admin login
 
 ## Setup
@@ -58,19 +58,41 @@ Copy `.env.example` to `.env.local`. Every variable the code reads:
 | Variable               | Used for                                                                                               |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
 | `MONGO_URI`            | MongoDB connection string                                                                              |
-| `EMAIL`                | Admin login email, and the SendGrid sender and recipient for orders (must be a verified sender)        |
+| `EMAIL`                | Admin login email, and where orders go when `ORDER_EMAIL_TO` is unset                                  |
 | `PASSWORD`             | Admin login password                                                                                   |
 | `TOKEN_SECRET`         | Secret that signs the admin login token                                                                |
-| `SENDGRID_API_KEY`     | SendGrid API key with Mail Send access                                                                 |
+| `RESEND_API_KEY`       | Resend API key with Sending access                                                                     |
+| `EMAIL_FROM`           | Sender, defaults to `Interior Exterior Designer <onboarding@resend.dev>`                               |
+| `ORDER_EMAIL_TO`       | Where order and enquiry emails go, defaults to `EMAIL`                                                 |
 | `CLOUDINARY_URL`       | `cloudinary://api_key:api_secret@cloud_name`, read by the Cloudinary SDK to sign uploads               |
 | `NEXT_PUBLIC_SITE_URL` | The real domain, for canonical URLs, the sitemap and share links. Leave unset until the domain is live |
+
+## Order emails
+
+`/api/email` sends order and enquiry emails to the business through
+[Resend](https://resend.com). The customer's address is the reply-to, so
+replying from the inbox goes straight to them.
+
+1. Create a free Resend account with the business owner's email address.
+2. Make an API key at resend.com/api-keys with Sending access, and set it as
+   `RESEND_API_KEY`.
+3. Until a domain is verified, leave `EMAIL_FROM` unset (or set it to the
+   default `onboarding@resend.dev` sender) and set `ORDER_EMAIL_TO` to the
+   Resend account's own address. Resend's test sender delivers only to that
+   address and refuses any other.
+4. Later, once the domain is back, add it at resend.com/domains, add the DNS
+   records it lists and wait until it shows as verified. Then set `EMAIL_FROM`
+   to an address on it, such as
+   `Interior Exterior Designer <orders@your-domain>`. `ORDER_EMAIL_TO` can
+   then be any inbox.
 
 ## Deploying to Vercel
 
 1. Import the repository in Vercel. It detects Next.js, so the default build
    settings work.
 2. Under Settings → Environment Variables add `MONGO_URI`, `EMAIL`,
-   `PASSWORD`, `TOKEN_SECRET`, `SENDGRID_API_KEY` and `CLOUDINARY_URL`.
+   `PASSWORD`, `TOKEN_SECRET`, `RESEND_API_KEY`, `ORDER_EMAIL_TO` and `CLOUDINARY_URL`
+   (see Order emails below).
    Don't add `NEXT_PUBLIC_SITE_URL` yet.
 3. Deploy and test on the `*.vercel.app` address. Without
    `NEXT_PUBLIC_SITE_URL` the site uses Vercel's production URL for canonical
