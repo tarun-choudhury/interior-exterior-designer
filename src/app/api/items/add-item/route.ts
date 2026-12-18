@@ -1,14 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 import connect from '@/db/db-config'
+import { verifyToken } from '@/helpers/token'
+import uploadImg from '@/helpers/upload-img'
 import Category from '@/models/category'
 import Item from '@/models/item'
-import uploadImg from 'helpers/upload-img'
 
 connect()
 
+const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+const maxImageSize = 10 * 1024 * 1024 // 10 MB
+
 export async function POST(request: NextRequest) {
   try {
+    if (!(await verifyToken(request.cookies.get('token')?.value)))
+      return NextResponse.json(
+        { message: 'Unauthorized', success: false },
+        { status: 401 }
+      )
+
     const form = await request.formData()
     const image = form.get('image') as File
     const title = form.get('title') as string
@@ -22,9 +32,18 @@ export async function POST(request: NextRequest) {
           'Image, name, price, description, and category are all required',
         success: false
       })
+    else if (typeof image === 'string' || !imageTypes.includes(image.type))
+      return NextResponse.json({
+        message: 'Image must be a JPEG, PNG, WebP, or AVIF file',
+        success: false
+      })
+    else if (image.size > maxImageSize)
+      return NextResponse.json({
+        message: 'Image must be 10 MB or smaller',
+        success: false
+      })
 
-    const data: any = await uploadImg({ file: image, folder: 'items' })
-    if (data === 'Image upload failed') throw new Error(data)
+    const data = await uploadImg({ file: image, folder: 'items' })
 
     let categoryCluster = await Category.findOne({ name: category })
 

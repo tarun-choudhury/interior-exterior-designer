@@ -16,7 +16,9 @@ const useLogin = () => {
       toast.success('Login successful')
       router.push('/create-items')
     } catch (error: any) {
-      toast.error('Login failed:', error.message)
+      toast.error(
+        `Login failed: ${error.response?.data?.message || error.message}`
+      )
     } finally {
       setLoading(false)
     }

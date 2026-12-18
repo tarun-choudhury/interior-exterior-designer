@@ -1,5 +1,4 @@
 import axios from 'axios'
-import Cookies from 'js-cookie'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
@@ -11,12 +10,13 @@ const useLogout = () => {
   const logout = async () => {
     setLoading(true)
     try {
-      await axios.get('/api/auth/logout')
-      Cookies.remove('token')
+      const response = await axios.post('/api/auth/logout')
+      if (response.data.error) throw new Error(response.data.error)
+      if (response.data.success !== true) throw new Error(response.data.message)
       toast.success('Logout successful')
       router.push('/login')
     } catch (error: any) {
-      toast.error('Logout failed:', error.message)
+      toast.error(`Logout failed: ${error.message}`)
     } finally {
       setLoading(false)
     }
