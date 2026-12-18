@@ -2,48 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-.embla {
-  width: 100%;
-  margin: 0px;
-  --slide-height: calc(100vh - 4rem);
-  --slide-spacing: 1.6rem;
-  --slide-size: 25%;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply text-base leading-relaxed antialiased;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-30;
+  }
+  ::selection {
+    @apply bg-10 text-60-dark;
+  }
 }
-.embla__viewport {
-  overflow: hidden;
+
+/* Drop-in replacements for the Kutty classes the admin pages still use */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border border-transparent px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+  .form-input {
+    @apply block min-h-11 w-full appearance-none border border-30-light bg-white px-3 py-2 text-base text-60-dark transition-colors placeholder:text-30-light focus:border-30 focus:outline-none focus:ring-2 focus:ring-30/30;
+  }
+  .form-icon {
+    @apply relative block;
+  }
+  .form-icon > svg {
+    @apply pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2;
+  }
+  .form-icon > .form-input {
+    @apply pl-10;
+  }
+  .dropdown-list {
+    @apply absolute z-20 flex w-48 flex-col border border-60 bg-white p-2 shadow-lg;
+  }
+  .dropdown-item {
+    @apply flex min-h-11 items-center px-3 py-2 text-sm font-medium text-60-dark transition-colors hover:bg-60-light focus:bg-60-light;
+  }
+  .spinner {
+    @apply inline-block size-6 animate-spin rounded-full border-2 border-current align-middle;
+    border-right-color: transparent;
+  }
+  .progress {
+    @apply block h-2 w-full appearance-none overflow-hidden border-0 bg-60 p-0;
+  }
+  .progress::-webkit-progress-bar {
+    @apply bg-60;
+  }
+  .progress::-webkit-progress-value,
+  .progress::-moz-progress-bar {
+    background-color: currentColor;
+  }
+  .progress:indeterminate {
+    @apply animate-pulse;
+  }
 }
-.embla__container {
-  display: flex;
-  touch-action: pan-y pinch-zoom;
-  margin-left: calc(var(--slide-spacing) * -1);
-}
-.embla__slide {
-  transform: translate3d(0, 0, 0);
-  flex: 0 0 var(--slide-size);
-  min-width: 0;
-  padding-left: var(--slide-spacing);
-}
-.embla__slide__img {
-  border-radius: 0;
-  display: block;
-  height: var(--slide-height);
-  width: 100%;
-  object-fit: cover;
-}
-.embla__parallax {
-  border-radius: 0;
-  height: 100%;
-  overflow: hidden;
-}
-.embla__parallax__layer {
-  position: relative;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-.embla__parallax__img {
-  max-width: none;
-  flex: 0 0 calc(150% + (var(--slide-spacing) * 2));
-  object-fit: cover;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

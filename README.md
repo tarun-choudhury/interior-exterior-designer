@@ -10,7 +10,7 @@ delete catalogue items.
 
 - [Next.js 16](https://nextjs.org/) (App Router, Turbopack) with React 19 and
   TypeScript
-- Tailwind CSS 3 with the [Kutty](https://kutty.netlify.app/) plugin
+- Tailwind CSS 3, with the old Kutty class names (`btn`, `form-input`, `spinner`...) kept in `src/app/globals.css`
 - Zustand for client state, axios for API calls, react-hot-toast for toasts
 - MongoDB through Mongoose (models are plain JS in `src/models/`)
 - Cloudinary for item images

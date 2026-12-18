@@ -5,45 +5,30 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: [
-          'var(--julius-sans-one)',
-          'ui-sans-serif',
-          'system-ui',
-          'sans-serif'
-        ],
-        serif: ['var(--merriweather)', 'Georgia', 'ui-serif', 'serif'],
-        mono: ['ui-monospace', 'monospace'],
-        italic: ['var(--italianno)', 'ui-serif', 'serif']
+        sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-display)', 'Georgia', 'ui-serif', 'serif']
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'
-      },
+      // Warm Gallery palette, split 60-30-10 like before
       colors: {
-        primary: {
-          light: '#717568', // For lighter color
-          DEFAULT: '#984447', // Normal color
-          dark: '#FF6663' // Used for hover, active, etc.
+        60: {
+          light: '#FAF7F2', // Ivory, page background
+          DEFAULT: '#E8E1D7', // Stone, borders and panels
+          dark: '#2A211C' // Walnut, body text
         },
         30: {
-          light: '#717568', // For lighter color
-          DEFAULT: '#984447', // Normal color
-          dark: '#FF6663' // Used for hover, active, etc.
+          light: '#6B5E55', // Taupe, muted text
+          DEFAULT: '#8A3A3E', // Claret, accent, links and buttons
+          dark: '#6E2D31' // Deep claret, hover and error text
         },
         10: {
-          light: '#717568', // For lighter color
-          DEFAULT: '#fdfd96', // Normal color
-          dark: '#e4d17f' // Used for hover, active, etc.
-        },
-        60: {
-          light: '#f8f8f8', // For lighter color
-          DEFAULT: '#E1E3E3', // Normal color
-          dark: '#0d1b1e' // Used for hover, active, etc.
+          DEFAULT: '#F1E6D4', // Sand, highlights and selected items
+          dark: '#E3D3B8' // Darker sand, hover on highlights
         }
+      },
+      maxWidth: {
+        site: '80rem'
       }
     }
-  },
-  plugins: [require('kutty')]
+  }
 }
 export default config

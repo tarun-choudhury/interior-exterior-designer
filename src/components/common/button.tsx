@@ -8,29 +8,30 @@ interface ButtonProps {
 
 const Button = ({ text, width, type, loading, onclick }: ButtonProps) => {
   return (
-    <div className="p-1">
+    <div className="pb-1 pr-1">
       <button
-        className="group relative"
+        aria-busy={loading}
+        className="group relative block min-h-12 disabled:cursor-wait"
+        disabled={loading}
         style={{ width: width ? width + 'rem' : '100%' }}
         type={type}
         onClick={onclick}
       >
-        <div className="btn btn-lg absolute -right-1 -top-0.5 left-1 size-full rounded-none bg-10 text-transparent shadow transition-all group-hover:-translate-x-1 group-hover:translate-y-0.5"></div>
-        <div className="btn btn-lg absolute -left-1 right-1 top-0.5 size-full rounded-none border border-30 bg-transparent transition-all group-hover:-translate-y-0.5 group-hover:translate-x-1"></div>
-        <div className="btn btn-lg w-full rounded-none bg-transparent text-30">
+        {/* The offset rule behind the fill, the face slides onto it on hover */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 translate-x-1 translate-y-1 border border-60-dark"
+        ></span>
+        <span className="relative flex min-h-12 w-full items-center justify-center gap-2 bg-30 px-6 py-2 text-base font-medium text-white transition-all group-hover:bg-30-dark group-active:translate-x-1 group-active:translate-y-1 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:translate-y-1">
           {loading ? (
-            <span className="">
-              <span
-                aria-hidden="true"
-                className="spinner size-4"
-                role="status"
-              ></span>
-              <span className="pl-4">Loading</span>
-            </span>
+            <>
+              <span aria-hidden="true" className="spinner size-4"></span>
+              <span>Loading</span>
+            </>
           ) : (
             text
           )}
-        </div>
+        </span>
       </button>
     </div>
   )

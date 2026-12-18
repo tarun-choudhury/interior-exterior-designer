@@ -1,10 +1,10 @@
 const SearchIcon = () => {
   return (
     <svg
-      className="stroke-30"
+      aria-hidden="true"
+      className="stroke-30-light"
       fill="none"
       height="24"
-      stroke="30"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth="2"

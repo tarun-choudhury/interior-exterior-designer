@@ -1,7 +1,7 @@
 const RouteLoadingSkeleton = () => {
   return (
     <div className="flex h-96 min-h-80 w-full flex-col items-center justify-center gap-4 p-10 text-center md:h-[calc(100vh-30rem)] lg:h-[calc(100vh-38rem)] xl:h-[calc(100vh-26rem)] xl:gap-6">
-      <h1 className="animate-bounce font-italic text-4xl md:text-5xl">
+      <h1 className="font-italic animate-bounce text-4xl md:text-5xl">
         Loading.....
       </h1>
       <progress

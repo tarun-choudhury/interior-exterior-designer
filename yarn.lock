@@ -2485,11 +2485,6 @@ keyv@^4.5.4:
   dependencies:
     json-buffer "3.0.1"
 
-kutty@^0.6.0:
-  version "0.6.0"
-  resolved "https://registry.yarnpkg.com/kutty/-/kutty-0.6.0.tgz#7ec19722bfbe58c1dc546821d71d148e1e7590c8"
-  integrity sha512-QI4qt0aDMG05BH845B16u9Fun5tBfpNcD89Yky4suU5iwmu5P3xPEcoRSDl9E7/WU5kfjuzTK1XzStglkd3Msg==
-
 language-subtag-registry@^0.3.20:
   version "0.3.23"
   resolved "https://registry.yarnpkg.com/language-subtag-registry/-/language-subtag-registry-0.3.23.tgz#23529e04d9e3b74679d70142df3fd2eb6ec572e7"

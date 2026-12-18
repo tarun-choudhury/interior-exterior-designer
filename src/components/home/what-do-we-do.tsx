@@ -3,7 +3,7 @@ import Link from 'next/link'
 const WhatDoWeDo = () => {
   return (
     <div className="flex w-full flex-col justify-center gap-10 px-4 py-20 text-30-light lg:gap-10">
-      <h2 className="ml-10 font-italic text-4xl text-60-dark md:ml-12 md:text-5xl lg:ml-20 lg:text-6xl xl:ml-24">
+      <h2 className="font-italic ml-10 text-4xl text-60-dark md:ml-12 md:text-5xl lg:ml-20 lg:text-6xl xl:ml-24">
         What do we do?
       </h2>
       <p className="md:text-lg lg:text-xl xl:text-2xl">

@@ -5,6 +5,7 @@ interface XCloseProps {
 const XClose = ({ stroke }: XCloseProps) => {
   return (
     <svg
+      aria-hidden="true"
       className={`${stroke}`}
       fill="none"
       height="24"
