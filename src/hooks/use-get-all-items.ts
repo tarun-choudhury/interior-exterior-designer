@@ -20,7 +20,7 @@ const useGetAllItems = () => {
         const data = response.data.items
         await setGlobalItems(data)
       } catch (error: any) {
-        toast.error('Items fetch failed:', error.message)
+        toast.error(`Items fetch failed: ${error.message}`)
       } finally {
         setLoading(false)
       }

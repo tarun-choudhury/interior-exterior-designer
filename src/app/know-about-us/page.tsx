@@ -66,10 +66,10 @@ const AboutUs = () => {
         {/* This is Why Chose Us section */}
         <div className="flex flex-col gap-4">
           <h1 className="ml-10 text-xl md:text-2xl xl:text-3xl">
-            {data.whyChoseUs.title}
+            {data.whyChooseUs.title}
           </h1>
           <ul className="flex list-disc flex-col font-serif text-xs font-light md:text-sm xl:text-base">
-            {data.whyChoseUs.list.map((item, index) => (
+            {data.whyChooseUs.list.map((item, index) => (
               <li key={index} className="">
                 <h1 className="">
                   <span className="font-bold">{item.title}</span>
@@ -79,7 +79,7 @@ const AboutUs = () => {
             ))}
           </ul>
           <h1 className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
-            {data.whyChoseUs.desc}
+            {data.whyChooseUs.desc}
           </h1>
         </div>
       </div>

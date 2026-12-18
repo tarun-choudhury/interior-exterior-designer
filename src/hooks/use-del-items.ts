@@ -27,7 +27,7 @@ const useDelItems = () => {
       setItemIds([])
       setPublicIds([])
     } catch (error: any) {
-      toast.error('delete items failed:', error.message)
+      toast.error(`Items delete failed: ${error.message}`)
     } finally {
       setLoading(false)
     }

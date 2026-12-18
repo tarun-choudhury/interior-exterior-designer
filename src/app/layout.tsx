@@ -25,7 +25,7 @@ const italianno = Italianno({
 export const metadata: Metadata = {
   title: 'Interior Exterior Designer',
   description: `Welcome to Interior Exterior Designer, your premier destination for bespoke furniture painting, and renovation services.
-With over 18 years of experience, we have established ourselves as a trusted name in the industry, delivering unparalleled craftsmanship and exceptional service. and In service`
+With over 18 years of experience, we have established ourselves as a trusted name in the industry, delivering unparalleled craftsmanship and exceptional service.`
 }
 
 const RootLayout = ({

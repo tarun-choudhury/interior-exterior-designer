@@ -1,7 +1,7 @@
 {
   "aboutUs": {
     "title": "About Us",
-    "desc": "Welcome to Interior Exterior Designer, your premier destination for bespoke furniture painting, and renovation services.\nWith over 18 years of experience, we have established ourselves as a trusted name in the industry, delivering unparalleled craftsmanship and exceptional service. and In service"
+    "desc": "Welcome to Interior Exterior Designer, your premier destination for bespoke furniture painting, and renovation services.\nWith over 18 years of experience, we have established ourselves as a trusted name in the industry, delivering unparalleled craftsmanship and exceptional service."
   },
   "ourExpertise": {
     "title": "Our Expertise",
@@ -59,7 +59,7 @@
     "title": "Our Location",
     "desc": "We are conveniently located at BG 165/1, Jorakhana, Hanapara, Krishnapur, Kolkata 700 102. Our central location allows us to serve clients across Kolkata and beyond."
   },
-  "whyChoseUs": {
+  "whyChooseUs": {
     "title": "Why Choose Us?",
     "list": [
       {

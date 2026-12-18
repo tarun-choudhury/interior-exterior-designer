@@ -39,17 +39,27 @@ const Page = ({ params }: PageProps) => {
   })
   const { email: userEmail, setEmail: setUserEmail }: any = useUserEmailState()
 
-  const handleClick = () => {
-    if (email === '') toast.error('Email is required')
+  const handleClick = async () => {
+    const from = userEmail === '' ? email : userEmail
+    if (emailLoading) return
+    else if (from === '') toast.error('Email is required')
     else {
-      if (userEmail === '') setUserEmail(email)
-      sendEmail({
-        from: email,
+      const success = await sendEmail({
+        from,
         subject: 'New Order Confirmation from Website',
         message: selectedItem
       })
-      setPopup(false)
+      if (success) {
+        setUserEmail(from)
+        setPopup(false)
+      }
     }
+  }
+
+  const handleChangeEmail = () => {
+    // Prefill the email input with the saved email
+    setEmail(userEmail)
+    setUserEmail('')
   }
 
   if (links.findIndex((i) => i.href === id) === -1) {
@@ -63,7 +73,9 @@ const Page = ({ params }: PageProps) => {
       )}
       <EmailPopup
         email={email}
+        handleChangeEmail={handleChangeEmail}
         handleClick={handleClick}
+        loading={emailLoading}
         popup={popup}
         setEmail={setEmail}
         setPopup={setPopup}
@@ -87,26 +99,22 @@ const Page = ({ params }: PageProps) => {
         </div>
         <div className="grid h-fit gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-4 xl:grid-cols-4 xl:gap-4 2xl:flex 2xl:flex-wrap">
           {items
-            .filter((item: any) => {
-              if (search === '') return item
-              else if (item.title.toLowerCase().includes(search.toLowerCase()))
-                return item
-            })
+            .filter((item: any) =>
+              item.title.toLowerCase().includes(search.toLowerCase())
+            )
             .map((item: any) => (
               <ItemCard
                 key={item._id}
-                loading={emailLoading}
                 {...item}
                 setImageZoom={setImageZoom}
                 setImageZoomLink={setImageZoomLink}
                 setPopup={setPopup}
                 setSelectedItem={setSelectedItem}
-                userEmail={userEmail}
               />
             ))}
           {loading ? <ItemCardSkeleton /> : null}
         </div>
-        {items.length === 0 && (
+        {!loading && items.length === 0 && (
           <div className="flex h-40 w-full flex-col items-center justify-center gap-4 lg:h-full lg:pb-40 xl:pb-0">
             <p className="xl:text-xl">No items found</p>
             <p className="xl:text-base">Browse other categories</p>

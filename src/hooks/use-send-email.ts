@@ -20,8 +20,10 @@ const useSendEmail = () => {
       if (response.data.error) throw new Error(response.data.error)
       if (response.data.success !== true) throw new Error(response.data.message)
       toast.success(response.data.message)
+      return true
     } catch (error: any) {
-      toast.error('Email failed:', error.message)
+      toast.error(`Email failed: ${error.message}`)
+      return false
     } finally {
       setLoading(false)
     }

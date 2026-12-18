@@ -26,9 +26,9 @@ const AddItem = () => {
   useAutosizeTextArea(textAreaRef.current, inputs.desc)
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault
+    e.preventDefault()
 
-    const formData = new FormData(e.currentTarget)
+    const formData = new FormData()
     formData.append('image', inputs.image as Blob)
     formData.append('title', inputs.title)
     formData.append('price', String(inputs.price))
@@ -75,7 +75,7 @@ const AddItem = () => {
           <input
             required
             className="form-input rounded-none border-30-light"
-            placeholder="Enter price in Interior"
+            placeholder="Enter price in ₹"
             type="number"
             value={inputs.price}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
