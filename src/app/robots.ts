@@ -7,7 +7,13 @@ const robots = (): MetadataRoute.Robots => {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/login', '/create-items', '/delete-items', '/api']
+      disallow: [
+        '/login',
+        '/create-items',
+        '/delete-items',
+        '/edit-item',
+        '/api'
+      ]
     },
     sitemap: `${siteUrl}/sitemap.xml`
   }
