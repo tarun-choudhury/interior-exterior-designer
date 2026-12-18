@@ -1,34 +1,44 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
-import Button from '@/common/button'
+import ChatIcon from '@/assets/svg/chat-icon'
+import ImagesIcon from '@/assets/svg/images-icon'
+import MailIcon from '@/assets/svg/mail-icon'
+import LinkButton from '@/common/link-button'
+import { siteUrl } from '@/helpers/site'
+import formatPrice from '@/utils/format-price'
+import whatsappLink from '@/utils/whatsapp-link'
 
 interface ItemCardProps {
+  _id: string
   title: string
-  image_url: string
-  price: string
+  price: number | string | null
   desc: string
-  setImageZoom: (zoom: boolean) => void
-  setImageZoomLink: (link: string) => void
-  setImageZoomTitle: (title: string) => void
+  category: string
+  images: string[]
+  openLightbox: (images: string[], title: string) => void
   setPopup: (popup: boolean) => void
   setSelectedItem: (item: any) => void
 }
 
 const ItemCard = ({
+  _id,
   title,
-  image_url,
   price,
   desc,
-  setImageZoom,
-  setImageZoomLink,
-  setImageZoomTitle,
+  category,
+  images,
+  openLightbox,
   setPopup,
   setSelectedItem
 }: ItemCardProps) => {
   const descRef = useRef<HTMLParagraphElement>(null)
   const [showMore, setShowMore] = useState(false)
   const [showLink, setShowLink] = useState(false)
+  const priceText = formatPrice(price)
+  const pageUrl = `${siteUrl}/catalogue/${category}#item-${_id}`
+  const priceNote = price === null || price === '' ? '' : ` (${priceText})`
+  const message = `Hi, I'm interested in "${title}"${priceNote} from your catalogue: ${pageUrl}`
 
   useEffect(() => {
     if (descRef.current) {
@@ -37,61 +47,85 @@ const ItemCard = ({
   }, [])
 
   return (
-    <div
-      className={`flex w-full flex-col gap-2 ${!showMore && 'md:h-[27rem] xl:h-[27rem]'} bg-white p-6 outline outline-1 outline-30 transition-all hover:-translate-y-1 hover:shadow-lg md:p-4 2xl:w-64`}
+    <article
+      className="flex scroll-mt-24 flex-col border border-60 bg-white transition-all hover:shadow-lg motion-safe:hover:-translate-y-1"
+      id={`item-${_id}`}
     >
-      <div className="p-1">
-        <div className="group relative">
-          <div className="relative -right-1 -top-0.5 left-1 h-48 transition-all group-hover:-translate-x-1 group-hover:translate-y-0.5 md:h-40">
-            <Image
-              fill
-              alt={title}
-              className="bg-60-light object-contain"
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 33vw, (max-width: 1536px) 25vw, 20vw"
-              src={image_url}
-            />
-          </div>
-          <div
-            className="absolute -left-1 right-1 top-0.5 h-48 w-full rounded-none border border-30 bg-transparent transition-all hover:cursor-pointer group-hover:-translate-y-0.5 group-hover:translate-x-1 md:h-40"
+      <button
+        aria-label={`View ${images.length === 1 ? 'the photo' : `all ${images.length} photos`} of ${title}`}
+        className="group relative block aspect-[4/3] overflow-hidden bg-60"
+        type="button"
+        onClick={() => {
+          openLightbox(images, title)
+        }}
+      >
+        <Image
+          fill
+          alt={title}
+          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          src={images[0]}
+        />
+        {images.length > 1 && (
+          <span className="absolute bottom-3 right-3 flex items-center gap-1 bg-60-dark/80 px-2 py-1 text-sm text-white">
+            <ImagesIcon className="size-4" />
+            {images.length}
+          </span>
+        )}
+      </button>
+      <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+        <h2 className="font-serif text-2xl font-semibold leading-tight">
+          {title}
+        </h2>
+        <p className="text-lg font-semibold">{priceText}</p>
+        {desc && (
+          <p
+            ref={descRef}
+            className={`whitespace-pre-line text-30-light ${!showMore && 'line-clamp-3'}`}
+          >
+            {desc}
+          </p>
+        )}
+        {showLink && (
+          <button
+            aria-expanded={showMore}
+            className="w-fit text-sm font-medium text-30 underline underline-offset-4 hover:text-30-dark"
+            type="button"
             onClick={() => {
-              setImageZoom(true)
-              setImageZoomLink(image_url)
-              setImageZoomTitle(title)
+              setShowMore(!showMore)
             }}
-          ></div>
+          >
+            {showMore ? 'Show less' : 'Show more'}
+          </button>
+        )}
+        <div className="mt-auto flex flex-col gap-2 pt-4">
+          <LinkButton
+            external
+            full
+            href={whatsappLink(message)}
+            icon={<ChatIcon className="size-5" />}
+            text="Enquire on WhatsApp"
+            variant="primary"
+          />
+          <button
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-60-dark px-6 py-2 text-base font-medium text-60-dark transition-colors hover:bg-60"
+            type="button"
+            onClick={() => {
+              setSelectedItem({
+                title,
+                image_url: images[0],
+                price: priceText,
+                desc: `${desc || title}\n\nPage: ${pageUrl}`
+              })
+              setPopup(true)
+            }}
+          >
+            <MailIcon className="size-5" />
+            Email enquiry
+          </button>
         </div>
       </div>
-      <p className="md:text-lg lg:text-xl xl:text-lg">Rs {price}</p>
-      <h2 className="md:text-lg lg:text-xl xl:text-lg">{title}</h2>
-      <p
-        ref={descRef}
-        className={`whitespace-pre-line text-xs text-30-light ${!showMore && 'max-h-16 overflow-hidden'} `}
-      >
-        {desc}
-      </p>
-      {showLink && (
-        <button
-          className="w-fit text-xs text-30"
-          onClick={() => {
-            setShowMore(!showMore)
-          }}
-        >
-          {showMore ? 'Show Less' : '...Show More'}
-        </button>
-      )}
-      <div className="mt-auto">
-        <Button
-          loading={false}
-          onclick={() => {
-            setSelectedItem({ title, image_url, price, desc })
-            setPopup(true)
-          }}
-          text="Place Order"
-          type="button"
-          width={0}
-        />
-      </div>
-    </div>
+    </article>
   )
 }
 

@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react'
+import { ChangeEvent, FormEvent, useEffect, useRef } from 'react'
 
 import XClose from '@/assets/svg/x-close'
 import Button from '@/common/button'
@@ -8,7 +8,10 @@ interface EmailPopupProps {
   setPopup: (value: boolean) => void
   email: string
   setEmail: (value: string) => void
+  website: string
+  setWebsite: (value: string) => void
   userEmail: string
+  itemTitle: string
   loading: boolean
   handleClick: () => void
   handleChangeEmail: () => void
@@ -19,95 +22,129 @@ const EmailPopup = ({
   setPopup,
   email,
   setEmail,
+  website,
+  setWebsite,
   userEmail,
+  itemTitle,
   loading,
   handleClick,
   handleChangeEmail
 }: EmailPopupProps) => {
-  // Hidden from people, only bots fill it in
-  const honeypot = (
-    <input
-      aria-hidden="true"
-      autoComplete="off"
-      className="sr-only"
-      name="website"
-      tabIndex={-1}
-      type="text"
-    />
-  )
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  // A modal dialog keeps Tab inside it, focus goes back to the enquiry button on close
+  useEffect(() => {
+    if (!popup) return
+    const trigger = document.activeElement as HTMLElement | null
+    dialogRef.current?.showModal()
+    dialogRef.current
+      ?.querySelector<HTMLInputElement>('#enquiry-email')
+      ?.focus()
+    return () => {
+      trigger?.focus()
+    }
+  }, [popup])
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    handleClick()
+  }
 
   return (
     <>
-      {popup && userEmail === '' && (
-        <div className="fixed left-1/2 top-1/3 z-20 w-[calc(100vw-2rem)] max-w-7xl -translate-x-1/2 -translate-y-1/3 space-y-2 bg-white p-4 shadow-lg outline outline-1 outline-30 sm:w-[30rem]">
-          <button
-            className="ml-auto block w-fit transition-all hover:scale-105"
-            onClick={() => setPopup(false)}
-          >
-            <XClose stroke="stroke-30" />
-          </button>
-          <div className="space-y-4 p-6 pt-0">
-            {honeypot}
-            <div className="space-y-1">
-              <label className="text-sm text-30-light">Your Email</label>
-              <input
-                required
-                className="form-input rounded-none border-30-light font-serif placeholder:font-sans"
-                placeholder="Enter your email here"
-                type="email"
-                value={email}
-                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                  setEmail(e.target.value)
-                }
-              />
-            </div>
-            <div className="flex justify-center py-1">
-              <Button
-                loading={loading}
-                onclick={handleClick}
-                text="Place Order"
-                type="submit"
-                width={12}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-      {popup && userEmail !== '' && (
-        <div className="fixed left-1/2 top-1/3 z-20 w-[calc(100vw-2rem)] max-w-7xl -translate-x-1/2 -translate-y-1/3 space-y-4 bg-white p-4 shadow-lg outline outline-1 outline-30 sm:w-80">
-          <button
-            className="ml-auto block w-fit transition-all hover:scale-105"
-            onClick={() => setPopup(false)}
-          >
-            <XClose stroke="stroke-30" />
-          </button>
-          <div className="space-y-4 p-6 pt-0">
-            {honeypot}
-            <h1 className="text-center text-xl">Confirm Order?</h1>
-            <div className="space-y-1 text-center">
-              <h1 className="text-sm text-30-light">
-                We&apos;ll contact you at
-              </h1>
-              <h1 className="break-all font-serif text-sm">{userEmail}</h1>
+      {popup && (
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="email-popup-title"
+          className="w-[calc(100vw-2rem)] max-w-md border border-60 bg-white p-0 text-60-dark shadow-lg backdrop:bg-60-dark/40"
+          onCancel={(e) => {
+            e.preventDefault()
+            setPopup(false)
+          }}
+        >
+          <form className="flex flex-col gap-5 p-6" onSubmit={handleSubmit}>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col gap-1">
+                <h2
+                  className="font-serif text-2xl font-semibold"
+                  id="email-popup-title"
+                >
+                  Enquire by email
+                </h2>
+                <p className="text-30-light">{itemTitle}</p>
+              </div>
               <button
-                className="text-xs text-30 underline underline-offset-4"
-                disabled={loading}
-                onClick={handleChangeEmail}
+                aria-label="Close"
+                className="-mr-2 -mt-2 flex size-12 shrink-0 items-center justify-center transition-colors hover:bg-60-light"
+                type="button"
+                onClick={() => {
+                  setPopup(false)
+                }}
               >
-                Change email
+                <XClose stroke="stroke-current" />
               </button>
             </div>
-            <div className="flex justify-center py-1">
-              <Button
-                loading={loading}
-                onclick={handleClick}
-                text="Confirm"
-                type="submit"
-                width={12}
-              />
-            </div>
-          </div>
-        </div>
+
+            {userEmail === '' ? (
+              <div className="flex flex-col gap-1">
+                <label className="text-sm font-medium" htmlFor="enquiry-email">
+                  Your email
+                </label>
+                <input
+                  required
+                  autoComplete="email"
+                  className="form-input"
+                  id="enquiry-email"
+                  placeholder="you@example.com"
+                  type="email"
+                  value={email}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                    setEmail(e.target.value)
+                  }
+                />
+                <p className="text-sm text-30-light">
+                  We&apos;ll reply to this address about the design.
+                </p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-1">
+                <p className="text-sm text-30-light">
+                  We&apos;ll reply to you at
+                </p>
+                <p className="break-all font-medium">{userEmail}</p>
+                <button
+                  className="w-fit text-sm text-30 underline underline-offset-4 hover:text-30-dark"
+                  disabled={loading}
+                  type="button"
+                  onClick={handleChangeEmail}
+                >
+                  Change email
+                </button>
+              </div>
+            )}
+
+            <Button
+              loading={loading}
+              onclick={() => {}}
+              text="Send enquiry"
+              type="submit"
+              width={0}
+            />
+            {/* Hidden from people, only bots fill it in */}
+            <input
+              aria-hidden="true"
+              autoComplete="off"
+              className="sr-only"
+              name="website"
+              tabIndex={-1}
+              type="text"
+              value={website}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setWebsite(e.target.value)
+              }
+            />
+          </form>
+        </dialog>
       )}
     </>
   )
