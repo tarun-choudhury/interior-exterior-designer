@@ -1,13 +1,12 @@
-import sgMail from '@sendgrid/mail'
 import { NextRequest, NextResponse } from 'next/server'
+import { Resend } from 'resend'
 
 import { createRateLimit, getIp } from '@/helpers/rate-limit'
 
-// Set up SendGrid API key
-sgMail.setApiKey(process.env.SENDGRID_API_KEY as string)
-
 const emailLimit = createRateLimit(5, 60 * 60 * 1000)
 const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// Resend's shared test sender, it only delivers to the Resend account's own address
+const defaultFrom = 'Interior Exterior Designer <onboarding@resend.dev>'
 
 interface EmailBody {
   from: string
@@ -56,17 +55,31 @@ export async function POST(request: NextRequest) {
         success: false
       })
 
+    const apiKey = process.env.RESEND_API_KEY
+    const to = process.env.ORDER_EMAIL_TO || process.env.EMAIL
+
+    if (!apiKey)
+      return NextResponse.json(
+        { error: 'Email is not set up: RESEND_API_KEY is missing' },
+        { status: 500 }
+      )
+    else if (!to)
+      return NextResponse.json(
+        { error: 'Email is not set up: ORDER_EMAIL_TO or EMAIL is missing' },
+        { status: 500 }
+      )
+
     emailLimit.hit(ip)
 
-    const mailOptions = {
-      from: process.env.EMAIL as string,
-      to: process.env.EMAIL as string,
+    const resend = new Resend(apiKey)
+    const { error } = await resend.emails.send({
+      from: process.env.EMAIL_FROM || defaultFrom,
+      to,
       replyTo: from,
       subject: String(subject),
       text: `Title: ${title}\n\nPrice: ${price}\n\nDescription:\n${desc}\n\nImage: ${image_url}\n\nCustomer Email: ${from}`
-    }
-
-    await sgMail.send(mailOptions)
+    })
+    if (error) throw new Error(error.message)
 
     return NextResponse.json({
       message: 'Order placed successfully',
