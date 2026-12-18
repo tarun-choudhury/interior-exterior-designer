@@ -24,6 +24,18 @@ const EmailPopup = ({
   handleClick,
   handleChangeEmail
 }: EmailPopupProps) => {
+  // Hidden from people, only bots fill it in
+  const honeypot = (
+    <input
+      aria-hidden="true"
+      autoComplete="off"
+      className="sr-only"
+      name="website"
+      tabIndex={-1}
+      type="text"
+    />
+  )
+
   return (
     <>
       {popup && userEmail === '' && (
@@ -35,6 +47,7 @@ const EmailPopup = ({
             <XClose stroke="stroke-30" />
           </button>
           <div className="space-y-4 p-6 pt-0">
+            {honeypot}
             <div className="space-y-1">
               <label className="text-sm text-30-light">Your Email</label>
               <input
@@ -69,6 +82,7 @@ const EmailPopup = ({
             <XClose stroke="stroke-30" />
           </button>
           <div className="space-y-4 p-6 pt-0">
+            {honeypot}
             <h1 className="text-center text-xl">Confirm Order?</h1>
             <div className="space-y-1 text-center">
               <h1 className="text-sm text-30-light">
