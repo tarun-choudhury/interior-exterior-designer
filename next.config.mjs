@@ -10,7 +10,14 @@ const nextConfig = {
   //     ],
   //   }
   // },
+  // Stop next dev from writing an AGENTS.md into the repo
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false
+  },
   images: {
+    // Next 16 only allows quality 75 unless listed, the hero carousel and image zoom use 100
+    qualities: [75, 100],
     remotePatterns: [
       {
         protocol: 'https',

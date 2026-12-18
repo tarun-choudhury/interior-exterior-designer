@@ -3,11 +3,11 @@ import { NextResponse } from 'next/server'
 import connect from '@/db/db-config'
 import Item from '@/models/item'
 
-connect()
-
 export const revalidate = 0
 export async function GET() {
   try {
+    await connect()
+
     const items = await Item.find()
 
     if (!items) {

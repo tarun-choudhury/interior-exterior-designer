@@ -35,9 +35,14 @@ const createRateLimit = (limit: number, windowMs: number) => {
   return { hit, limited, reset }
 }
 
+// request.ip was removed in Next 15, so read the proxy headers instead
 const getIp = (request: NextRequest) => {
   const forwarded = request.headers.get('x-forwarded-for')
-  return request.ip || forwarded?.split(',')[0].trim() || 'unknown'
+  return (
+    forwarded?.split(',')[0].trim() ||
+    request.headers.get('x-real-ip') ||
+    'unknown'
+  )
 }
 
 export { createRateLimit, getIp }

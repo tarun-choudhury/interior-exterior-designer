@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 
 import { verifyToken } from '@/helpers/token'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname
 
   const isProtectedPath = path === '/create-items' || path === '/delete-items'

@@ -7,8 +7,6 @@ import { verifyToken } from '@/helpers/token'
 import Category from '@/models/category'
 import Item from '@/models/item'
 
-connect()
-
 export async function POST(request: NextRequest) {
   try {
     if (!(await verifyToken(request.cookies.get('token')?.value)))
@@ -30,6 +28,8 @@ export async function POST(request: NextRequest) {
         message: 'Invalid item ids',
         success: false
       })
+
+    await connect()
 
     // Take the image ids from the database rather than trusting the client
     const items = await Item.find({ _id: { $in: itemIds } })
