@@ -9,7 +9,9 @@ interface EmailPopupProps {
   email: string
   setEmail: (value: string) => void
   userEmail: string
+  loading: boolean
   handleClick: () => void
+  handleChangeEmail: () => void
 }
 
 const EmailPopup = ({
@@ -18,7 +20,9 @@ const EmailPopup = ({
   email,
   setEmail,
   userEmail,
-  handleClick
+  loading,
+  handleClick,
+  handleChangeEmail
 }: EmailPopupProps) => {
   return (
     <>
@@ -46,7 +50,7 @@ const EmailPopup = ({
             </div>
             <div className="flex justify-center py-1">
               <Button
-                loading={false}
+                loading={loading}
                 onclick={handleClick}
                 text="Place Order"
                 type="submit"
@@ -66,9 +70,22 @@ const EmailPopup = ({
           </button>
           <div className="space-y-4 p-6 pt-0">
             <h1 className="text-center text-xl">Confirm Order?</h1>
+            <div className="space-y-1 text-center">
+              <h1 className="text-sm text-30-light">
+                We&apos;ll contact you at
+              </h1>
+              <h1 className="break-all font-serif text-sm">{userEmail}</h1>
+              <button
+                className="text-xs text-30 underline underline-offset-4"
+                disabled={loading}
+                onClick={handleChangeEmail}
+              >
+                Change email
+              </button>
+            </div>
             <div className="flex justify-center py-1">
               <Button
-                loading={false}
+                loading={loading}
                 onclick={handleClick}
                 text="Confirm"
                 type="submit"

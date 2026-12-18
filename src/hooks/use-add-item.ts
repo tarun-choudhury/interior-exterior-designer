@@ -21,7 +21,7 @@ const useAddItem = () => {
       toast.success('Item added successfully')
       await setGlobalItems([...globalItems, response.data.item])
     } catch (error: any) {
-      toast.error('items add failed:', error.message)
+      toast.error(`Item add failed: ${error.message}`)
     } finally {
       setLoading(false)
     }

@@ -1,11 +1,14 @@
-'use client'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-
-import Button from '@/common/button'
 
 const ContactUs = () => {
-  const router = useRouter()
+  const contactLinks = [
+    {
+      href: 'mailto:tarun.choudhury@interior-designers.in',
+      text: 'Email'
+    },
+    { href: 'https://wa.me/919007992282', text: 'WhatsApp' }
+  ]
+
   return (
     <div className="mb-20 flex w-full flex-col items-start bg-60-light sm:mb-0 sm:flex-row">
       {/* Left Side: Contact Info */}
@@ -19,24 +22,18 @@ const ContactUs = () => {
           </div>
         </div>
         <div className="flex flex-col items-center gap-4 pr-10 md:justify-center xl:flex-row xl:justify-start xl:gap-10 xl:px-6">
-          <Button
-            loading={false}
-            onclick={() => {
-              router.push('mailto:tarun.choudhury@interior-designers.in')
-            }}
-            text="Email"
-            type="button"
-            width={12}
-          />
-          <Button
-            loading={false}
-            onclick={() => {
-              router.push('https://wa.me/91 9007992282')
-            }}
-            text="WhatsApp"
-            type="button"
-            width={12}
-          />
+          {/* Styled like the common Button, which renders a <button> and can't sit inside a link */}
+          {contactLinks.map((link) => (
+            <div key={link.text} className="p-1">
+              <a className="group relative block w-48" href={link.href}>
+                <div className="btn btn-lg absolute -right-1 -top-0.5 left-1 size-full rounded-none bg-10 text-transparent shadow transition-all group-hover:-translate-x-1 group-hover:translate-y-0.5"></div>
+                <div className="btn btn-lg absolute -left-1 right-1 top-0.5 size-full rounded-none border border-30 bg-transparent transition-all group-hover:-translate-y-0.5 group-hover:translate-x-1"></div>
+                <div className="btn btn-lg w-full rounded-none bg-transparent text-30">
+                  {link.text}
+                </div>
+              </a>
+            </div>
+          ))}
         </div>
       </div>
 

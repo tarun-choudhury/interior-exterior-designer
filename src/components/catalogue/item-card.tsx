@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import Button from '@/common/button'
 
 interface ItemCardProps {
-  loading: boolean
   title: string
   image_url: string
   price: number
@@ -13,11 +12,9 @@ interface ItemCardProps {
   setImageZoomLink: (link: string) => void
   setPopup: (popup: boolean) => void
   setSelectedItem: (item: any) => void
-  userEmail: string
 }
 
 const ItemCard = ({
-  loading,
   title,
   image_url,
   price,
@@ -25,8 +22,7 @@ const ItemCard = ({
   setImageZoom,
   setImageZoomLink,
   setPopup,
-  setSelectedItem,
-  userEmail
+  setSelectedItem
 }: ItemCardProps) => {
   const descRef = useRef<HTMLParagraphElement>(null)
   const [showMore, setShowMore] = useState(false)
@@ -82,11 +78,8 @@ const ItemCard = ({
       )}
       <div className="mt-auto">
         <Button
-          loading={loading}
+          loading={false}
           onclick={() => {
-            console.log('userEmail', userEmail)
-            console.log('IMAGE URL', image_url)
-            console.log('Type', typeof image_url)
             setSelectedItem({ title, image_url, price, desc })
             setPopup(true)
           }}

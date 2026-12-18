@@ -15,7 +15,7 @@ const useGetItemsByCat = (id: any) => {
           throw new Error(response.data.message)
         setItems(response.data.items)
       } catch (error: any) {
-        toast.error('Items fetch failed:', error.message)
+        toast.error(`Items fetch failed: ${error.message}`)
       } finally {
         setLoading(false)
       }

@@ -11,13 +11,14 @@ const Footer = () => {
         <div className="col-span-1 flex flex-col gap-2 px-4 sm:col-span-2 sm:px-10 lg:col-span-3 xl:col-span-2 xl:my-20">
           <Link
             className="w-fit text-3xl tracking-wider text-30 transition-all md:text-3xl lg:mb-2"
-            href=""
+            href="/"
           >
             Interior Exterior Designer
           </Link>
           <div className="flex items-center px-1 text-sm">
             <Link
               className="w-fit tracking-wider transition-all hover:text-30"
+              // TODO: add the Facebook page URL
               href=""
             >
               Facebook
@@ -25,6 +26,7 @@ const Footer = () => {
             <Dot />
             <Link
               className="w-fit tracking-wider transition-all hover:text-30"
+              // TODO: add the IndiaMart page URL
               href=""
             >
               IndiaMart
@@ -32,7 +34,7 @@ const Footer = () => {
             <Dot />
             <Link
               className="w-fit tracking-wider transition-all hover:text-30"
-              href="https://wa.me/91 9007992282"
+              href="https://wa.me/919007992282"
             >
               WhatsApp
             </Link>
