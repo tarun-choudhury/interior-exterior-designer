@@ -6,10 +6,11 @@ import Button from '@/common/button'
 interface ItemCardProps {
   title: string
   image_url: string
-  price: number
+  price: string
   desc: string
   setImageZoom: (zoom: boolean) => void
   setImageZoomLink: (link: string) => void
+  setImageZoomTitle: (title: string) => void
   setPopup: (popup: boolean) => void
   setSelectedItem: (item: any) => void
 }
@@ -21,6 +22,7 @@ const ItemCard = ({
   desc,
   setImageZoom,
   setImageZoomLink,
+  setImageZoomTitle,
   setPopup,
   setSelectedItem
 }: ItemCardProps) => {
@@ -54,12 +56,13 @@ const ItemCard = ({
             onClick={() => {
               setImageZoom(true)
               setImageZoomLink(image_url)
+              setImageZoomTitle(title)
             }}
           ></div>
         </div>
       </div>
-      <h1 className="md:text-lg lg:text-xl xl:text-lg">Rs {price}</h1>
-      <h1 className="md:text-lg lg:text-xl xl:text-lg">{title}</h1>
+      <p className="md:text-lg lg:text-xl xl:text-lg">Rs {price}</p>
+      <h2 className="md:text-lg lg:text-xl xl:text-lg">{title}</h2>
       <p
         ref={descRef}
         className={`whitespace-pre-line text-xs text-30-light ${!showMore && 'max-h-16 overflow-hidden'} `}

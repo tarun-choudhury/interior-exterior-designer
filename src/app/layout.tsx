@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast'
 
 import Footer from '@/common/footer'
 import Nav from '@/common/nav'
+import { description, openGraph, siteName, siteUrl } from '@/helpers/site'
 import './globals.css'
 
 const juliusSansOne = Julius_Sans_One({
@@ -23,9 +24,24 @@ const italianno = Italianno({
 })
 
 export const metadata: Metadata = {
-  title: 'Interior Exterior Designer',
-  description: `Welcome to Interior Exterior Designer, your premier destination for bespoke furniture painting, and renovation services.
-With over 18 years of experience, we have established ourselves as a trusted name in the industry, delivering unparalleled craftsmanship and exceptional service.`
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${siteName} | Custom Furniture and Interiors in Kolkata`,
+    template: `%s | ${siteName}`
+  },
+  description,
+  applicationName: siteName,
+  openGraph: {
+    ...openGraph,
+    title: siteName,
+    description,
+    url: '/'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteName,
+    description
+  }
 }
 
 const RootLayout = ({

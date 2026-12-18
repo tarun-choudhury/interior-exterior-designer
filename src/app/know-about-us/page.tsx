@@ -1,4 +1,16 @@
+import type { Metadata } from 'next'
+
 import { default as data } from '@/assets/json/about-us.json'
+import { pageMetadata } from '@/helpers/site'
+
+const description =
+  'Over 18 years of custom furniture, painting, false ceilings and renovation across Kolkata. Read about our services, process and clients.'
+
+export const metadata: Metadata = pageMetadata({
+  title: 'About Us',
+  description,
+  path: '/know-about-us'
+})
 
 const AboutUs = () => {
   return (
@@ -9,78 +21,78 @@ const AboutUs = () => {
           <h1 className="ml-10 text-xl md:text-2xl xl:text-3xl">
             {data.aboutUs.title}
           </h1>
-          <h1 className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
+          <p className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
             {data.aboutUs.desc}
-          </h1>
+          </p>
         </div>
         {/* This is Our Expertise section */}
         <div className="flex flex-col gap-4">
-          <h1 className="ml-10 text-xl md:text-2xl xl:text-3xl">
+          <h2 className="ml-10 text-xl md:text-2xl xl:text-3xl">
             {data.ourExpertise.title}
-          </h1>
-          <h1 className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
+          </h2>
+          <p className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
             {data.ourExpertise.desc}
-          </h1>
+          </p>
           <ul className="flex list-disc flex-col font-serif text-xs font-light md:text-sm xl:text-base">
             {data.ourExpertise.list.map((item, index) => (
               <li key={index} className="">
-                <h1 className="">
+                <p className="">
                   <span className="font-bold">{item.title}</span>
                   {item.desc}
-                </h1>
+                </p>
               </li>
             ))}
           </ul>
         </div>
         {/* This is Our Process section */}
         <div className="flex flex-col gap-4">
-          <h1 className="ml-10 text-xl md:text-2xl xl:text-3xl">
+          <h2 className="ml-10 text-xl md:text-2xl xl:text-3xl">
             {data.ourProcess.title}
-          </h1>
+          </h2>
           <ul className="flex list-disc flex-col font-serif text-xs font-light md:text-sm xl:text-base">
             {data.ourProcess.list.map((item, index) => (
               <li key={index} className="">
-                <h1 className="">{item}</h1>
+                <p className="">{item}</p>
               </li>
             ))}
           </ul>
         </div>
         {/* This is Our Clients section */}
         <div className="flex flex-col gap-4">
-          <h1 className="ml-10 text-xl md:text-2xl xl:text-3xl">
+          <h2 className="ml-10 text-xl md:text-2xl xl:text-3xl">
             {data.ourClients.title}
-          </h1>
-          <h1 className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
+          </h2>
+          <p className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
             {data.ourClients.desc}
-          </h1>
+          </p>
         </div>
         {/* This is Our Location section */}
         <div className="flex flex-col gap-4">
-          <h1 className="ml-10 text-xl md:text-2xl xl:text-3xl">
+          <h2 className="ml-10 text-xl md:text-2xl xl:text-3xl">
             {data.ourLocation.title}
-          </h1>
-          <h1 className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
+          </h2>
+          <p className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
             {data.ourLocation.desc}
-          </h1>
+          </p>
         </div>
         {/* This is Why Chose Us section */}
         <div className="flex flex-col gap-4">
-          <h1 className="ml-10 text-xl md:text-2xl xl:text-3xl">
+          <h2 className="ml-10 text-xl md:text-2xl xl:text-3xl">
             {data.whyChooseUs.title}
-          </h1>
+          </h2>
           <ul className="flex list-disc flex-col font-serif text-xs font-light md:text-sm xl:text-base">
             {data.whyChooseUs.list.map((item, index) => (
               <li key={index} className="">
-                <h1 className="">
+                <p className="">
                   <span className="font-bold">{item.title}</span>
                   {item.desc}
-                </h1>
+                </p>
               </li>
             ))}
           </ul>
-          <h1 className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
+          <p className="whitespace-pre-line font-serif text-xs font-light md:text-sm xl:text-base">
             {data.whyChooseUs.desc}
-          </h1>
+          </p>
         </div>
       </div>
     </div>

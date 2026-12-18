@@ -1,5 +1,17 @@
+import type { Metadata } from 'next'
+
 import jsonData from '@/assets/json/links.json'
 import Option from '@/components/catalogue/option'
+import { pageMetadata } from '@/helpers/site'
+
+const description =
+  'Browse past works by Interior Exterior Designer in Kolkata: kitchens, living rooms, bedrooms, false ceilings, door panelling, louvers, painting and renovation.'
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Catalogue',
+  description,
+  path: '/catalogue'
+})
 
 const Catalogue = () => {
   const links = jsonData.links
