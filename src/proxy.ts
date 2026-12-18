@@ -6,7 +6,10 @@ import { verifyToken } from '@/helpers/token'
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname
 
-  const isProtectedPath = path === '/create-items' || path === '/delete-items'
+  const isProtectedPath =
+    path === '/create-items' ||
+    path === '/delete-items' ||
+    path.startsWith('/edit-item/')
   const isAdminApi = path.startsWith('/api/items/') && request.method !== 'GET'
 
   const token = request.cookies.get('token')?.value
@@ -31,5 +34,11 @@ export async function proxy(request: NextRequest) {
 
 // See "Matching Paths" below to learn more
 export const config = {
-  matcher: ['/login', '/create-items', '/delete-items', '/api/items/:path*']
+  matcher: [
+    '/login',
+    '/create-items',
+    '/delete-items',
+    '/edit-item/:path*',
+    '/api/items/:path*'
+  ]
 }
