@@ -1,10 +1,10 @@
 import mongoose from 'mongoose'
+import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 
 import connect from '@/db/db-config'
-import deleteImg from '@/helpers/delete-img'
+import { deleteImgs } from '@/helpers/delete-img'
 import { verifyToken } from '@/helpers/token'
-import Category from '@/models/category'
 import Item from '@/models/item'
 
 export async function POST(request: NextRequest) {
@@ -33,18 +33,18 @@ export async function POST(request: NextRequest) {
 
     // Take the image ids from the database rather than trusting the client
     const items = await Item.find({ _id: { $in: itemIds } })
+    const publicIds = new Set<string>()
+    items.forEach((item: any) => {
+      publicIds.add(item.public_id)
+      item.images.forEach((image: any) => publicIds.add(image.public_id))
+    })
 
-    const results = await Promise.all(
-      items.map((item: any) => deleteImg(item.public_id))
-    )
-    if (results.includes('Image deletion failed'))
+    if (!(await deleteImgs([...publicIds])))
       throw new Error('Image deletion failed')
 
     await Item.deleteMany({ _id: { $in: itemIds } })
-    await Category.updateMany(
-      { items: { $in: itemIds } },
-      { $pull: { items: { $in: itemIds } } }
-    )
+
+    revalidatePath('/catalogue', 'layout')
 
     const response = {
       message: 'Items deleted successfully',

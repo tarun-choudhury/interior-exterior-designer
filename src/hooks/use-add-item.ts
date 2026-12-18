@@ -6,7 +6,7 @@ import useDeleteItemsState from '@/global/delete-items-state'
 
 const useAddItem = () => {
   const [loading, setLoading] = useState(false)
-  const { globalItems, setGlobalItems }: any = useDeleteItemsState()
+  const { globalItems, setGlobalItems } = useDeleteItemsState()
 
   const addItem = async (data: FormData) => {
     setLoading(true)
@@ -19,9 +19,11 @@ const useAddItem = () => {
       if (response.data.error) throw new Error(response.data.error)
       if (response.data.success !== true) throw new Error(response.data.message)
       toast.success('Item added successfully')
-      await setGlobalItems([...globalItems, response.data.item])
+      setGlobalItems([...globalItems, response.data.item])
+      return true
     } catch (error: any) {
       toast.error(`Item add failed: ${error.message}`)
+      return false
     } finally {
       setLoading(false)
     }

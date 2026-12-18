@@ -9,4 +9,10 @@ const deleteImg = async (public_id: string) => {
   }
 }
 
-export default deleteImg
+// Returns false if any image couldn't be deleted, an already missing image counts as deleted
+const deleteImgs = async (publicIds: string[]) => {
+  const results = await Promise.all(publicIds.map((id) => deleteImg(id)))
+  return !results.includes('Image deletion failed')
+}
+
+export { deleteImg, deleteImgs }

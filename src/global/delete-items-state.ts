@@ -2,12 +2,12 @@ import { create } from 'zustand'
 
 interface DeleteItemsState {
   globalItems: any[]
-  setGlobalItems: (newItems: any) => void
+  setGlobalItems: (globalItems: any[]) => void
 }
 
-const useDeleteItemsState = create((set) => ({
+const useDeleteItemsState = create<DeleteItemsState>()((set) => ({
   globalItems: [],
-  setGlobalItems: (newItems: DeleteItemsState) => set({ globalItems: newItems })
+  setGlobalItems: (globalItems: any[]) => set({ globalItems })
 }))
 
 export default useDeleteItemsState
