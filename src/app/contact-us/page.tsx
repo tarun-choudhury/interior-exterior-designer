@@ -1,4 +1,16 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
+
+import { pageMetadata } from '@/helpers/site'
+
+const description =
+  'Contact Interior Exterior Designer in Kolkata by email or WhatsApp for custom furniture, interiors and renovation. Call +91 90079 92282 or +91 97481 13277.'
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact Us',
+  description,
+  path: '/contact-us'
+})
 
 const ContactUs = () => {
   const contactLinks = [
@@ -41,7 +53,7 @@ const ContactUs = () => {
       <div className="relative hidden h-96 w-1/2 sm:block md:h-[28rem] xl:h-[30rem] 2xl:h-[32rem]">
         <Image
           fill
-          alt="Contact Us Image"
+          alt="Living room with wood panelled wall and grey sofa"
           className="object-cover"
           sizes="50vw"
           src="/other images/contact-us.webp"

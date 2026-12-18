@@ -17,7 +17,7 @@ const Aside = () => {
           <Link
             key={i.index}
             className="w-fit transition-all duration-300 hover:tracking-widest hover:text-30"
-            href={i.href}
+            href={`/catalogue/${i.href}`}
           >
             {i.title}
           </Link>

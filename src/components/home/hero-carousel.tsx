@@ -1,3 +1,4 @@
+'use client'
 import {
   type EmblaCarouselType,
   type EmblaEventType,
@@ -98,12 +99,14 @@ const EmblaCarousel = (props: PropType) => {
                 <div className="embla__parallax shadow">
                   <div className="embla__parallax__layer">
                     <Image
-                      alt="Your alt text"
+                      alt={`Interior Exterior Designer project ${index + 1}`}
                       className="embla__slide__img embla__parallax__img lg:h-[44rem] xl:h-[calc(100vh-4rem)]"
-                      height={100000}
-                      quality={100}
+                      height={1280}
+                      preload={index === 0}
+                      // Each slide is a quarter of the screen and the parallax image is 150% of the slide
+                      sizes="38vw"
                       src={`/hero carousal images/${index + 1}.webp`}
-                      width={100000}
+                      width={853}
                     />
                   </div>
                 </div>

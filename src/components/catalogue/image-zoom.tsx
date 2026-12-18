@@ -5,12 +5,14 @@ import XClose from '@/assets/svg/x-close'
 interface ImageZoomProps {
   imageZoom: boolean
   imageZoomLink: string
+  imageZoomTitle: string
   setImageZoom: (zoom: boolean) => void
 }
 
 const ImageZoom = ({
   imageZoom,
   imageZoomLink,
+  imageZoomTitle,
   setImageZoom
 }: ImageZoomProps) => {
   return (
@@ -26,7 +28,7 @@ const ImageZoom = ({
           <div className="relative size-full">
             <Image
               fill
-              alt="title"
+              alt={imageZoomTitle}
               className="object-scale-down"
               quality={100}
               src={imageZoomLink}
