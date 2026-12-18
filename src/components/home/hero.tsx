@@ -28,7 +28,10 @@ const Hero = () => {
           Kitchens, wardrobes, false ceilings, painting and renovation, made to
           measure for your home or office for over 18 years.
         </p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div
+          className="flex flex-col gap-3 sm:flex-row sm:items-center"
+          id="hero-actions"
+        >
           <LinkButton
             external
             href={whatsappLink()}
