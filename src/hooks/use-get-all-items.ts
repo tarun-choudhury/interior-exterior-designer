@@ -6,7 +6,7 @@ import useDeleteItemsState from '@/global/delete-items-state'
 
 const useGetAllItems = () => {
   const [loading, setLoading] = useState(true)
-  const { setGlobalItems }: any = useDeleteItemsState()
+  const { setGlobalItems } = useDeleteItemsState()
 
   useEffect(() => {
     const getItems = async () => {
@@ -18,7 +18,7 @@ const useGetAllItems = () => {
         if (response.data.success !== true)
           throw new Error(response.data.message)
         const data = response.data.items
-        await setGlobalItems(data)
+        setGlobalItems(data)
       } catch (error: any) {
         toast.error(`Items fetch failed: ${error.message}`)
       } finally {

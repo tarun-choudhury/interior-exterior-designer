@@ -3,7 +3,7 @@ Developed by Tanmoy Choudhury (tanmoy-OG) Full Stack
 # Interior Exterior Designer
 
 The website for Interior Exterior Designer: a landing page, a catalogue of past
-work by category with an order-by-email popup, and a small admin area to add and
+work by category with an order-by-email popup, and a small admin area to add, edit and
 delete catalogue items.
 
 ## Stack
@@ -29,7 +29,8 @@ corepack yarn dev
 ```
 
 The site runs at http://localhost:3000. The admin pages are `/login`,
-`/create-items` and `/delete-items`.
+`/create-items`, `/delete-items` and `/edit-item/<id>` (opened from the
+`/delete-items` list).
 
 If you enable Corepack once (`corepack enable`), plain `yarn` works too.
 
@@ -60,6 +61,22 @@ Copy `.env.example` to `.env.local`. Every variable the code reads:
 | `TOKEN_SECRET`     | Secret that signs the admin login token                                                         |
 | `SENDGRID_API_KEY` | SendGrid API key with Mail Send access                                                          |
 | `CLOUDINARY_URL`   | `cloudinary://api_key:api_secret@cloud_name`, read by the Cloudinary SDK                        |
+
+## Migrations
+
+`scripts/migrate-items.mjs` brings existing items up to the current shape. It
+turns string prices (`'899'`, `'₹ 12,500'`, `'500/-'`) into numbers and fills
+`images` from `image_url` and `public_id` for items saved before items had
+several images. It only touches items that still need it, so it's safe to run
+more than once. Prices it can't read are listed for you to fix by hand.
+
+```bash
+node --env-file=.env.local scripts/migrate-items.mjs --dry-run
+node --env-file=.env.local scripts/migrate-items.mjs
+```
+
+Back up the database first (for example with `mongodump`). The old
+`categories` collection is no longer used and can be dropped by hand.
 
 ## Project layout
 

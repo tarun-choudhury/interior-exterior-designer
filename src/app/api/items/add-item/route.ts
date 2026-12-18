@@ -1,13 +1,16 @@
+import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 
 import connect from '@/db/db-config'
+import { deleteImgs } from '@/helpers/delete-img'
 import { verifyToken } from '@/helpers/token'
-import uploadImg from '@/helpers/upload-img'
-import Category from '@/models/category'
+import { uploadImgs } from '@/helpers/upload-img'
+import {
+  validateFields,
+  validateFiles,
+  validateImageCount
+} from '@/helpers/validate-item'
 import Item from '@/models/item'
-
-const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
-const maxImageSize = 10 * 1024 * 1024 // 10 MB
 
 export async function POST(request: NextRequest) {
   try {
@@ -18,60 +21,50 @@ export async function POST(request: NextRequest) {
       )
 
     const form = await request.formData()
-    const image = form.get('image') as File
+    const files = form.getAll('images') as (File | string)[]
     const title = form.get('title') as string
-    const price = form.get('price') as unknown as number
+    const price = form.get('price') as string
     const desc = form.get('desc') as string
     const category = form.get('category') as string
 
-    if (!image || !title || !price || !desc || !category)
+    const errors = validateFields({ title, price, desc, category })
+    const imageError = validateImageCount(files.length) || validateFiles(files)
+    if (imageError) errors.images = imageError
+
+    if (Object.keys(errors).length !== 0)
       return NextResponse.json({
-        message:
-          'Image, name, price, description, and category are all required',
-        success: false
-      })
-    else if (typeof image === 'string' || !imageTypes.includes(image.type))
-      return NextResponse.json({
-        message: 'Image must be a JPEG, PNG, WebP, or AVIF file',
-        success: false
-      })
-    else if (image.size > maxImageSize)
-      return NextResponse.json({
-        message: 'Image must be 10 MB or smaller',
+        errors,
+        message: Object.values(errors)[0],
         success: false
       })
 
     await connect()
 
-    const data = await uploadImg({ file: image, folder: 'items' })
+    const images = await uploadImgs(files as File[], 'items')
 
-    let categoryCluster = await Category.findOne({ name: category })
+    try {
+      const item = await Item.create({
+        image_url: images[0].url,
+        public_id: images[0].public_id,
+        images,
+        title: title.trim(),
+        price: Number(price),
+        desc: desc.trim(),
+        category
+      })
 
-    if (!categoryCluster) {
-      categoryCluster = await Category.create({ name: category })
-      await categoryCluster.save()
-    }
+      revalidatePath('/catalogue', 'layout')
 
-    const item = new Item({
-      image_url: data.secure_url,
-      public_id: data.public_id,
-      title,
-      price,
-      desc,
-      category
-    })
-    if (item) {
-      categoryCluster.items.push(item._id)
-      await item.save()
-      await categoryCluster.save()
-
-      const response = NextResponse.json({
+      const response = {
         item,
         message: 'Item added successfully',
         success: true
-      })
-
-      return response
+      }
+      return NextResponse.json(response)
+    } catch (error: any) {
+      // Don't leave orphaned uploads behind when the item can't be saved
+      await deleteImgs(images.map((image) => image.public_id))
+      throw error
     }
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 })
