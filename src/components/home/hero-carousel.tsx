@@ -91,7 +91,7 @@ const HeroCarousel = () => {
         ref={emblaRef}
         className="cursor-grab overflow-hidden active:cursor-grabbing"
       >
-        <ul className="-ml-4 flex h-[44svh] min-h-72 touch-pan-y touch-pinch-zoom sm:h-[60svh] lg:ml-[-1.6rem] lg:h-[calc(100svh-7.5rem)] lg:min-h-[28rem]">
+        <ul className="-ml-4 flex h-[calc(100svh-9rem)] min-h-56 touch-pan-y touch-pinch-zoom md:h-[calc(100svh-7.5rem)] lg:ml-[-1.6rem] lg:min-h-[28rem]">
           {slides.map((slide) => (
             <li
               key={slide.index}
@@ -107,7 +107,7 @@ const HeroCarousel = () => {
                       alt={slide.alt}
                       className="object-cover"
                       preload={slide.index === 1}
-                      sizes="(max-width: 640px) 125vw, (max-width: 1024px) 65vw, max(40vw, 67vh)"
+                      sizes="(max-width: 640px) max(125vw, 55vh), (max-width: 1024px) max(65vw, 60vh), max(40vw, 67vh)"
                       src={`/hero carousal images/${slide.index}.webp`}
                     />
                   </div>
@@ -117,17 +117,11 @@ const HeroCarousel = () => {
           ))}
         </ul>
       </div>
-      <div className="mx-auto flex min-h-14 max-w-site items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-30 transition-colors hover:text-30-dark"
-          href="/catalogue"
-        >
-          Browse the full catalogue
-          <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+      {/* On phones both controls stay left, the floating WhatsApp button sits on the right */}
+      <div className="mx-auto flex h-20 max-w-site items-center gap-1 px-4 sm:px-6 md:h-14 md:justify-between lg:px-8">
         <button
           aria-label={playing ? 'Pause moving photos' : 'Play moving photos'}
-          className="-mr-3 flex size-11 items-center justify-center text-30-light transition-colors hover:text-30"
+          className="-ml-3 flex size-11 items-center justify-center text-30-light transition-colors hover:text-30 md:order-2 md:-mr-3 md:ml-0"
           type="button"
           onClick={() => {
             setChoice(!playing)
@@ -139,6 +133,16 @@ const HeroCarousel = () => {
             <PlayIcon className="size-5" />
           )}
         </button>
+        <Link
+          className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-30 transition-colors hover:text-30-dark"
+          href="/catalogue"
+        >
+          <span>
+            <span className="hidden md:inline">Browse the full </span>
+            <span className="capitalize md:normal-case">catalogue</span>
+          </span>
+          <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1 max-[359px]:hidden" />
+        </Link>
       </div>
     </section>
   )

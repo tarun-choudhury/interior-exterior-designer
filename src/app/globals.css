@@ -74,19 +74,6 @@
   .footer-link:focus-visible > span {
     background-size: 100% 1px;
   }
-
-  /* Trusted by logos, touch screens have no hover so they always get the full colour */
-  .logo {
-    @apply transition-all duration-300;
-  }
-  @media (hover: hover) {
-    .logo {
-      @apply opacity-60 grayscale;
-    }
-    .logo-item:hover .logo {
-      @apply -translate-y-1 opacity-100 grayscale-0;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

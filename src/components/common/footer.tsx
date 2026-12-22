@@ -24,84 +24,99 @@ const Footer = () => {
 
   return (
     <footer className="mt-auto bg-60 pb-20 md:pb-0">
-      <div className="mx-auto flex max-w-site flex-col items-center px-4 pt-16 text-center sm:px-6 lg:px-8 lg:pt-20">
+      <div className="mx-auto grid max-w-site px-4 pt-12 sm:px-6 md:grid-cols-2 md:gap-x-12 lg:flex lg:flex-col lg:items-center lg:px-8 lg:pt-20 lg:text-center">
         {/* Brand */}
-        <Link
-          className="text-balance font-serif text-4xl font-semibold leading-tight transition-colors hover:text-30 sm:text-5xl lg:text-6xl"
-          href="/"
-        >
-          Interior Exterior Designer
-        </Link>
-        <p className="mt-3 text-balance text-lg text-30-light">
-          Custom furniture and interiors in Kolkata for over 18 years.
-        </p>
+        <div className="md:col-span-2">
+          <Link
+            className="font-serif text-2xl font-semibold leading-tight transition-colors hover:text-30 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center min-[360px]:text-[1.75rem] sm:text-4xl lg:text-6xl"
+            href="/"
+          >
+            Interior Exterior Designer
+          </Link>
+          <p className="mt-1 text-30-light lg:mt-3 lg:text-lg">
+            Custom furniture and interiors in Kolkata for over 18 years.
+          </p>
+        </div>
 
         {/* Contact */}
-        <div className="mt-10 grid w-full border-y border-30-light/30 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          <div className="flex flex-col items-center px-2 py-8">
-            <PhoneIcon className="size-6 text-30" />
-            <h2 className="mb-1 mt-3 font-serif text-2xl font-semibold">
-              Call
-            </h2>
-            {contact.phones.map((phone) => (
-              <a
-                key={phone.tel}
-                className="footer-link"
-                href={`tel:${phone.tel}`}
-              >
-                <span>{phone.display}</span>
-              </a>
-            ))}
+        <div className="mt-8 lg:mt-14 lg:grid lg:w-full lg:grid-cols-3 lg:border-b lg:border-30-light/30">
+          <div className="grid grid-cols-[1.5rem_1fr] gap-x-4 border-t border-30-light/30 py-5 lg:flex lg:flex-col lg:items-center lg:px-2 lg:py-8">
+            <PhoneIcon className="mt-1 size-6 text-30 lg:mt-0" />
+            <div className="lg:contents">
+              <h2 className="font-serif text-2xl font-semibold lg:mb-1 lg:mt-3">
+                Call
+              </h2>
+              <div className="flex flex-wrap gap-x-6 lg:contents">
+                {contact.phones.map((phone) => (
+                  <a
+                    key={phone.tel}
+                    className="footer-link"
+                    href={`tel:${phone.tel}`}
+                  >
+                    <span>{phone.display}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="flex flex-col items-center border-t border-30-light/30 px-2 py-8 md:border-l md:border-t-0">
-            <MailIcon className="size-6 text-30" />
-            <h2 className="mb-1 mt-3 font-serif text-2xl font-semibold">
-              Write
-            </h2>
-            <a className="footer-link" href={`mailto:${contact.email}`}>
-              <span>{contact.email}</span>
-            </a>
-            {socialLinks
-              .filter((link) => link.href !== '')
-              .map((link) => (
-                <a
-                  key={link.text}
-                  className="footer-link"
-                  href={link.href}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span>{link.text}</span>
+          <div className="grid grid-cols-[1.5rem_1fr] gap-x-4 border-t border-30-light/30 py-5 lg:flex lg:flex-col lg:items-center lg:border-l lg:px-2 lg:py-8">
+            <MailIcon className="mt-1 size-6 text-30 lg:mt-0" />
+            <div className="lg:contents">
+              <h2 className="font-serif text-2xl font-semibold lg:mb-1 lg:mt-3">
+                Write
+              </h2>
+              <div className="flex flex-col items-start lg:contents">
+                <a className="footer-link" href={`mailto:${contact.email}`}>
+                  <span>{contact.email}</span>
                 </a>
-              ))}
+                {socialLinks
+                  .filter((link) => link.href !== '')
+                  .map((link) => (
+                    <a
+                      key={link.text}
+                      className="footer-link"
+                      href={link.href}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <span>{link.text}</span>
+                    </a>
+                  ))}
+              </div>
+            </div>
           </div>
-          <div className="flex flex-col items-center border-t border-30-light/30 px-2 py-8 md:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0">
-            <MapPinIcon className="size-6 text-30" />
-            <h2 className="mb-1 mt-3 font-serif text-2xl font-semibold">
-              Visit
-            </h2>
-            <address className="py-2 not-italic">
-              {contact.address.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </address>
-            <a
-              className="footer-link"
-              href={contact.directions}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <span>Get directions</span>
-            </a>
+          <div className="grid grid-cols-[1.5rem_1fr] gap-x-4 border-t border-30-light/30 py-5 lg:flex lg:flex-col lg:items-center lg:border-l lg:px-2 lg:py-8">
+            <MapPinIcon className="mt-1 size-6 text-30 lg:mt-0" />
+            <div className="lg:contents">
+              <h2 className="font-serif text-2xl font-semibold lg:mb-1 lg:mt-3">
+                Visit
+              </h2>
+              <address className="py-2 not-italic">
+                {contact.address.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </address>
+              <a
+                className="footer-link"
+                href={contact.directions}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>Get directions</span>
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Categories */}
         <nav
           aria-label="Catalogue categories"
-          className="max-w-4xl py-8 lg:py-10"
+          className="border-t border-30-light/30 py-5 md:mt-8 lg:mt-0 lg:max-w-4xl lg:border-t-0 lg:py-10"
         >
-          <ul className="flex flex-wrap justify-center gap-x-6 lg:gap-x-8">
+          <h2 className="font-serif text-2xl font-semibold lg:hidden">
+            Categories
+          </h2>
+          <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 md:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center lg:gap-x-8">
             {links.map((i) => (
               <li key={i.index}>
                 <Link
@@ -117,7 +132,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-30-light/30">
-        <div className="mx-auto flex max-w-site flex-col items-center gap-x-8 p-4 text-sm sm:px-6 md:flex-row md:justify-between lg:px-8">
+        <div className="mx-auto max-w-site p-4 text-sm sm:px-6 md:flex md:items-center md:justify-between md:gap-x-8 lg:px-8">
           <nav aria-label="Footer" className="md:order-2">
             <ul className="flex gap-x-6 lg:gap-x-8">
               {pages.map((page) => (
