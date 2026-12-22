@@ -45,7 +45,7 @@ const Catalogue = () => {
         return (
           <ul
             key={row[0].index}
-            className={`grid grid-cols-[1fr_var(--half)] gap-1 ${row.length === 3 && (index % 2 === 0 ? 'md:grid-cols-[1fr_repeat(2,var(--narrow))]' : 'md:grid-cols-[repeat(2,var(--narrow))_1fr]')} ${index === 0 ? 'lg:grid-cols-[1fr_repeat(2,var(--narrow-first))]' : 'lg:col-span-2'}`}
+            className={`door-row grid grid-cols-[1fr_var(--half)] gap-1 ${row.length === 3 && (index % 2 === 0 ? 'md:grid-cols-[1fr_repeat(2,var(--narrow))]' : 'md:grid-cols-[repeat(2,var(--narrow))_1fr]')} ${index === 0 ? 'lg:grid-cols-[1fr_repeat(2,var(--narrow-first))]' : 'lg:col-span-2'}`}
           >
             {row.map((i, position) => (
               <CategoryTile

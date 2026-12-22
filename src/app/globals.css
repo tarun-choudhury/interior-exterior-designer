@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* How far the gaps between the catalogue photos have moved, typed so they can animate */
+@property --edge-1 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@property --edge-2 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -97,23 +109,34 @@
       --slide-outer: round(7vw, 1px);
     }
   }
-  .door {
-    z-index: 0;
-    transition: z-index 500ms linear;
+  /* The photos on both sides of a gap are cut to the same edge, so the gap moves with an opening door */
+  .door-row {
+    --line-1: var(--edge-1);
+    --line-2: var(--edge-2);
+    transition:
+      --edge-1 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      --edge-2 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  /* An open door sits on top at once, a closing one stays above its neighbours until it is shut */
-  .door:hover,
-  .door:focus-visible {
-    z-index: 10;
-    transition: none;
+  /* Moving in whole pixels stops the gap from changing width on the way */
+  @supports (width: round(1px, 1px)) {
+    .door-row {
+      --line-1: round(var(--edge-1), 1px);
+      --line-2: round(var(--edge-2), 1px);
+    }
+  }
+  .door-row > li {
+    --edge-left: 0px;
+    --edge-right: 0px;
   }
   .door-panel {
     --left: 0px;
     --right: 0px;
     left: calc(var(--left) * -1);
     right: calc(var(--right) * -1);
-    clip-path: inset(0 var(--right) 0 var(--left));
-    transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    clip-path: inset(
+      0 calc(var(--right) - var(--edge-right)) 0
+        calc(var(--left) + var(--edge-left))
+    );
   }
   .door-text {
     padding-left: calc(var(--left) + 1rem);
@@ -138,6 +161,33 @@
     border: 2px solid theme('colors.60.light');
   }
   @media (min-width: 768px) {
+    .door-row > li:nth-child(1) {
+      --edge-right: var(--line-1);
+    }
+    .door-row > li:nth-child(2) {
+      --edge-left: var(--line-1);
+    }
+    .door-row > li:nth-child(2):not(:last-child) {
+      --edge-right: var(--line-2);
+    }
+    .door-row > li:nth-child(3) {
+      --edge-left: var(--line-2);
+    }
+    .door-row:has(> li:nth-child(1) > .door:is(:hover, :focus-visible)) {
+      --edge-1: var(--slide-outer);
+    }
+    .door-row:has(> li:nth-child(2) > .door:is(:hover, :focus-visible)) {
+      --edge-1: calc(var(--slide) * -1);
+      --edge-2: var(--slide);
+    }
+    .door-row:has(
+      > li:nth-child(2):last-child > .door:is(:hover, :focus-visible)
+    ) {
+      --edge-1: calc(var(--slide-outer) * -1);
+    }
+    .door-row:has(> li:nth-child(3) > .door:is(:hover, :focus-visible)) {
+      --edge-2: calc(var(--slide-outer) * -1);
+    }
     .door-panel {
       --left: var(--slide);
       --right: var(--slide);
@@ -163,10 +213,6 @@
     li:has(+ li > .door:hover) .door-name,
     li:has(+ li > .door:focus-visible) .door-name {
       opacity: 0;
-    }
-    .door:hover .door-panel,
-    .door:focus-visible .door-panel {
-      clip-path: inset(0);
     }
     .door:hover .door-photo,
     .door:focus-visible .door-photo {
