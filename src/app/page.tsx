@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 
 import ProcessSteps from '@/common/process-steps'
 import CallToAction from '@/components/home/call-to-action'
-import Hero from '@/components/home/hero'
+import HeroCarousel from '@/components/home/hero-carousel'
+import Intro from '@/components/home/intro'
 import TrustStrip from '@/components/home/trust-strip'
 import WhatDoWeDo from '@/components/home/what-do-we-do'
-import WorkCarousel from '@/components/home/work-carousel'
 import { description, siteName, siteUrl } from '@/helpers/site'
 
 export const metadata: Metadata = {
@@ -43,9 +43,9 @@ const Home = () => {
         }}
         type="application/ld+json"
       />
-      <Hero />
+      <HeroCarousel />
+      <Intro />
       <TrustStrip />
-      <WorkCarousel />
       <WhatDoWeDo />
       {/* TODO testimonials: add real customer quotes here once the business shares them, never made-up ones */}
       <section
