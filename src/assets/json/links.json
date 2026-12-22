@@ -38,7 +38,8 @@
     {
       "index": 7,
       "title": "Painting Work",
-      "href": "painting-work"
+      "href": "painting-work",
+      "focus": "25% 50%"
     },
     {
       "index": 8,
@@ -48,7 +49,8 @@
     {
       "index": 9,
       "title": "Door Panelling",
-      "href": "door-panelling"
+      "href": "door-panelling",
+      "focus": "0% 50%"
     },
     {
       "index": 10,
@@ -58,7 +60,8 @@
     {
       "index": 11,
       "title": "Renovation",
-      "href": "renovation"
+      "href": "renovation",
+      "focus": "80% 50%"
     }
   ]
 }
