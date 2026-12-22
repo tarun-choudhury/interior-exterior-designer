@@ -75,47 +75,17 @@
     background-size: 100% 1px;
   }
 
-  /* Trusted by logos, they move until someone points at or tabs to one */
-  .logo-row {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 18%,
-      black 82%,
-      transparent
-    );
-  }
-  .logo-set {
-    animation: logo-scroll linear infinite;
-  }
-  .logo-row:hover .logo-set {
-    animation-play-state: paused;
-  }
+  /* Trusted by logos, touch screens have no hover so they always get the full colour */
   .logo {
     @apply transition-all duration-300;
   }
-  /* Touch screens have no hover, so they always get the full colour */
   @media (hover: hover) {
     .logo {
       @apply opacity-60 grayscale;
     }
-    .logo-item:hover .logo,
-    .logo-item:focus-visible .logo {
+    .logo-item:hover .logo {
       @apply -translate-y-1 opacity-100 grayscale-0;
     }
-  }
-  /* Stop at the start so a focused logo is never out of view */
-  .logo-row:has(:focus-visible) {
-    mask-image: none;
-  }
-  .logo-row:has(:focus-visible) .logo-set {
-    animation: none;
-  }
-}
-
-@keyframes logo-scroll {
-  to {
-    transform: translateX(-100%);
   }
 }
 
@@ -127,11 +97,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .logo-row {
-    mask-image: none;
-  }
-  .logo-set {
-    animation: none;
   }
 }
