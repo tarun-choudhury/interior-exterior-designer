@@ -30,8 +30,8 @@ const Catalogue = () => {
     rows.push(rest.splice(0, rest.length === 4 || rest.length === 2 ? 2 : 3))
 
   return (
-    <div className="overflow-hidden lg:grid lg:grid-cols-10">
-      <div className="flex flex-col justify-end gap-3 bg-30 px-4 py-10 text-white sm:px-6 lg:col-span-3 lg:p-8">
+    <div className="door-wall grid grid-cols-1 gap-1 overflow-hidden bg-60-light lg:grid-cols-[var(--heading)_1fr]">
+      <div className="flex flex-col justify-end gap-3 bg-30 px-4 py-10 text-white sm:px-6 lg:p-8">
         <h1 className="font-serif text-5xl font-semibold leading-none sm:text-6xl xl:text-7xl">
           Our work
         </h1>
@@ -45,7 +45,7 @@ const Catalogue = () => {
         return (
           <ul
             key={row[0].index}
-            className={`grid grid-cols-2 ${row.length === 3 && (index % 2 === 0 ? 'md:grid-cols-[3fr_2fr_2fr]' : 'md:grid-cols-[2fr_2fr_3fr]')} ${index === 0 ? 'lg:col-span-7' : 'lg:col-span-10'}`}
+            className={`grid grid-cols-[1fr_var(--half)] gap-1 ${row.length === 3 && (index % 2 === 0 ? 'md:grid-cols-[1fr_repeat(2,var(--narrow))]' : 'md:grid-cols-[repeat(2,var(--narrow))_1fr]')} ${index === 0 ? 'lg:grid-cols-[1fr_repeat(2,var(--narrow-first))]' : 'lg:col-span-2'}`}
           >
             {row.map((i, position) => (
               <CategoryTile

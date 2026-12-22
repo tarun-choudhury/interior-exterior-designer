@@ -20,10 +20,10 @@ const CategoryTile = ({
 }: CategoryTileProps) => {
   return (
     <li
-      className={`h-44 md:h-64 lg:h-[calc((100svh-4rem)/2)] lg:max-h-[28rem] lg:min-h-72 ${first && 'max-md:col-span-2 max-md:h-52'}`}
+      className={`h-44 md:h-64 lg:h-[var(--tall)] lg:max-h-[28rem] lg:min-h-72 ${first && 'max-md:col-span-2 max-md:h-52'}`}
     >
       <Link
-        className="door relative block h-full hover:z-10 focus-visible:z-10 focus-visible:outline-none"
+        className="door relative block h-full focus-visible:outline-none"
         href={`/catalogue/${link}`}
       >
         {/* The panel is wider than its tile, the clip path hides the extra until it slides open */}

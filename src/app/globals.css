@@ -76,11 +76,43 @@
   }
 
   /* Catalogue panels, they slide open over their neighbours like wardrobe doors */
+  .door-wall {
+    --heading: 30vw;
+    --half: calc(50vw - 2px);
+    --narrow: 28.5vw;
+    --narrow-first: 20vw;
+    --tall: calc((100svh - 4.25rem) / 2);
+    --slide: 5vw;
+    --slide-outer: 7vw;
+  }
+  /* Whole pixels keep the gaps between the photos even, older browsers skip this */
+  @supports (width: round(1px, 1px)) {
+    .door-wall {
+      --heading: round(30vw, 1px);
+      --half: round(down, 50vw - 2px, 1px);
+      --narrow: round(28.5vw, 1px);
+      --narrow-first: round(20vw, 1px);
+      --tall: round(down, (100svh - 4.25rem) / 2, 1px);
+      --slide: round(5vw, 1px);
+      --slide-outer: round(7vw, 1px);
+    }
+  }
+  .door {
+    z-index: 0;
+    transition: z-index 500ms linear;
+  }
+  /* An open door sits on top at once, a closing one stays above its neighbours until it is shut */
+  .door:hover,
+  .door:focus-visible {
+    z-index: 10;
+    transition: none;
+  }
   .door-panel {
     --left: 0px;
     --right: 0px;
     left: calc(var(--left) * -1);
     right: calc(var(--right) * -1);
+    clip-path: inset(0 var(--right) 0 var(--left));
     transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .door-text {
@@ -106,21 +138,17 @@
     border: 2px solid theme('colors.60.light');
   }
   @media (min-width: 768px) {
-    /* One pixel of overlap hides the seams between photos */
     .door-panel {
-      --left: 5vw;
-      --right: 5vw;
-      clip-path: inset(
-        0 max(var(--right) - 1px, 0px) 0 max(var(--left) - 1px, 0px)
-      );
+      --left: var(--slide);
+      --right: var(--slide);
     }
     /* The outer doors have a wall on one side, so they only open inwards */
     li:first-child > .door .door-panel {
       --left: 0px;
-      --right: 7vw;
+      --right: var(--slide-outer);
     }
     li:last-child > .door .door-panel {
-      --left: 7vw;
+      --left: var(--slide-outer);
       --right: 0px;
     }
     .door-photo {
