@@ -46,6 +46,9 @@ const itemSchema = new mongoose.Schema({
   }
 })
 
+// The sitemap reads updatedAt
+itemSchema.set('timestamps', true)
+
 const Item = mongoose.models.items || mongoose.model('items', itemSchema)
 
 export default Item

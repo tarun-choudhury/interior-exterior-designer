@@ -15,6 +15,7 @@ interface CatalogueItem {
   image_url: string
   public_id: string
   images: Image[]
+  updatedAt?: string
 }
 
 const getItemsByCat = async (category: string) => {

@@ -1,0 +1,221 @@
+{
+  "updated": "2026-12-23",
+  "categories": [
+    {
+      "href": "kitchen",
+      "service": "Modular kitchens",
+      "heading": "Modular kitchen designs",
+      "title": "Modular Kitchen Designs in Kolkata",
+      "description": "Modular kitchens made to measure in Kolkata, in plywood with a laminate or PVC finish. Browse U-shaped and mini kitchen designs with prices, then ask us.",
+      "alt": "Kitchen with grey cabinets, wooden shelves and a breakfast island",
+      "intro": "Modular kitchens built to the size of your room, from mini kitchens to U-shaped layouts, in plywood with a laminate or PVC finish.",
+      "what": {
+        "title": "Kitchens we make",
+        "text": "A kitchen can run along one wall, turn a corner or wrap around three sides. We plan the base and wall cabinets around your sink, hob and doors, then build them in plywood. The photos show finished layouts and colours to start from. Yours can be larger, smaller or in another finish."
+      },
+      "how": {
+        "title": "From measuring to delivery",
+        "text": "We visit first and measure the kitchen, so the units are drawn for your walls and not picked from fixed sizes. Once you agree the design, we make the cabinets and deliver them to your door. Delivery is free within 30 km. We can also take on the painting, false ceiling or civil work in the same kitchen."
+      },
+      "related": ["dining-room", "false-ceiling", "renovation"]
+    },
+    {
+      "href": "living-room",
+      "service": "Living room furniture",
+      "heading": "Living room designs",
+      "title": "Living Room Furniture in Kolkata",
+      "description": "TV units, bar counters and a sofa cum bed, made to measure for living rooms in Kolkata. See the designs with prices, then WhatsApp us your room size.",
+      "alt": "Living room with a wall mounted TV, a low TV unit and white sofas",
+      "intro": "TV units, bar counters, sofa cum beds and other living room furniture, made to fit your wall and your floor space.",
+      "what": {
+        "title": "Living room pieces we make",
+        "text": "Most of the designs here are TV units in plywood with a laminate finish, several of them with louvers. We also make home bar counters and wooden sofa cum beds with a gala polish. If you have seen something elsewhere that you like, send us the photo and we can talk about making it in your size."
+      },
+      "how": {
+        "title": "Getting the size right",
+        "text": "Tell us the width of the wall and the size of your TV, or let us come and measure. We settle the storage, the open shelves and the finish with you before we start making anything. The finished furniture comes to your home, with free delivery within 30 km."
+      },
+      "related": ["louver", "false-ceiling", "dining-room"]
+    },
+    {
+      "href": "dining-room",
+      "service": "Dining room furniture",
+      "heading": "Dining room designs",
+      "title": "Dining Room Furniture in Kolkata",
+      "description": "Segun wood dining table sets for 4 or 6, plywood partitions and basin cabinets, made to measure in Kolkata. See each design with its price and size.",
+      "alt": "Dining room with a long table, eight chairs and a wall of cabinets",
+      "intro": "Dining tables with chairs, partitions and basin cabinets, made to measure so the room still has space to move.",
+      "what": {
+        "title": "Dining room pieces we make",
+        "text": "Our wooden dining sets seat four or six, in Segun wood with a gala polish and matching chairs. For open plan homes we build plywood partitions that separate the dining space from the living room. Basin cabinets hide the pipes under a wash basin and can come with a granite top."
+      },
+      "how": {
+        "title": "Planning your dining space",
+        "text": "Let us know how many people usually sit down to eat and how big the room is. On the site visit we measure the floor and the walls, then work out the table, partition or cabinet with you. We build it after you approve the design and bring it to you, free within 30 km."
+      },
+      "related": ["kitchen", "living-room", "door-panelling"]
+    },
+    {
+      "href": "dressing-room",
+      "service": "Dressing room furniture",
+      "heading": "Dressing room design",
+      "title": "Dressing Room Design in Kolkata",
+      "description": "Dressing rooms in Kolkata with wardrobes, shelves and dressing tables made to measure. We visit, measure and design the storage around what you own.",
+      "alt": "Dark panelled dressing room with lit shelves and hanging space",
+      "intro": "Wardrobes, open shelves and dressing tables planned together, so a spare room or one wall of a bedroom works as a dressing room.",
+      "what": {
+        "title": "What we can build",
+        "text": "A dressing room is mostly storage, so we start with what has to go in it: hanging clothes, folded clothes, shoes, bags and jewellery. From that we plan the wardrobes, shelves and drawers, and a dressing table with a mirror if you want one. We already make wardrobes with an attached dressing table for bedrooms, which suits homes without a separate room."
+      },
+      "how": {
+        "title": "How we plan it with you",
+        "text": "We come over to measure the room, including its corners, windows and doors. You then see a design and can change it before we make anything. We manufacture the pieces for that room and deliver them to you, free within a 30 km radius."
+      },
+      "related": ["bed-room", "door-panelling", "painting-work"]
+    },
+    {
+      "href": "bed-room",
+      "service": "Bedroom furniture and wardrobes",
+      "heading": "Bedroom designs",
+      "title": "Bedroom & Wardrobe Design, Kolkata",
+      "description": "Bedroom wardrobes made to measure in Kolkata: sliding doors, attached dressing tables and laminate finishes. See designs with sizes and prices.",
+      "alt": "Bedroom with a carved wooden bed, a canopy and warm string lights",
+      "intro": "Sliding wardrobes, wardrobes with a dressing table and other bedroom furniture, built to the height and width of your room.",
+      "what": {
+        "title": "Bedroom furniture we make",
+        "text": "Our wardrobes are made with plywood and finished with laminate. You can choose sliding doors where there is little space in front, or add a dressing table to the same unit. The listed sizes are from the pieces in the photos, and yours will follow your own wall. You will also find Corian shrines here, for homes that keep their prayer space in the bedroom."
+      },
+      "how": {
+        "title": "Made for your wall",
+        "text": "Send us the height and width you have, or ask us to visit and measure. We agree the shelves, drawers, hanging space and laminate with you, then make the wardrobe and deliver it. There is no delivery charge within 30 km."
+      },
+      "related": ["dressing-room", "study-room", "painting-work"]
+    },
+    {
+      "href": "study-room",
+      "service": "Study room furniture",
+      "heading": "Study room furniture",
+      "title": "Study Room Furniture in Kolkata",
+      "description": "Study tables, bookshelves and storage made to measure for homes in Kolkata. Tell us the space you have and we design a study corner or a full room.",
+      "alt": "Green study room with a wooden desk, a bookshelf and a sofa",
+      "intro": "Desks, bookshelves and closed storage made to fit a full study, a child's room or one free corner.",
+      "what": {
+        "title": "What we can build",
+        "text": "A study needs a desk at the right width, shelves within reach and somewhere to put papers away. We make these as one piece or as separate units, depending on the room. A desk can sit under a window, fill an alcove or share a wall with a wardrobe, which helps when the study is part of a bedroom."
+      },
+      "how": {
+        "title": "Start with the space",
+        "text": "Tell us who will use the desk and what they keep on it: a laptop, a desktop computer or mostly books. We measure the room on a site visit, design the furniture with you and make it once you are happy with the plan. We then deliver it, free within 30 km."
+      },
+      "related": ["bed-room", "office-room", "living-room"]
+    },
+    {
+      "href": "office-room",
+      "service": "Office furniture and interiors",
+      "heading": "Office room interiors",
+      "title": "Office Interior Design in Kolkata",
+      "description": "Office furniture and interiors in Kolkata: desks, storage, partitions, false ceilings and painting, planned together for a cabin or a whole office.",
+      "alt": "Bright office with a wooden desk, two black chairs and a white sofa",
+      "intro": "Desks, storage, partitions and finishing work for a single cabin, a home office or a whole workplace.",
+      "what": {
+        "title": "What we do for offices",
+        "text": "We make desks, cabinets, shelves and partitions to the size of your office. We also do the work around the furniture, such as false ceilings, wall louvers, painting and civil work, so you can plan the room as one job. Our clients include ITD Cementation, SRMB Srijan and Holiday Inn Express, along with public sector organisations."
+      },
+      "how": {
+        "title": "Planning an office job",
+        "text": "Send us a floor plan or a few photos and say how many people will work there. We visit to measure and to understand how the office is used, then prepare designs for you to approve. Furniture is made after that and delivered to your address, free within 30 km."
+      },
+      "related": ["false-ceiling", "louver", "renovation"]
+    },
+    {
+      "href": "painting-work",
+      "service": "Painting",
+      "heading": "Painting work",
+      "title": "House Painting Services in Kolkata",
+      "description": "House and office painting in Kolkata by skilled painters. Have the walls painted on their own, or together with furniture, a false ceiling or renovation.",
+      "alt": "Paint roller covering an orange wall with a pale yellow coat",
+      "intro": "Painting for homes and offices, as a job on its own or as the last step of a larger project.",
+      "what": {
+        "title": "What we paint",
+        "text": "Our painters work on single rooms, full homes and offices. It helps to plan it with new furniture or a false ceiling, because the walls and the laminate can then be chosen together. If you have a colour in mind, send us a photo of it. If you don't, tell us about the furniture and the light in the room and we can suggest a few."
+      },
+      "how": {
+        "title": "Before we start",
+        "text": "We come and look at the walls, measure the area and ask about damp patches, cracks and old paint. You then know what the job includes before it begins. If a wall needs repair first, we handle civil work too, so you don't have to find someone else for it."
+      },
+      "related": ["renovation", "false-ceiling", "louver"]
+    },
+    {
+      "href": "false-ceiling",
+      "service": "False ceilings",
+      "heading": "False ceiling designs",
+      "title": "False Ceiling Design in Kolkata",
+      "description": "False ceilings designed and installed in Kolkata for living rooms, bedrooms and offices. We measure the room and plan the ceiling with its lights.",
+      "alt": "Hotel style corridor with a layered false ceiling and hidden lights",
+      "intro": "False ceilings designed and installed for homes and offices, planned with the lights and furniture in the room.",
+      "what": {
+        "title": "What we install",
+        "text": "A false ceiling hides wiring and beams and gives the lights a proper place. It can cover the whole room, run as a border around the edge or mark out one area, such as the space over a dining table. We keep the height of your room in mind, since a low ceiling needs a simpler and shallower design than a high one."
+      },
+      "how": {
+        "title": "How a ceiling job goes",
+        "text": "On the site visit we measure the height and the floor, and note the beams, fans and existing light points. We design the ceiling with you, then install it. It is easiest to do this before painting and before new furniture arrives, and we can help you put those jobs in the right order."
+      },
+      "related": ["painting-work", "living-room", "office-room"]
+    },
+    {
+      "href": "door-panelling",
+      "service": "Door panelling",
+      "heading": "Door panelling designs",
+      "title": "Door Panelling Design in Kolkata",
+      "description": "Custom door panelling in Kolkata to give plain doors a new face. Send us a photo of your door and we design panels that match your room and furniture.",
+      "alt": "Panelled wooden door next to a pale blue panelled wall",
+      "intro": "Custom panels that change the look of a door and tie it to the walls and furniture around it.",
+      "what": {
+        "title": "What we make",
+        "text": "Panelling suits a main door that should make a good first impression, and inside doors that look plain next to new furniture. The pattern can be simple, with one or two frames, or more detailed. We can match the finish to a wardrobe, a TV unit or wall louvers, so the door looks like part of the room and not something added later."
+      },
+      "how": {
+        "title": "What we need from you",
+        "text": "A photo of the door and its rough height and width are enough to start talking. We then visit to take exact measurements and check the frame, the hinges and the handle. After you approve the design, we make the panels for your door. Delivery is free within 30 km."
+      },
+      "related": ["louver", "bed-room", "renovation"]
+    },
+    {
+      "href": "louver",
+      "service": "Wall louvers",
+      "heading": "Wall louver designs",
+      "title": "Wall Louver Panels in Kolkata",
+      "description": "Wall louvers in Kolkata for TV walls, entrances and offices. Vertical panels made to the size of your wall, on their own or built into a TV unit.",
+      "alt": "Entrance wall covered in vertical wooden louvers with a hidden door",
+      "intro": "Vertical louver panels that add depth to a plain wall, behind a TV, beside a door or across a reception area.",
+      "what": {
+        "title": "Where louvers work well",
+        "text": "Louvers are narrow vertical strips set side by side, so light falls on them in lines. They can cover a full wall or only a part of it. We often build them into TV units, and you can see several of those under living room designs. We have also used louvers on a basin cabinet, so they work on small pieces as well as large walls."
+      },
+      "how": {
+        "title": "Planning a louver wall",
+        "text": "Tell us which wall you have in mind and what stands in front of it. We measure it on a site visit and mark the switches, sockets and wires that the panels need to work around. You choose the shade and the spacing with us, and we make the louvers to fit from edge to edge."
+      },
+      "related": ["living-room", "door-panelling", "office-room"]
+    },
+    {
+      "href": "renovation",
+      "service": "Renovation",
+      "heading": "Home and office renovation",
+      "title": "Home Renovation in Kolkata",
+      "description": "Home and office renovation in Kolkata: civil work, false ceilings, painting and made to measure furniture, planned as one project from the first visit.",
+      "alt": "Empty room under renovation with ladders, paint pots and a bare wall",
+      "intro": "Renovation for a single room, a full home or an office, with the civil work, finishing and furniture planned as one project.",
+      "what": {
+        "title": "What a renovation can include",
+        "text": "We handle civil work, false ceilings, painting, door panelling, wall louvers and custom furniture. You can ask for all of it or only the parts you need. Planning these together matters, because a new kitchen or wardrobe affects where the wiring, the ceiling and the paint should go."
+      },
+      "how": {
+        "title": "Where to begin",
+        "text": "Make a list of what bothers you about the room today and what has to stay. We visit, take measurements and talk through that list with you. Then we prepare the designs, agree the order of the work and get started. Furniture made for the project is delivered free within 30 km."
+      },
+      "related": ["painting-work", "false-ceiling", "kitchen"]
+    }
+  ]
+}

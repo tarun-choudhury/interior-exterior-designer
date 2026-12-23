@@ -9,14 +9,17 @@ import MapFrame from '@/common/map-frame'
 import Photo from '@/common/photo'
 import ProcessSteps from '@/common/process-steps'
 import Reveal from '@/common/reveal'
+import StructuredData from '@/common/structured-data'
 import { pageMetadata } from '@/helpers/site'
+import { businessId } from '@/helpers/structured-data'
 import whatsappLink from '@/utils/whatsapp-link'
 
+const title = 'About Us: Interior Work in Kolkata'
 const description =
-  'Over 18 years of custom furniture, painting, false ceilings and renovation across Kolkata. Read about our services, process and clients.'
+  'Over 18 years of custom furniture, false ceilings, painting and renovation in Kolkata. Read what we do, how a project runs and who we have worked for.'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Us',
+  title,
   description,
   path: '/know-about-us'
 })
@@ -28,6 +31,14 @@ const AboutUs = () => {
 
   return (
     <div>
+      <StructuredData
+        crumbs={[{ name: 'About Us', path: '/know-about-us' }]}
+        description={description}
+        name={title}
+        page={{ mainEntity: { '@id': businessId } }}
+        path="/know-about-us"
+        type="AboutPage"
+      />
       {/* This is About Us section */}
       <section className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
         {/* Half the site width, pushed to the middle, so the text starts under the logo on any screen */}
@@ -91,6 +102,14 @@ const AboutUs = () => {
                     {cleanTitle(item.title)}
                   </h3>
                   <p className="text-30-light">{item.desc}</p>
+                  {item.link && (
+                    <Link
+                      className="mt-auto inline-flex min-h-11 w-fit items-center text-30 underline underline-offset-4 hover:text-30-dark"
+                      href={item.link.href}
+                    >
+                      {item.link.text}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -104,21 +123,21 @@ const AboutUs = () => {
         threshold={0.25}
       >
         <Photo
-          alt="Living room design"
+          alt="Living room with a wall mounted TV and white sofas"
           className="aspect-[4/3]"
           entrance="open"
           sizes="(max-width: 1024px) 50vw, 33vw"
           src="/catalogue images/Living Room.webp"
         />
         <Photo
-          alt="Door panelling design"
+          alt="Panelled wooden door next to a pale blue panelled wall"
           className="aspect-[4/3]"
           entrance="open"
           sizes="(max-width: 1024px) 50vw, 33vw"
           src="/catalogue images/Door Panelling.webp"
         />
         <Photo
-          alt="False ceiling design"
+          alt="Corridor with a layered false ceiling and hidden lights"
           className="col-span-2 aspect-[2/1] lg:col-span-1 lg:aspect-[4/3]"
           entrance="open"
           sizes="(max-width: 1024px) 100vw, 33vw"

@@ -9,15 +9,18 @@ import LinkButton from '@/common/link-button'
 import MapFrame from '@/common/map-frame'
 import Photo from '@/common/photo'
 import Reveal from '@/common/reveal'
+import StructuredData from '@/common/structured-data'
 import EnquiryForm from '@/components/contact/enquiry-form'
 import { pageMetadata } from '@/helpers/site'
+import { businessId } from '@/helpers/structured-data'
 import whatsappLink from '@/utils/whatsapp-link'
 
+const title = 'Contact Us in Krishnapur, Kolkata'
 const description =
-  'Contact Interior Exterior Designer in Kolkata by email or WhatsApp for custom furniture, interiors and renovation. Call +91 90079 92282 or +91 97481 13277.'
+  'Talk to Interior Exterior Designer in Krishnapur, Kolkata about furniture or interior work. WhatsApp or call +91 90079 92282, email us, or visit us.'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Contact Us',
+  title,
   description,
   path: '/contact-us'
 })
@@ -27,6 +30,14 @@ const ContactUs = () => {
 
   return (
     <div className="mx-auto max-w-site px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+      <StructuredData
+        crumbs={[{ name: 'Contact Us', path: '/contact-us' }]}
+        description={description}
+        name={title}
+        page={{ mainEntity: { '@id': businessId } }}
+        path="/contact-us"
+        type="ContactPage"
+      />
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Left Side: Contact Info */}
         <div className="flex flex-col gap-8">

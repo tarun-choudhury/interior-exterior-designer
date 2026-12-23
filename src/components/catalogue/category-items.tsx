@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
+import { ReactNode, useState } from 'react'
 
 import Aside from '@/components/catalogue/aside'
 import EmailPopup from '@/components/catalogue/email-popup'
@@ -24,11 +24,21 @@ type Item = Omit<CatalogueItem, 'price'> & {
 
 interface CategoryItemsProps {
   title: string
+  heading: string
+  intro: string
   category: string
   items: Item[]
+  children: ReactNode
 }
 
-const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
+const CategoryItems = ({
+  title,
+  heading,
+  intro,
+  category,
+  items,
+  children
+}: CategoryItemsProps) => {
   const { loading: emailLoading, sendEmail } = useSendEmail()
   const [search, setSearch] = useState<string>('')
   const [popup, setPopup] = useState<boolean>(false)
@@ -131,10 +141,11 @@ const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
             </ol>
           </nav>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-3">
               <h1 className="font-serif text-4xl font-semibold sm:text-5xl">
-                {title} designs
+                {heading}
               </h1>
+              <p className="max-w-2xl text-lg text-30-light">{intro}</p>
               {items.length > 0 && (
                 <p className="text-30-light">
                   {items.length === 1 ? '1 design' : `${items.length} designs`},
@@ -150,12 +161,13 @@ const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
 
         {filtered.length > 0 && (
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((item) => (
+            {filtered.map((item, index) => (
               <ItemCard
                 key={item._id}
                 _id={item._id}
                 category={category}
                 desc={item.desc}
+                first={index === 0}
                 images={getImages(item)}
                 openLightbox={openLightbox}
                 price={item.price}
@@ -184,23 +196,7 @@ const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
           </div>
         )}
 
-        {items.length === 0 && (
-          <div className="flex flex-col items-start gap-3 border border-60 bg-white p-8">
-            <p className="font-serif text-2xl font-semibold">
-              No {title.toLowerCase()} designs yet
-            </p>
-            <p className="text-30-light">
-              We&apos;re adding photos soon. Browse another category, or ask us
-              on WhatsApp about what you have in mind.
-            </p>
-            <Link
-              className="min-h-11 text-30 underline underline-offset-4 hover:text-30-dark"
-              href="/catalogue"
-            >
-              Back to the catalogue
-            </Link>
-          </div>
-        )}
+        {children}
       </div>
     </div>
   )

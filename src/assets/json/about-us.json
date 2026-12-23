@@ -9,15 +9,27 @@
     "list": [
       {
         "title": "Custom Furniture Manufacturing: ",
-        "desc": "From living rooms to office spaces, we create tailored furniture pieces for every room, including kitchens, dining rooms, dressing rooms, bedrooms, and study rooms."
+        "desc": "From living rooms to office spaces, we create tailored furniture pieces for every room, including kitchens, dining rooms, dressing rooms, bedrooms, and study rooms.",
+        "link": {
+          "href": "/catalogue",
+          "text": "Browse the catalogue"
+        }
       },
       {
         "title": "Painting Works: ",
-        "desc": "Our skilled painters bring your walls to life with vibrant colors and expert finishes."
+        "desc": "Our skilled painters bring your walls to life with vibrant colors and expert finishes.",
+        "link": {
+          "href": "/catalogue/painting-work",
+          "text": "Painting work"
+        }
       },
       {
         "title": "Renovation Works: ",
-        "desc": "We undertake comprehensive renovation projects to revamp your spaces, enhancing both aesthetics and functionality."
+        "desc": "We undertake comprehensive renovation projects to revamp your spaces, enhancing both aesthetics and functionality.",
+        "link": {
+          "href": "/catalogue/renovation",
+          "text": "Home and office renovation"
+        }
       },
       {
         "title": "Civil Works: ",
@@ -25,19 +37,35 @@
       },
       {
         "title": "False Ceilings: ",
-        "desc": "We design and install elegant false ceilings that add a touch of sophistication to your interiors."
+        "desc": "We design and install elegant false ceilings that add a touch of sophistication to your interiors.",
+        "link": {
+          "href": "/catalogue/false-ceiling",
+          "text": "False ceiling designs"
+        }
       },
       {
         "title": "Door Panellings: ",
-        "desc": "Our custom door paneling services offer an elegant solution to elevate the look of your doors."
+        "desc": "Our custom door paneling services offer an elegant solution to elevate the look of your doors.",
+        "link": {
+          "href": "/catalogue/door-panelling",
+          "text": "Door panelling designs"
+        }
       },
       {
         "title": "Wall Louvers: ",
-        "desc": "We provide stylish wall louvers that enhance the visual appeal and functionality of your walls."
+        "desc": "We provide stylish wall louvers that enhance the visual appeal and functionality of your walls.",
+        "link": {
+          "href": "/catalogue/louver",
+          "text": "Wall louver designs"
+        }
       },
       {
         "title": "Full Room Furnishing: ",
-        "desc": "We offer complete furnishing solutions to make your rooms comfortable and stylish."
+        "desc": "We offer complete furnishing solutions to make your rooms comfortable and stylish.",
+        "link": {
+          "href": "/catalogue/bed-room",
+          "text": "Bedroom designs"
+        }
       }
     ]
   },

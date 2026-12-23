@@ -1,14 +1,17 @@
 import type { Metadata } from 'next'
 
+import categoriesData from '@/assets/json/categories.json'
 import jsonData from '@/assets/json/links.json'
+import StructuredData from '@/common/structured-data'
 import CategoryTile from '@/components/catalogue/category-tile'
-import { pageMetadata } from '@/helpers/site'
+import { pageMetadata, siteUrl } from '@/helpers/site'
 
+const title = 'Interior Design Catalogue, Kolkata'
 const description =
-  'Browse past works by Interior Exterior Designer in Kolkata: kitchens, living rooms, bedrooms, false ceilings, door panelling, louvers, painting and renovation.'
+  'Browse modular kitchens, wardrobes, TV units, dining sets, false ceilings and wall louvers by Interior Exterior Designer in Kolkata, all made to measure.'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Catalogue',
+  title,
   description,
   path: '/catalogue'
 })
@@ -29,8 +32,28 @@ const Catalogue = () => {
   while (rest.length > 0)
     rows.push(rest.splice(0, rest.length === 4 || rest.length === 2 ? 2 : 3))
 
+  const itemList = {
+    '@type': 'ItemList',
+    itemListElement: categoriesData.categories.map((i, index) => {
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: i.heading,
+        url: `${siteUrl}/catalogue/${i.href}`
+      }
+    })
+  }
+
   return (
     <div className="door-wall grid grid-cols-1 gap-1 overflow-hidden bg-60-light lg:grid-cols-[var(--heading)_1fr]">
+      <StructuredData
+        crumbs={[{ name: 'Catalogue', path: '/catalogue' }]}
+        description={description}
+        name={title}
+        page={{ mainEntity: itemList }}
+        path="/catalogue"
+        type="CollectionPage"
+      />
       <div className="flex flex-col justify-end gap-3 bg-30 px-4 py-10 text-white sm:px-6 lg:p-8">
         <h1 className="font-serif text-5xl font-semibold leading-none sm:text-6xl xl:text-7xl">
           Our work

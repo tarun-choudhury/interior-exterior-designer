@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import jsonData from '@/assets/json/links.json'
+import jsonData from '@/assets/json/categories.json'
+import linksData from '@/assets/json/links.json'
+import StructuredData from '@/common/structured-data'
+import CategoryInfo from '@/components/catalogue/category-info'
 import CategoryItems from '@/components/catalogue/category-items'
 import getItemsByCat from '@/helpers/get-items'
-import { pageMetadata } from '@/helpers/site'
+import { pageMetadata, siteUrl } from '@/helpers/site'
+import { businessId, serviceId } from '@/helpers/structured-data'
 
 interface PageProps {
   params: Promise<{
@@ -23,31 +27,82 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params
 }: PageProps): Promise<Metadata> {
-  const links = jsonData.links
   const { id } = await params
-  const link = links.find((i) => i.href === id)
+  const info = jsonData.categories.find((i) => i.href === id)
 
-  if (!link) return {}
-
-  const description = `${link.title} designs and past works by Interior Exterior Designer in Kolkata. Browse the photos and order any design online.`
+  if (!info) return {}
 
   return pageMetadata({
-    title: `${link.title} Designs`,
-    description,
+    title: info.title,
+    description: info.description,
     path: `/catalogue/${id}`
   })
 }
 
 const Page = async ({ params }: PageProps) => {
-  const links = jsonData.links
   const { id } = await params
-  const link = links.find((i) => i.href === id)
+  const link = linksData.links.find((i) => i.href === id)
+  const info = jsonData.categories.find((i) => i.href === id)
 
-  if (!link) notFound()
+  if (!link || !info) notFound()
 
   const items = await getItemsByCat(id)
+  const path = `/catalogue/${id}`
+  const photo = `${siteUrl}/catalogue%20images/${encodeURIComponent(link.title)}.webp`
 
-  return <CategoryItems category={id} items={items} title={link.title} />
+  const service = {
+    '@type': 'Service',
+    '@id': serviceId(id),
+    name: info.service,
+    description: info.intro,
+    url: `${siteUrl}${path}`,
+    image: photo,
+    provider: { '@id': businessId },
+    areaServed: { '@type': 'City', name: 'Kolkata' }
+  }
+  // Not marked up as products, Google only wants that on pages about one product that can be bought there
+  const itemList = {
+    '@type': 'ItemList',
+    name: info.heading,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => {
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.title,
+        url: `${siteUrl}${path}#item-${item._id}`,
+        image: item.images[0].url
+      }
+    })
+  }
+
+  return (
+    <>
+      <StructuredData
+        crumbs={[
+          { name: 'Catalogue', path: '/catalogue' },
+          { name: info.heading, path }
+        ]}
+        description={info.description}
+        name={info.title}
+        page={{
+          about: service,
+          ...(items.length > 0 && { mainEntity: itemList })
+        }}
+        path={path}
+        type={items.length > 0 ? 'CollectionPage' : 'WebPage'}
+      />
+      <CategoryItems
+        category={id}
+        heading={info.heading}
+        intro={info.intro}
+        items={items}
+        title={link.title}
+      >
+        <CategoryInfo category={id} empty={items.length === 0} />
+      </CategoryItems>
+    </>
+  )
 }
 
 export default Page

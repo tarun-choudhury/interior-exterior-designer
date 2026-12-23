@@ -16,6 +16,7 @@ interface ItemCardProps {
   desc: string
   category: string
   images: string[]
+  first: boolean
   openLightbox: (images: string[], title: string) => void
   setPopup: (popup: boolean) => void
   setSelectedItem: (item: any) => void
@@ -28,6 +29,7 @@ const ItemCard = ({
   desc,
   category,
   images,
+  first,
   openLightbox,
   setPopup,
   setSelectedItem
@@ -38,6 +40,11 @@ const ItemCard = ({
   const priceText = formatPrice(price)
   const pagePath = `/catalogue/${category}#item-${_id}`
   const priceNote = price === null || price === '' ? '' : ` (${priceText})`
+  // Skips lines that only hold the size
+  const summary = desc
+    ?.split('\n')
+    .map((line) => line.trim())
+    .find((line) => line !== '' && !/^dimension/i.test(line))
   const message = `Hi, I'm interested in "${title}"${priceNote} from your catalogue: ${siteUrl}${pagePath}`
 
   useEffect(() => {
@@ -61,8 +68,10 @@ const ItemCard = ({
       >
         <Image
           fill
-          alt={title}
+          alt={summary ? `${title}: ${summary}` : title}
           className="object-cover"
+          fetchPriority={first ? 'high' : undefined}
+          preload={first}
           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
           src={images[0]}
         />

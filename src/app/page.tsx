@@ -1,47 +1,26 @@
 import type { Metadata } from 'next'
 
 import ProcessSteps from '@/common/process-steps'
+import StructuredData from '@/common/structured-data'
 import CallToAction from '@/components/home/call-to-action'
 import HeroCarousel from '@/components/home/hero-carousel'
 import Intro from '@/components/home/intro'
 import TrustStrip from '@/components/home/trust-strip'
 import WhatDoWeDo from '@/components/home/what-do-we-do'
-import { description, siteName, siteUrl } from '@/helpers/site'
+import { description, homeTitle } from '@/helpers/site'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' }
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'HomeAndConstructionBusiness',
-  name: siteName,
-  description,
-  url: siteUrl,
-  image: `${siteUrl}/opengraph-image`,
-  email: 'tarun.choudhury@interior-designers.in',
-  telephone: ['+91 90079 92282', '+91 97481 13277'],
-  // Same address as ourLocation in about-us.json
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'BG 165/1, Jorakhana, Hanapara, Krishnapur',
-    addressLocality: 'Kolkata',
-    addressRegion: 'West Bengal',
-    postalCode: '700102',
-    addressCountry: 'IN'
-  },
-  areaServed: { '@type': 'City', name: 'Kolkata' }
-  // TODO add openingHoursSpecification once the opening hours are confirmed
-}
-
 const Home = () => {
   return (
     <div>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')
-        }}
-        type="application/ld+json"
+      <StructuredData
+        description={description}
+        name={homeTitle}
+        path="/"
+        type="WebPage"
       />
       <HeroCarousel />
       <Intro />
