@@ -20,9 +20,9 @@ const TrustStrip = () => {
           {facts.map((fact) => (
             <li
               key={fact.value}
-              className="flex flex-col gap-1 py-6 sm:px-6 sm:py-2 sm:first:pl-0 lg:px-10"
+              className="flex flex-col gap-1 py-6 sm:px-4 sm:py-2 sm:first:pl-0 sm:last:pr-0 lg:px-6 xl:px-10"
             >
-              <p className="font-serif text-3xl font-semibold text-30 lg:text-4xl">
+              <p className="font-serif text-3xl font-semibold text-30 sm:text-2xl md:text-3xl lg:text-4xl">
                 {fact.value}
               </p>
               <p className="text-balance text-30-light">{fact.label}</p>
