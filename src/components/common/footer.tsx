@@ -110,7 +110,7 @@ const Footer = () => {
       </div>
       <nav
         aria-label="Catalogue categories"
-        className="bg-60-dark px-4 py-10 sm:px-6 md:col-span-2 lg:col-span-3 lg:px-[max(2rem,calc(50vw-38rem))]"
+        className="bg-30-dark px-4 py-10 sm:px-6 md:col-span-2 lg:col-span-3 lg:px-[max(2rem,calc(50vw-38rem))]"
       >
         <h2 className="mb-2 font-serif text-2xl font-semibold text-10 lg:text-3xl">
           What we make
@@ -125,7 +125,7 @@ const Footer = () => {
           ))}
         </ul>
       </nav>
-      <div className="flex flex-col gap-x-8 bg-60-dark px-4 pb-20 pt-3 sm:px-6 md:col-span-2 md:flex-row-reverse md:items-center md:justify-between md:pb-3 lg:col-span-3 lg:px-[max(2rem,calc(50vw-38rem))]">
+      <div className="flex flex-col gap-x-8 bg-30-dark px-4 pb-20 pt-3 sm:px-6 md:col-span-2 md:flex-row-reverse md:items-center md:justify-between md:pb-3 lg:col-span-3 lg:px-[max(2rem,calc(50vw-38rem))]">
         <nav aria-label="Footer">
           <ul className="flex gap-x-6 lg:gap-x-8">
             {pages.map((page) => (
