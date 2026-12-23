@@ -3,9 +3,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { default as data } from '@/assets/json/about-us.json'
-import ChatIcon from '@/assets/svg/chat-icon'
+import WhatsappIcon from '@/assets/svg/whatsapp-icon'
+import ClientLogo from '@/common/client-logo'
 import LinkButton from '@/common/link-button'
+import MapFrame from '@/common/map-frame'
 import ProcessSteps from '@/common/process-steps'
+import Reveal from '@/common/reveal'
 import { pageMetadata } from '@/helpers/site'
 import whatsappLink from '@/utils/whatsapp-link'
 
@@ -26,9 +29,10 @@ const AboutUs = () => {
   return (
     <div>
       {/* This is About Us section */}
-      <section className="mx-auto grid max-w-site gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-16">
-        <div className="flex flex-col gap-4">
-          <h1 className="font-serif text-4xl font-semibold sm:text-5xl">
+      <section className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
+        {/* Half the site width, pushed to the middle, so the text starts under the logo on any screen */}
+        <div className="flex w-full flex-col justify-center gap-4 px-4 py-10 sm:px-6 lg:ml-auto lg:max-w-[40rem] lg:py-12 lg:pl-8 lg:pr-12 xl:pr-16">
+          <h1 className="font-serif text-4xl font-semibold sm:text-5xl xl:text-6xl">
             {data.aboutUs.title}
           </h1>
           {data.aboutUs.desc.split('\n').map((line) => (
@@ -51,7 +55,7 @@ const AboutUs = () => {
             </div>
           </dl>
         </div>
-        <div className="relative aspect-[4/3] w-full lg:aspect-[4/5]">
+        <div className="relative aspect-[4/3] max-lg:order-first sm:aspect-[2/1] lg:aspect-auto">
           <Image
             fill
             preload
@@ -78,19 +82,21 @@ const AboutUs = () => {
             </h2>
             <p className="text-30-light">{data.ourExpertise.desc}</p>
           </div>
-          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-            {data.ourExpertise.list.map((item) => (
-              <li
-                key={item.title}
-                className="flex flex-col gap-2 border-t-2 border-30 pt-4"
-              >
-                <h3 className="font-serif text-xl font-semibold">
-                  {cleanTitle(item.title)}
-                </h3>
-                <p className="text-30-light">{item.desc}</p>
-              </li>
-            ))}
-          </ul>
+          <Reveal>
+            <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {data.ourExpertise.list.map((item) => (
+                <li
+                  key={item.title}
+                  className="unroll reveal-item flex flex-col gap-2"
+                >
+                  <h3 className="font-serif text-xl font-semibold">
+                    {cleanTitle(item.title)}
+                  </h3>
+                  <p className="text-30-light">{item.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
@@ -161,22 +167,13 @@ const AboutUs = () => {
               </p>
             ))}
           </div>
-          <ul className="grid grid-cols-3 gap-4 sm:gap-8">
+          <ul className="flex flex-wrap justify-center gap-y-5 lg:-mr-2">
             {data.clients.map((client) => (
               <li
                 key={client.name}
-                className="flex flex-col items-center gap-2 text-center"
+                className="flex basis-1/2 justify-center px-2 sm:basis-1/3"
               >
-                <div className="relative h-14 w-full sm:h-20">
-                  <Image
-                    fill
-                    alt=""
-                    className="object-contain"
-                    sizes="12rem"
-                    src={client.logo}
-                  />
-                </div>
-                <p className="text-sm">{client.name}</p>
+                <ClientLogo logo={client.logo} name={client.name} />
               </li>
             ))}
           </ul>
@@ -194,9 +191,9 @@ const AboutUs = () => {
         >
           {data.whyChooseUs.title}
         </h2>
-        <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-5">
           {data.whyChooseUs.list.map((item) => (
-            <li key={item.title} className="flex flex-col gap-2">
+            <li key={item.title} className="corners flex flex-col gap-2">
               <h3 className="font-serif text-xl font-semibold text-30">
                 {cleanTitle(item.title)}
               </h3>
@@ -211,30 +208,33 @@ const AboutUs = () => {
         aria-labelledby="location-title"
         className="mx-auto max-w-site px-4 pb-16 sm:px-6 lg:px-8"
       >
-        <div className="flex flex-col gap-4 bg-10 p-6 sm:p-10">
-          <h2
-            className="font-serif text-3xl font-semibold sm:text-4xl"
-            id="location-title"
-          >
-            {data.ourLocation.title}
-          </h2>
-          <p className="max-w-3xl text-lg">{data.ourLocation.desc}</p>
-          <p className="max-w-3xl text-30-light">{data.whyChooseUs.desc}</p>
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <LinkButton
-              external
-              href={whatsappLink()}
-              icon={<ChatIcon className="size-5" />}
-              text="WhatsApp us"
-              variant="primary"
-            />
-            <Link
-              className="inline-flex min-h-12 items-center text-30 underline underline-offset-4 hover:text-30-dark"
-              href="/contact-us"
+        <div className="grid gap-8 bg-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
+          <div className="flex flex-col justify-center gap-4">
+            <h2
+              className="font-serif text-3xl font-semibold sm:text-4xl"
+              id="location-title"
             >
-              All contact details and the map
-            </Link>
+              {data.ourLocation.title}
+            </h2>
+            <p className="text-lg">{data.ourLocation.desc}</p>
+            <p className="text-30-light">{data.whyChooseUs.desc}</p>
+            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <LinkButton
+                external
+                href={whatsappLink()}
+                icon={<WhatsappIcon className="size-5" />}
+                text="WhatsApp us"
+                variant="primary"
+              />
+              <Link
+                className="inline-flex min-h-12 items-center text-30 underline underline-offset-4 hover:text-30-dark"
+                href="/contact-us"
+              >
+                All contact details
+              </Link>
+            </div>
           </div>
+          <MapFrame className="lg:min-h-96" />
         </div>
       </section>
     </div>

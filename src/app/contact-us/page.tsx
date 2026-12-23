@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { default as data } from '@/assets/json/about-us.json'
-import ChatIcon from '@/assets/svg/chat-icon'
 import MailIcon from '@/assets/svg/mail-icon'
 import MapPinIcon from '@/assets/svg/map-pin-icon'
 import PhoneIcon from '@/assets/svg/phone-icon'
+import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import LinkButton from '@/common/link-button'
+import MapFrame from '@/common/map-frame'
 import EnquiryForm from '@/components/contact/enquiry-form'
 import { pageMetadata } from '@/helpers/site'
 import whatsappLink from '@/utils/whatsapp-link'
@@ -40,7 +41,7 @@ const ContactUs = () => {
           <LinkButton
             external
             href={whatsappLink()}
-            icon={<ChatIcon className="size-5" />}
+            icon={<WhatsappIcon className="size-5" />}
             text="WhatsApp us"
             variant="primary"
           />
@@ -108,13 +109,7 @@ const ContactUs = () => {
             src="/other images/contact-us.webp"
           />
         </div>
-        <iframe
-          className="h-80 w-full border border-60 lg:col-span-3 lg:h-full lg:min-h-80"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          src={contact.mapEmbed}
-          title="Map showing Interior Exterior Designer in Krishnapur, Kolkata"
-        ></iframe>
+        <MapFrame className="lg:col-span-3" />
       </div>
     </div>
   )

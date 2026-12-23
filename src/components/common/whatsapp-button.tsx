@@ -1,7 +1,7 @@
 'use client'
 import { usePathname } from 'next/navigation'
 
-import ChatIcon from '@/assets/svg/chat-icon'
+import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import whatsappLink from '@/utils/whatsapp-link'
 
 const WhatsappButton = () => {
@@ -18,7 +18,7 @@ const WhatsappButton = () => {
       rel="noopener noreferrer"
       target="_blank"
     >
-      <ChatIcon className="size-5" />
+      <WhatsappIcon className="size-5" />
       WhatsApp us
     </a>
   )

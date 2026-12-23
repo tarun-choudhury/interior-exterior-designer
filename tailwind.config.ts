@@ -2,6 +2,8 @@ import type { Config } from 'tailwindcss'
 
 const config: Config = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
+  // No stuck hover states after a tap on touch screens
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       fontFamily: {

@@ -1,8 +1,8 @@
 import Image from 'next/image'
 
 import { default as data } from '@/assets/json/about-us.json'
-import ChatIcon from '@/assets/svg/chat-icon'
 import MailIcon from '@/assets/svg/mail-icon'
+import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import LinkButton from '@/common/link-button'
 import whatsappLink from '@/utils/whatsapp-link'
 
@@ -14,7 +14,7 @@ const CallToAction = () => {
       aria-labelledby="cta-title"
       className="mx-auto max-w-site px-4 pb-16 sm:px-6 lg:px-8"
     >
-      <div className="grid overflow-hidden bg-10 md:grid-cols-5">
+      <div className="group grid bg-10 md:grid-cols-5">
         <div className="flex flex-col gap-4 p-6 sm:p-10 md:col-span-3">
           <h2
             className="font-serif text-3xl font-semibold sm:text-4xl"
@@ -30,7 +30,7 @@ const CallToAction = () => {
             <LinkButton
               external
               href={whatsappLink()}
-              icon={<ChatIcon className="size-5" />}
+              icon={<WhatsappIcon className="size-5" />}
               text="WhatsApp us"
               variant="primary"
             />
@@ -42,11 +42,11 @@ const CallToAction = () => {
             />
           </div>
         </div>
-        <div className="relative hidden min-h-64 md:col-span-2 md:block">
+        <div className="relative hidden min-h-64 overflow-hidden md:col-span-2 md:block">
           <Image
             fill
             alt="Boxes marked free shipping at a front door"
-            className="object-cover"
+            className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
             sizes="40vw"
             src="/other images/shipping.webp"
           />

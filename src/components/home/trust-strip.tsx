@@ -16,11 +16,11 @@ const TrustStrip = () => {
         <h2 className="sr-only" id="trust-title">
           Why people trust us
         </h2>
-        <ul className="grid divide-y divide-60 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <ul className="grid divide-y divide-60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {facts.map((fact) => (
             <li
               key={fact.value}
-              className="flex flex-col items-center gap-1 px-4 py-6 sm:py-2"
+              className="flex flex-col gap-1 py-6 sm:px-6 sm:py-2 sm:first:pl-0 lg:px-10"
             >
               <p className="font-serif text-3xl font-semibold text-30 lg:text-4xl">
                 {fact.value}

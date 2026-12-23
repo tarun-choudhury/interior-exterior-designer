@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
-import ChatIcon from '@/assets/svg/chat-icon'
 import ImagesIcon from '@/assets/svg/images-icon'
 import MailIcon from '@/assets/svg/mail-icon'
+import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import LinkButton from '@/common/link-button'
 import { siteUrl } from '@/helpers/site'
 import formatPrice from '@/utils/format-price'
@@ -53,7 +53,7 @@ const ItemCard = ({
     >
       <button
         aria-label={`View ${images.length === 1 ? 'the photo' : `all ${images.length} photos`} of ${title}`}
-        className="group relative block aspect-[4/3] overflow-hidden bg-60"
+        className="relative block aspect-[4/3] overflow-hidden bg-60"
         type="button"
         onClick={() => {
           openLightbox(images, title)
@@ -62,7 +62,7 @@ const ItemCard = ({
         <Image
           fill
           alt={title}
-          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+          className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
           src={images[0]}
         />
@@ -103,7 +103,7 @@ const ItemCard = ({
             external
             full
             href={whatsappLink(message)}
-            icon={<ChatIcon className="size-5" />}
+            icon={<WhatsappIcon className="size-5" />}
             text="Enquire on WhatsApp"
             variant="primary"
           />

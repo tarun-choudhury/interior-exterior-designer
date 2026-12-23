@@ -14,6 +14,36 @@
   initial-value: 0px;
 }
 
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes reveal-line {
+  from {
+    clip-path: inset(0 100% 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -85,6 +115,107 @@
   .footer-link:hover > span,
   .footer-link:focus-visible > span {
     background-size: 100% 1px;
+  }
+
+  /* Items below the screen wait here and come in once as they scroll into view, see reveal.tsx */
+  @media screen {
+    .reveal-item[data-reveal='waiting'] {
+      opacity: 0;
+    }
+  }
+  .reveal-item[data-reveal='shown'] {
+    animation: reveal-rise 600ms cubic-bezier(0.22, 1, 0.36, 1)
+      var(--reveal-delay, 0ms) backwards;
+  }
+  .drawing.reveal-item[data-reveal='shown'] {
+    animation: none;
+  }
+  .drawing[data-reveal='shown'] .draw {
+    animation: reveal-draw 900ms ease-out calc(var(--draw-order) * 250ms)
+      backwards;
+  }
+  .drawing[data-reveal='shown'] .draw-late {
+    animation: reveal-fade 600ms ease-out 1300ms backwards;
+  }
+
+  /* Our expertise, a sheet unrolls from the claret rule */
+  .unroll {
+    @apply relative isolate pt-5;
+  }
+  .unroll::before,
+  .unroll::after {
+    @apply absolute -inset-x-4 top-0 transition-all duration-300;
+    content: '';
+  }
+  .unroll::before {
+    @apply -bottom-5 -z-10 origin-top scale-y-0 bg-10;
+  }
+  .unroll::after {
+    @apply h-0.5 bg-30;
+    clip-path: inset(0 1rem);
+  }
+
+  /* How we work, claret travels along the line to the hovered step */
+  .step-line::after {
+    @apply absolute inset-0 origin-top scale-y-0 bg-30 transition-transform duration-300 lg:origin-left lg:scale-x-0 lg:scale-y-100;
+    content: '';
+  }
+  .step-number,
+  .step-title {
+    @apply transition-colors duration-300;
+  }
+  .step[data-reveal='shown'] .step-line {
+    animation: reveal-line 600ms ease-out calc(var(--reveal-delay, 0ms) + 300ms)
+      backwards;
+  }
+
+  /* Why choose us, a frame is drawn around the reason from two corners */
+  .corners {
+    @apply relative;
+  }
+  .corners::before {
+    @apply pointer-events-none absolute -inset-4 hidden transition-[background-size] duration-300 sm:block;
+    content: '';
+    background:
+      linear-gradient(theme('colors.30.DEFAULT') 0 0) left top,
+      linear-gradient(theme('colors.30.DEFAULT') 0 0) left top,
+      linear-gradient(theme('colors.30.DEFAULT') 0 0) right bottom,
+      linear-gradient(theme('colors.30.DEFAULT') 0 0) right bottom;
+    background-repeat: no-repeat;
+    background-size:
+      0 1px,
+      1px 0,
+      0 1px,
+      1px 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .unroll:hover::before {
+      transform: none;
+    }
+    .unroll:hover::after {
+      clip-path: inset(0);
+    }
+    .step:hover .step-number,
+    .step:has(~ .step:hover) .step-number {
+      @apply bg-30 text-white;
+      transition-delay: calc(var(--step) * 120ms);
+    }
+    .step:hover .step-title {
+      @apply text-30;
+      transition-delay: calc(var(--step) * 120ms);
+    }
+    .step:has(~ .step:hover) .step-line::after {
+      transform: none;
+      transition-delay: calc(var(--step) * 120ms);
+    }
+    .corners:hover::before {
+      background-size:
+        100% 1px,
+        1px 100%,
+        100% 1px,
+        1px 100%;
+    }
   }
 
   /* Catalogue panels, they slide open over their neighbours like wardrobe doors */

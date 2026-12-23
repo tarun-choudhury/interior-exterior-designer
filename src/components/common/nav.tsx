@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import ChatIcon from '@/assets/svg/chat-icon'
 import HamburgerMenu from '@/assets/svg/hamburger-menu'
+import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import XClose from '@/assets/svg/x-close'
 import useGetSession from '@/hooks/use-get-session'
 import useLogout from '@/hooks/use-logout'
@@ -105,7 +105,7 @@ const Nav = () => {
               rel="noopener noreferrer"
               target="_blank"
             >
-              <ChatIcon className="size-4" />
+              <WhatsappIcon className="size-4" />
               WhatsApp us
             </a>
           )}
@@ -163,7 +163,7 @@ const Nav = () => {
               rel="noopener noreferrer"
               target="_blank"
             >
-              <ChatIcon className="size-5" />
+              <WhatsappIcon className="size-5" />
               WhatsApp us
             </a>
           )}
