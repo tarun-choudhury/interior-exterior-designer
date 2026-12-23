@@ -1,27 +1,33 @@
 import type { Metadata } from 'next'
 
-// The real domain once it's connected, then Vercel's production URL (also in the browser), then this deployment's URL (server only), then local dev
+// The bare domain redirects here, so canonical links always need the www
+const productionUrl = 'https://www.interior-designers.in'
+
+// Vercel sets this at build time, in the browser too, and it's 'preview' on every other deployment
+const isProduction = process.env.NEXT_PUBLIC_VERCEL_ENV === 'production'
+
+// An override first, then the real domain on every Vercel deployment, then local dev
 const getSiteUrl = () => {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
-  else if (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL)
-    return `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
-  else if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  else if (process.env.NEXT_PUBLIC_VERCEL_ENV) return productionUrl
   return 'http://localhost:3000'
 }
 
 const siteUrl = getSiteUrl().replace(/\/+$/, '')
 
-// Search engines only index the site once NEXT_PUBLIC_SITE_URL points at the real domain
-const indexed = Boolean(process.env.NEXT_PUBLIC_SITE_URL)
+// Search engines only get the production site, previews and local builds stay out
+const indexed = isProduction
 
 const robots: Metadata['robots'] = indexed
-  ? undefined
+  ? { index: true, follow: true, 'max-image-preview': 'large' }
   : { index: false, follow: false }
 
 const siteName = 'Interior Exterior Designer'
 
+const homeTitle = `Interiors & Custom Furniture in Kolkata | ${siteName}`
+
 const description =
-  'Custom furniture, interiors, painting, false ceilings and renovation in Kolkata. Over 18 years of experience and free delivery within 30 km.'
+  'Modular kitchens, wardrobes, false ceilings, painting and renovation in Kolkata, made to measure for over 18 years. Free delivery within 30 km.'
 
 const openGraph = {
   siteName,
@@ -68,6 +74,7 @@ const pageMetadata = ({ title, description, path }: PageMetadata): Metadata => {
 
 export {
   description,
+  homeTitle,
   indexed,
   openGraph,
   pageMetadata,

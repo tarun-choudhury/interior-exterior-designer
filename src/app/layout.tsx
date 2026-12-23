@@ -7,6 +7,7 @@ import Nav from '@/common/nav'
 import WhatsappButton from '@/common/whatsapp-button'
 import {
   description,
+  homeTitle,
   openGraph,
   robots,
   siteName,
@@ -27,21 +28,23 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | Custom Furniture and Interiors in Kolkata`,
+    default: homeTitle,
     template: `%s | ${siteName}`
   },
   description,
   applicationName: siteName,
   robots,
+  // Only used when the domain isn't verified through DNS
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   openGraph: {
     ...openGraph,
-    title: siteName,
+    title: homeTitle,
     description,
     url: '/'
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteName,
+    title: homeTitle,
     description
   }
 }
