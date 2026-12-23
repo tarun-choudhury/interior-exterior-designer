@@ -109,7 +109,7 @@ const EnquiryForm = () => {
               id="enquiry-phone-error"
               role="alert"
             >
-              Enter a valid phone number, like 98765 43210
+              Enter a valid phone number, like 90079 92282
             </p>
           )}
         </div>
