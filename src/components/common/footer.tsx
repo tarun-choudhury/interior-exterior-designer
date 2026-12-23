@@ -24,7 +24,7 @@ const Footer = () => {
 
   return (
     <footer className="mt-auto grid gap-1 bg-60-light pt-1 text-60-light md:grid-cols-2 lg:grid-cols-[auto_1fr_auto] [&_:focus-visible]:outline-60-light">
-      <div className="flex flex-col justify-between gap-8 bg-30 px-4 py-12 sm:px-6 md:col-span-2 lg:col-span-1 lg:py-14 lg:pl-[max(2rem,calc(50vw-38rem))] lg:pr-14">
+      <div className="flex flex-col justify-between gap-10 bg-30 px-4 py-12 sm:px-6 md:col-span-2 lg:col-span-1 lg:py-14 lg:pl-[max(2rem,calc(50vw-38rem))] lg:pr-14">
         <Link
           className="font-serif text-6xl font-semibold leading-[0.9] transition-colors hover:text-10 sm:text-7xl xl:text-8xl"
           href="/"
@@ -35,10 +35,8 @@ const Footer = () => {
           <br />
           Designer
         </Link>
-        <p className="max-w-xs text-pretty lg:max-w-72 xl:max-w-sm">
-          Custom furniture, painting, false ceilings and renovation for homes
-          and offices in Kolkata. Over 18 years of made to measure work. Free
-          delivery within a 30 km radius.
+        <p className="max-w-xs text-lg">
+          Custom furniture and interiors in Kolkata for over 18 years.
         </p>
       </div>
       <Reveal className="grid min-h-64" threshold={0.25}>
@@ -51,13 +49,13 @@ const Footer = () => {
       </Reveal>
       <div className="flex flex-col justify-between gap-8 bg-60-dark px-4 py-12 text-lg sm:px-6 lg:py-14 lg:pl-10 lg:pr-[max(2rem,calc(50vw-38rem))]">
         <div className="flex flex-col items-start">
-          <h2 className="mb-2 font-serif text-4xl font-semibold text-10">
+          <h2 className="mb-2 font-serif text-2xl font-semibold text-10 lg:text-3xl">
             Talk to us
           </h2>
           {contact.phones.map((phone) => (
             <a
               key={phone.tel}
-              className="footer-link text-xl font-medium"
+              className="footer-link font-serif text-3xl font-semibold lining-nums"
               href={`tel:${phone.tel}`}
             >
               <span>{phone.display}</span>
@@ -93,7 +91,7 @@ const Footer = () => {
             ))}
         </div>
         <div className="flex flex-col items-start">
-          <h2 className="mb-2 font-serif text-4xl font-semibold text-10">
+          <h2 className="mb-2 font-serif text-2xl font-semibold text-10 lg:text-3xl">
             Visit
           </h2>
           <address className="not-italic">
@@ -115,10 +113,10 @@ const Footer = () => {
         aria-label="Catalogue categories"
         className="bg-30-dark px-4 py-10 sm:px-6 md:col-span-2 lg:col-span-3 lg:px-[max(2rem,calc(50vw-38rem))]"
       >
-        <h2 className="mb-2 font-serif text-4xl font-semibold text-10">
+        <h2 className="mb-2 font-serif text-2xl font-semibold text-10 lg:text-3xl">
           What we make
         </h2>
-        <ul className="grid grid-cols-2 gap-x-6 text-lg sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="grid grid-cols-2 gap-x-6 font-serif text-xl font-semibold sm:grid-cols-3 sm:text-2xl lg:grid-cols-6 lg:text-xl xl:text-2xl">
           {links.map((i) => (
             <li key={i.index}>
               <Link className="footer-link" href={`/catalogue/${i.href}`}>
