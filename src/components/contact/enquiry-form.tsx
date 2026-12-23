@@ -1,26 +1,38 @@
 'use client'
-import { ChangeEvent, FormEvent, useState } from 'react'
+import { ChangeEvent, FormEvent, useRef, useState } from 'react'
 import { toast } from 'react-hot-toast'
 
 import Button from '@/common/button'
 import { siteUrl } from '@/helpers/site'
 import useSendEmail from '@/hooks/use-send-email'
+import isOptionalPhone from '@/utils/is-optional-phone'
 
 const EnquiryForm = () => {
   const { loading, sendEmail } = useSendEmail()
   const [name, setName] = useState<string>('')
   const [email, setEmail] = useState<string>('')
   const [phone, setPhone] = useState<string>('')
+  const [phoneError, setPhoneError] = useState<boolean>(false)
   const [message, setMessage] = useState<string>('')
   const [website, setWebsite] = useState<string>('')
+  const phoneRef = useRef<HTMLInputElement>(null)
+
+  const handlePhoneChange = (value: string) => {
+    setPhone(value)
+    // Only clear the message here, a new one waits until they leave the field
+    if (isOptionalPhone(value)) setPhoneError(false)
+  }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (loading) return
     else if (!name || !email || !message)
       toast.error('Name, email and message are all required')
-    else {
-      // /api/email only takes item fields today, so the enquiry is sent in them
+    else if (!isOptionalPhone(phone)) {
+      setPhoneError(true)
+      phoneRef.current?.focus()
+    } else {
+      // /api/email takes item fields, so the enquiry is sent in them
       const success = await sendEmail({
         from: email,
         subject: `New enquiry from the website: ${name}`,
@@ -28,8 +40,9 @@ const EnquiryForm = () => {
           title: `Enquiry from ${name}`,
           image_url: `${siteUrl}/contact-us`,
           price: 'Not given',
-          desc: `${message}\n\nName: ${name}\nPhone: ${phone || 'Not given'}`
+          desc: `${message}\n\nName: ${name}`
         },
+        phone,
         website
       })
       if (success) {
@@ -76,16 +89,29 @@ const EnquiryForm = () => {
             Phone <span className="font-normal text-30-light">(optional)</span>
           </label>
           <input
+            ref={phoneRef}
+            aria-describedby={phoneError ? 'enquiry-phone-error' : undefined}
+            aria-invalid={phoneError}
             autoComplete="tel"
-            className="form-input"
+            className={`form-input ${phoneError && 'border-30-dark'}`}
             id="enquiry-phone"
             inputMode="tel"
             type="tel"
             value={phone}
+            onBlur={() => setPhoneError(!isOptionalPhone(phone))}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              setPhone(e.target.value)
+              handlePhoneChange(e.target.value)
             }
           />
+          {phoneError && (
+            <p
+              className="text-sm text-30-dark"
+              id="enquiry-phone-error"
+              role="alert"
+            >
+              Enter a valid phone number, like 98765 43210
+            </p>
+          )}
         </div>
       </div>
       <div className="flex flex-col gap-1">
@@ -119,13 +145,16 @@ const EnquiryForm = () => {
           }
         ></textarea>
       </div>
-      <Button
-        loading={loading}
-        onclick={() => {}}
-        text="Send enquiry"
-        type="submit"
-        width={0}
-      />
+      {/* Pressing the button must not leave the phone field, its message would push the button away before the click */}
+      <div onMouseDown={(e) => e.preventDefault()}>
+        <Button
+          loading={loading}
+          onclick={() => {}}
+          text="Send enquiry"
+          type="submit"
+          width={0}
+        />
+      </div>
       {/* Hidden from people, only bots fill it in */}
       <input
         aria-hidden="true"

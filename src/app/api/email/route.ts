@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
 import { createRateLimit, getIp } from '@/helpers/rate-limit'
+import isOptionalPhone from '@/utils/is-optional-phone'
 
 const emailLimit = createRateLimit(5, 60 * 60 * 1000)
 const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -15,14 +16,23 @@ interface EmailBody {
   image_url: string
   price: string
   desc: string
+  phone?: string
   website?: string
 }
 
 export async function POST(request: NextRequest) {
   try {
     const reqBody = await request.json()
-    const { from, subject, title, image_url, price, desc, website }: EmailBody =
-      reqBody
+    const {
+      from,
+      subject,
+      title,
+      image_url,
+      price,
+      desc,
+      phone,
+      website
+    }: EmailBody = reqBody
 
     // Hidden honeypot field, only bots fill it in, so pretend it worked
     if (website)
@@ -54,6 +64,11 @@ export async function POST(request: NextRequest) {
         message: 'Invalid email address',
         success: false
       })
+    else if (!isOptionalPhone(phone))
+      return NextResponse.json({
+        message: 'Invalid phone number',
+        success: false
+      })
 
     const apiKey = process.env.RESEND_API_KEY
     const to = process.env.ORDER_EMAIL_TO || process.env.EMAIL
@@ -71,13 +86,17 @@ export async function POST(request: NextRequest) {
 
     emailLimit.hit(ip)
 
+    // Only the enquiry form sends a phone field, the catalogue popup doesn't ask for one
+    const phoneLine =
+      typeof phone === 'string' ? `\nPhone: ${phone.trim() || 'Not given'}` : ''
+
     const resend = new Resend(apiKey)
     const { error } = await resend.emails.send({
       from: process.env.EMAIL_FROM || defaultFrom,
       to,
       replyTo: from,
       subject: String(subject),
-      text: `Title: ${title}\n\nPrice: ${price}\n\nDescription:\n${desc}\n\nImage: ${image_url}\n\nCustomer Email: ${from}`
+      text: `Title: ${title}\n\nPrice: ${price}\n\nDescription:\n${desc}${phoneLine}\n\nImage: ${image_url}\n\nCustomer Email: ${from}`
     })
     if (error) throw new Error(error.message)
 

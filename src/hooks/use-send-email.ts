@@ -6,7 +6,7 @@ const useSendEmail = () => {
   const [loading, setLoading] = useState(false)
 
   // website is the honeypot field, only bots fill it in
-  const sendEmail = async ({ from, subject, message, website }: any) => {
+  const sendEmail = async ({ from, subject, message, phone, website }: any) => {
     const { title, image_url, price, desc } = message
     setLoading(true)
     try {
@@ -17,6 +17,7 @@ const useSendEmail = () => {
         image_url,
         price,
         desc,
+        phone,
         website
       })
       if (response.data.error) throw new Error(response.data.error)
