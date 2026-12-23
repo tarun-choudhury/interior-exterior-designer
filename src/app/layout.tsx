@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Toaster } from 'react-hot-toast'
 
 import Footer from '@/common/footer'
@@ -23,6 +24,15 @@ const cormorant = Cormorant_Garamond({
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-body'
+})
+// Only the rupee sign of Inter, without it every price downloads the whole 83 KB latin-ext file
+const rupee = localFont({
+  src: '../assets/fonts/inter-rupee.woff2',
+  weight: '100 900',
+  declarations: [{ prop: 'unicode-range', value: 'U+20B9' }],
+  adjustFontFallback: false,
+  preload: false,
+  variable: '--font-rupee'
 })
 
 export const metadata: Metadata = {
@@ -57,7 +67,7 @@ const RootLayout = ({
   return (
     <html lang="en">
       <body
-        className={`${cormorant.variable} ${inter.variable} bg-60-light font-sans text-60-dark`}
+        className={`${cormorant.variable} ${inter.variable} ${rupee.variable} bg-60-light font-sans text-60-dark`}
       >
         <a
           className="sr-only z-50 bg-30 px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

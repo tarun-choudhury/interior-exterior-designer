@@ -106,6 +106,7 @@ const HeroCarousel = () => {
                       fill
                       alt={slide.alt}
                       className="object-cover"
+                      fetchPriority={slide.index === 1 ? 'high' : undefined}
                       preload={slide.index === 1}
                       sizes="(max-width: 640px) max(125vw, 55vh), (max-width: 1024px) max(65vw, 60vh), max(40vw, 67vh)"
                       src={`/hero carousal images/${slide.index}.webp`}

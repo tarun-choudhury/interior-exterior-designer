@@ -9,8 +9,8 @@ const OgImage = () => {
   return new ImageResponse(
     <div
       style={{
-        background: '#f8f8f8',
-        color: '#0d1b1e',
+        background: '#FAF7F2',
+        color: '#2A211C',
         display: 'flex',
         height: '100%',
         padding: 48,
@@ -19,7 +19,7 @@ const OgImage = () => {
     >
       <div
         style={{
-          border: '2px solid #984447',
+          border: '2px solid #8A3A3E',
           display: 'flex',
           flexDirection: 'column',
           height: '100%',
@@ -32,7 +32,7 @@ const OgImage = () => {
           KOLKATA · OVER 18 YEARS OF EXPERIENCE
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <div style={{ color: '#984447', display: 'flex', fontSize: 72 }}>
+          <div style={{ color: '#8A3A3E', display: 'flex', fontSize: 72 }}>
             Interior Exterior Designer
           </div>
           <div style={{ display: 'flex', fontSize: 40 }}>
@@ -41,7 +41,7 @@ const OgImage = () => {
         </div>
         <div
           style={{
-            color: '#717568',
+            color: '#6B5E55',
             display: 'flex',
             fontSize: 28,
             justifyContent: 'space-between'

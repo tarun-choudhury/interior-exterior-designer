@@ -106,7 +106,7 @@ const Lightbox = ({
               fill
               alt={`${title}, photo ${index + 1} of ${count}`}
               className="object-contain"
-              quality={100}
+              quality={90}
               sizes="100vw"
               src={images[index]}
             />

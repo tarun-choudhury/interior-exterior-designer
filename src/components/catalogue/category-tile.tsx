@@ -32,6 +32,7 @@ const CategoryTile = ({
             fill
             alt=""
             className="door-photo object-cover"
+            fetchPriority={first && row === 0 ? 'high' : undefined}
             loading={row === 1 ? 'eager' : undefined}
             preload={row === 0}
             sizes={

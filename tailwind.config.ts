@@ -7,7 +7,13 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: [
+          'var(--font-rupee)',
+          'var(--font-body)',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif'
+        ],
         serif: ['var(--font-display)', 'Georgia', 'ui-serif', 'serif']
       },
       // Warm Gallery palette, split 60-30-10 like before

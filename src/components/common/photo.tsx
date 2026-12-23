@@ -26,6 +26,7 @@ const Photo = ({
         fill
         alt={alt}
         className="object-cover transition-transform duration-300 motion-safe:hover:scale-105"
+        fetchPriority={preload ? 'high' : undefined}
         preload={preload}
         sizes={sizes}
         src={src}
