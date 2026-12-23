@@ -1,40 +1,58 @@
 'use client'
-import { ChangeEvent, FormEvent, useRef, useState } from 'react'
-import { toast } from 'react-hot-toast'
+import { ChangeEvent, FormEvent, useState } from 'react'
 
 import Button from '@/common/button'
+import Field from '@/common/field'
 import { siteUrl } from '@/helpers/site'
 import useSendEmail from '@/hooks/use-send-email'
+import isEmail from '@/utils/is-email'
 import isOptionalPhone from '@/utils/is-optional-phone'
+
+const isFilled = (value: string) => {
+  return value.trim() !== ''
+}
 
 const EnquiryForm = () => {
   const { loading, sendEmail } = useSendEmail()
   const [name, setName] = useState<string>('')
   const [email, setEmail] = useState<string>('')
   const [phone, setPhone] = useState<string>('')
-  const [phoneError, setPhoneError] = useState<boolean>(false)
   const [message, setMessage] = useState<string>('')
   const [website, setWebsite] = useState<string>('')
-  const phoneRef = useRef<HTMLInputElement>(null)
+  const [errors, setErrors] = useState({
+    name: false,
+    phone: false,
+    email: false,
+    message: false
+  })
 
-  const handlePhoneChange = (value: string) => {
-    setPhone(value)
-    // Only clear the message here, a new one waits until they leave the field
-    if (isOptionalPhone(value)) setPhoneError(false)
+  // Moving the focus on submit also blurs a field, so build on the latest errors
+  const setError = (field: keyof typeof errors, invalid: boolean) => {
+    setErrors((prev) => ({ ...prev, [field]: invalid }))
   }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (loading) return
-    else if (!name || !email || !message)
-      toast.error('Name, email and message are all required')
-    else if (!isOptionalPhone(phone)) {
-      setPhoneError(true)
-      phoneRef.current?.focus()
-    } else {
+
+    // In the order the fields are shown, so the first wrong one gets the focus
+    const nextErrors = {
+      name: !isFilled(name),
+      phone: !isOptionalPhone(phone),
+      email: !isEmail(email),
+      message: !isFilled(message)
+    }
+    const wrong = Object.entries(nextErrors).find(([, invalid]) => invalid)
+    setErrors(nextErrors)
+
+    if (wrong)
+      e.currentTarget
+        .querySelector<HTMLElement>(`#enquiry-${wrong[0]}`)
+        ?.focus()
+    else {
       // /api/email takes item fields, so the enquiry is sent in them
       const success = await sendEmail({
-        from: email,
+        from: email.trim(),
         subject: `New enquiry from the website: ${name}`,
         message: {
           title: `Enquiry from ${name}`,
@@ -55,6 +73,7 @@ const EnquiryForm = () => {
 
   return (
     <form
+      noValidate
       aria-labelledby="enquiry-title"
       className="flex flex-col gap-5 border border-60 bg-white p-6 sm:p-8"
       onSubmit={handleSubmit}
@@ -68,84 +87,57 @@ const EnquiryForm = () => {
         </p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium" htmlFor="enquiry-name">
-            Name
-          </label>
-          <input
-            required
-            autoComplete="name"
-            className="form-input"
-            id="enquiry-name"
-            type="text"
-            value={name}
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              setName(e.target.value)
-            }
-          />
-        </div>
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium" htmlFor="enquiry-phone">
-            Phone <span className="font-normal text-30-light">(optional)</span>
-          </label>
-          <input
-            ref={phoneRef}
-            aria-describedby={phoneError ? 'enquiry-phone-error' : undefined}
-            aria-invalid={phoneError}
-            autoComplete="tel"
-            className={`form-input ${phoneError && 'border-30-dark'}`}
-            id="enquiry-phone"
-            inputMode="tel"
-            type="tel"
-            value={phone}
-            onBlur={() => setPhoneError(!isOptionalPhone(phone))}
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              handlePhoneChange(e.target.value)
-            }
-          />
-          {phoneError && (
-            <p
-              className="text-sm text-30-dark"
-              id="enquiry-phone-error"
-              role="alert"
-            >
-              Enter a valid phone number, like 90079 92282
-            </p>
-          )}
-        </div>
-      </div>
-      <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium" htmlFor="enquiry-from">
-          Email
-        </label>
-        <input
-          required
-          autoComplete="email"
-          className="form-input"
-          id="enquiry-from"
-          type="email"
-          value={email}
-          onChange={(e: ChangeEvent<HTMLInputElement>) =>
-            setEmail(e.target.value)
-          }
+        <Field
+          autoComplete="name"
+          error="Enter your name"
+          id="enquiry-name"
+          invalid={errors.name}
+          isValid={isFilled}
+          label="Name"
+          setInvalid={(invalid) => setError('name', invalid)}
+          setValue={setName}
+          type="text"
+          value={name}
+        />
+        <Field
+          optional
+          autoComplete="tel"
+          error="Enter a valid phone number, like 90079 92282"
+          id="enquiry-phone"
+          invalid={errors.phone}
+          isValid={isOptionalPhone}
+          label="Phone"
+          setInvalid={(invalid) => setError('phone', invalid)}
+          setValue={setPhone}
+          type="tel"
+          value={phone}
         />
       </div>
-      <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium" htmlFor="enquiry-message">
-          Message
-        </label>
-        <textarea
-          required
-          className="form-input min-h-32 resize-y"
-          id="enquiry-message"
-          placeholder="Which room, rough size, and anything you have in mind"
-          value={message}
-          onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
-            setMessage(e.target.value)
-          }
-        ></textarea>
-      </div>
-      {/* Pressing the button must not leave the phone field, its message would push the button away before the click */}
+      <Field
+        autoComplete="email"
+        error="Enter a valid email address, like name@example.com"
+        id="enquiry-email"
+        invalid={errors.email}
+        isValid={isEmail}
+        label="Email"
+        setInvalid={(invalid) => setError('email', invalid)}
+        setValue={setEmail}
+        type="email"
+        value={email}
+      />
+      <Field
+        error="Enter your message"
+        id="enquiry-message"
+        invalid={errors.message}
+        isValid={isFilled}
+        label="Message"
+        placeholder="Which room, rough size, and anything you have in mind"
+        setInvalid={(invalid) => setError('message', invalid)}
+        setValue={setMessage}
+        type="textarea"
+        value={message}
+      />
+      {/* Pressing the button must not leave a field, its message would push the button away before the click */}
       <div onMouseDown={(e) => e.preventDefault()}>
         <Button
           loading={loading}

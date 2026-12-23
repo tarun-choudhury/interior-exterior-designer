@@ -1,7 +1,9 @@
-import { ChangeEvent, FormEvent, useEffect, useRef } from 'react'
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react'
 
 import XClose from '@/assets/svg/x-close'
 import Button from '@/common/button'
+import Field from '@/common/field'
+import isEmail from '@/utils/is-email'
 
 interface EmailPopupProps {
   popup: boolean
@@ -31,6 +33,7 @@ const EmailPopup = ({
   handleChangeEmail
 }: EmailPopupProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const [invalid, setInvalid] = useState(false)
 
   // A modal dialog keeps Tab inside it, focus goes back to the enquiry button on close
   useEffect(() => {
@@ -47,7 +50,10 @@ const EmailPopup = ({
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    handleClick()
+    if (userEmail === '' && !isEmail(email)) {
+      setInvalid(true)
+      e.currentTarget.querySelector<HTMLElement>('#enquiry-email')?.focus()
+    } else handleClick()
   }
 
   return (
@@ -62,7 +68,16 @@ const EmailPopup = ({
             setPopup(false)
           }}
         >
-          <form className="flex flex-col gap-5 p-6" onSubmit={handleSubmit}>
+          <form
+            noValidate
+            className="flex flex-col gap-5 p-6"
+            onMouseDown={(e) => {
+              // Pressing a button must not leave the field, its message would move the button away before the click
+              if ((e.target as HTMLElement).closest('button'))
+                e.preventDefault()
+            }}
+            onSubmit={handleSubmit}
+          >
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <h2
@@ -86,26 +101,20 @@ const EmailPopup = ({
             </div>
 
             {userEmail === '' ? (
-              <div className="flex flex-col gap-1">
-                <label className="text-sm font-medium" htmlFor="enquiry-email">
-                  Your email
-                </label>
-                <input
-                  required
-                  autoComplete="email"
-                  className="form-input"
-                  id="enquiry-email"
-                  placeholder="you@example.com"
-                  type="email"
-                  value={email}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    setEmail(e.target.value)
-                  }
-                />
-                <p className="text-sm text-30-light">
-                  We&apos;ll reply to this address about the design.
-                </p>
-              </div>
+              <Field
+                autoComplete="email"
+                error="Enter a valid email address, like name@example.com"
+                hint="We'll reply to this address about the design."
+                id="enquiry-email"
+                invalid={invalid}
+                isValid={isEmail}
+                label="Your email"
+                placeholder="you@example.com"
+                setInvalid={setInvalid}
+                setValue={setEmail}
+                type="email"
+                value={email}
+              />
             ) : (
               <div className="flex flex-col gap-1">
                 <p className="text-sm text-30-light">

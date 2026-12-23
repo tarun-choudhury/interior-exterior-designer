@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
 import { createRateLimit, getIp } from '@/helpers/rate-limit'
+import isEmail from '@/utils/is-email'
 import isOptionalPhone from '@/utils/is-optional-phone'
 
 const emailLimit = createRateLimit(5, 60 * 60 * 1000)
-const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // Resend's shared test sender, it only delivers to the Resend account's own address
 const defaultFrom = 'Interior Exterior Designer <onboarding@resend.dev>'
 
@@ -55,11 +55,7 @@ export async function POST(request: NextRequest) {
           'Email, subject, title, image_url, price, and description are all required',
         success: false
       })
-    else if (
-      typeof from !== 'string' ||
-      from.length > 254 ||
-      !emailFormat.test(from)
-    )
+    else if (!isEmail(from))
       return NextResponse.json({
         message: 'Invalid email address',
         success: false
@@ -94,7 +90,7 @@ export async function POST(request: NextRequest) {
     const { error } = await resend.emails.send({
       from: process.env.EMAIL_FROM || defaultFrom,
       to,
-      replyTo: from,
+      replyTo: from.trim(),
       subject: String(subject),
       text: `Title: ${title}\n\nPrice: ${price}\n\nDescription:\n${desc}${phoneLine}\n\nImage: ${image_url}\n\nCustomer Email: ${from}`
     })

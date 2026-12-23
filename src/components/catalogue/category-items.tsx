@@ -1,7 +1,6 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
-import { toast } from 'react-hot-toast'
 
 import Aside from '@/components/catalogue/aside'
 import EmailPopup from '@/components/catalogue/email-popup'
@@ -52,20 +51,19 @@ const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
   )
 
   const handleClick = async () => {
-    const from = userEmail === '' ? email : userEmail
+    // The popup only submits an address that passes isEmail
+    const from = userEmail === '' ? email.trim() : userEmail
     if (emailLoading) return
-    else if (from === '') toast.error('Email is required')
-    else {
-      const success = await sendEmail({
-        from,
-        subject: `New enquiry from the website: ${selectedItem.title}`,
-        message: selectedItem,
-        website
-      })
-      if (success) {
-        setUserEmail(from)
-        setPopup(false)
-      }
+
+    const success = await sendEmail({
+      from,
+      subject: `New enquiry from the website: ${selectedItem.title}`,
+      message: selectedItem,
+      website
+    })
+    if (success) {
+      setUserEmail(from)
+      setPopup(false)
     }
   }
 
