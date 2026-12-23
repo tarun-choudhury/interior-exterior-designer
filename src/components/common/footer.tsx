@@ -1,9 +1,11 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { default as data } from '@/assets/json/about-us.json'
 import jsonData from '@/assets/json/links.json'
 import WhatsappIcon from '@/assets/svg/whatsapp-icon'
+
+import Photo from './photo'
+import Reveal from './reveal'
 
 const Footer = () => {
   const links = jsonData.links
@@ -37,18 +39,17 @@ const Footer = () => {
           Custom furniture and interiors in Kolkata for over 18 years.
         </p>
       </div>
-      <div className="relative min-h-64">
-        <Image
-          fill
+      <Reveal className="grid min-h-64" threshold={0.25}>
+        <Photo
           alt="Bedroom with a panelled headboard and a claret cushion"
-          className="object-cover"
+          entrance="settle"
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 36vw"
           src="/hero carousal images/2.webp"
         />
-      </div>
-      <div className="flex flex-col justify-between gap-8 bg-60-dark px-4 py-12 text-lg sm:px-6 lg:py-14 lg:pl-10 lg:pr-[max(2rem,calc(50vw-38rem))]">
+      </Reveal>
+      <div className="flex flex-col justify-between gap-12 bg-60-dark px-4 py-12 text-lg sm:px-6 lg:py-14 lg:pl-10 lg:pr-[max(2rem,calc(50vw-38rem))]">
         <div className="flex flex-col items-start">
-          <h2 className="mb-2 font-serif text-2xl font-semibold text-10 lg:text-3xl">
+          <h2 className="mb-8 font-serif text-2xl font-semibold text-10 lg:text-3xl">
             Talk to us
           </h2>
           {contact.phones.map((phone) => (
@@ -61,7 +62,7 @@ const Footer = () => {
             </a>
           ))}
           <a
-            className="footer-link max-md:text-[clamp(0.95rem,4.6vw,1.125rem)]"
+            className="footer-link mt-2 max-md:text-[clamp(0.95rem,4.6vw,1.125rem)]"
             href={`mailto:${contact.email}`}
           >
             <span>{contact.email}</span>
@@ -90,16 +91,16 @@ const Footer = () => {
             ))}
         </div>
         <div className="flex flex-col items-start">
-          <h2 className="mb-2 font-serif text-2xl font-semibold text-10 lg:text-3xl">
+          <h2 className="mb-8 font-serif text-2xl font-semibold text-10 lg:text-3xl">
             Visit
           </h2>
-          <address className="not-italic">
+          <address className="pt-1 not-italic">
             {contact.address.map((line) => (
               <p key={line}>{line}</p>
             ))}
           </address>
           <a
-            className="footer-link"
+            className="footer-link mt-2"
             href={contact.directions}
             rel="noopener noreferrer"
             target="_blank"
@@ -112,7 +113,7 @@ const Footer = () => {
         aria-label="Catalogue categories"
         className="bg-30-dark px-4 py-10 sm:px-6 md:col-span-2 lg:col-span-3 lg:px-[max(2rem,calc(50vw-38rem))]"
       >
-        <h2 className="mb-2 font-serif text-2xl font-semibold text-10 lg:text-3xl">
+        <h2 className="mb-8 font-serif text-2xl font-semibold text-10 lg:text-3xl">
           What we make
         </h2>
         <ul className="grid grid-cols-2 gap-x-6 font-serif text-xl font-semibold sm:grid-cols-3 sm:text-2xl lg:grid-cols-6 lg:text-xl xl:text-2xl">

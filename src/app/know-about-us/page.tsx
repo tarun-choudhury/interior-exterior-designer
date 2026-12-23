@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { default as data } from '@/assets/json/about-us.json'
@@ -7,6 +6,7 @@ import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import ClientLogo from '@/common/client-logo'
 import LinkButton from '@/common/link-button'
 import MapFrame from '@/common/map-frame'
+import Photo from '@/common/photo'
 import ProcessSteps from '@/common/process-steps'
 import Reveal from '@/common/reveal'
 import { pageMetadata } from '@/helpers/site'
@@ -55,16 +55,14 @@ const AboutUs = () => {
             </div>
           </dl>
         </div>
-        <div className="relative aspect-[4/3] max-lg:order-first sm:aspect-[2/1] lg:aspect-auto">
-          <Image
-            fill
-            preload
-            alt="Wood panelled bedroom with a four poster bed"
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            src="/hero carousal images/10.webp"
-          />
-        </div>
+        <Photo
+          preload
+          alt="Wood panelled bedroom with a four poster bed"
+          className="aspect-[4/3] max-lg:order-first sm:aspect-[2/1] lg:aspect-auto"
+          entrance="load"
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          src="/hero carousal images/10.webp"
+        />
       </section>
 
       {/* This is Our Expertise section */}
@@ -101,35 +99,32 @@ const AboutUs = () => {
       </section>
 
       {/* Photos between the sections */}
-      <div className="mx-auto grid max-w-site grid-cols-2 gap-4 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8">
-        <div className="relative aspect-[4/3]">
-          <Image
-            fill
-            alt="Living room design"
-            className="object-cover"
-            sizes="(max-width: 1024px) 50vw, 33vw"
-            src="/catalogue images/Living Room.webp"
-          />
-        </div>
-        <div className="relative aspect-[4/3]">
-          <Image
-            fill
-            alt="Door panelling design"
-            className="object-cover"
-            sizes="(max-width: 1024px) 50vw, 33vw"
-            src="/catalogue images/Door Panelling.webp"
-          />
-        </div>
-        <div className="relative col-span-2 aspect-[2/1] lg:col-span-1 lg:aspect-[4/3]">
-          <Image
-            fill
-            alt="False ceiling design"
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 33vw"
-            src="/catalogue images/False Ceiling.webp"
-          />
-        </div>
-      </div>
+      <Reveal
+        className="mx-auto grid max-w-site grid-cols-2 gap-4 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8"
+        threshold={0.25}
+      >
+        <Photo
+          alt="Living room design"
+          className="aspect-[4/3]"
+          entrance="open"
+          sizes="(max-width: 1024px) 50vw, 33vw"
+          src="/catalogue images/Living Room.webp"
+        />
+        <Photo
+          alt="Door panelling design"
+          className="aspect-[4/3]"
+          entrance="open"
+          sizes="(max-width: 1024px) 50vw, 33vw"
+          src="/catalogue images/Door Panelling.webp"
+        />
+        <Photo
+          alt="False ceiling design"
+          className="col-span-2 aspect-[2/1] lg:col-span-1 lg:aspect-[4/3]"
+          entrance="open"
+          sizes="(max-width: 1024px) 100vw, 33vw"
+          src="/catalogue images/False Ceiling.webp"
+        />
+      </Reveal>
 
       {/* This is Our Process section */}
       <section
@@ -218,7 +213,7 @@ const AboutUs = () => {
             </h2>
             <p className="text-lg">{data.ourLocation.desc}</p>
             <p className="text-30-light">{data.whyChooseUs.desc}</p>
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
               <LinkButton
                 external
                 href={whatsappLink()}

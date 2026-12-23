@@ -4,9 +4,10 @@ import { ReactNode, useEffect, useRef } from 'react'
 interface RevealProps {
   children: ReactNode
   className?: string
+  threshold?: number
 }
 
-const Reveal = ({ children, className }: RevealProps) => {
+const Reveal = ({ children, className, threshold = 0 }: RevealProps) => {
   const ref = useRef<HTMLDivElement>(null)
 
   // Everything is visible by default, only items still below the screen are hidden until they scroll in
@@ -27,7 +28,7 @@ const Reveal = ({ children, className }: RevealProps) => {
             observer.unobserve(item)
           })
       },
-      { rootMargin: '0px 0px -10% 0px' }
+      { rootMargin: '0px 0px -10% 0px', threshold }
     )
 
     ref.current
@@ -40,7 +41,7 @@ const Reveal = ({ children, className }: RevealProps) => {
     return () => {
       observer.disconnect()
     }
-  }, [])
+  }, [threshold])
 
   return (
     <div ref={ref} className={className}>

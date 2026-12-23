@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 
 import { default as data } from '@/assets/json/about-us.json'
 import MailIcon from '@/assets/svg/mail-icon'
@@ -8,6 +7,8 @@ import PhoneIcon from '@/assets/svg/phone-icon'
 import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import LinkButton from '@/common/link-button'
 import MapFrame from '@/common/map-frame'
+import Photo from '@/common/photo'
+import Reveal from '@/common/reveal'
 import EnquiryForm from '@/components/contact/enquiry-form'
 import { pageMetadata } from '@/helpers/site'
 import whatsappLink from '@/utils/whatsapp-link'
@@ -100,15 +101,14 @@ const ContactUs = () => {
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-5">
-        <div className="relative hidden min-h-80 lg:col-span-2 lg:block">
-          <Image
-            fill
+        <Reveal className="hidden lg:col-span-2 lg:grid" threshold={0.25}>
+          <Photo
             alt="Living room with wood panelled wall and grey sofa"
-            className="object-cover"
+            entrance="open"
             sizes="40vw"
             src="/other images/contact-us.webp"
           />
-        </div>
+        </Reveal>
         <MapFrame className="lg:col-span-3" />
       </div>
     </div>

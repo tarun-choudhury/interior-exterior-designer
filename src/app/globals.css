@@ -14,6 +14,32 @@
   initial-value: 0px;
 }
 
+/* How much of the name in the nav has been measured, from 0 to 1 */
+@property --measured {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes brand-measure {
+  30%,
+  65% {
+    --measured: 1;
+  }
+}
+@keyframes photo-open {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes photo-settle {
+  from {
+    scale: 1.1;
+  }
+}
 @keyframes reveal-rise {
   from {
     opacity: 0;
@@ -138,6 +164,82 @@
     animation: reveal-fade 600ms ease-out 1300ms backwards;
   }
 
+  /* Photos open from the middle like a pair of doors while the picture settles, the zoom on hover uses transform so both can run together */
+  .photo-open[data-reveal='shown'] {
+    animation: photo-open 900ms cubic-bezier(0.22, 1, 0.36, 1)
+      calc(var(--reveal-delay, 0ms) * 2) backwards;
+  }
+  .photo-open[data-reveal='shown'] > img {
+    animation: photo-settle 1200ms cubic-bezier(0.22, 1, 0.36, 1)
+      calc(var(--reveal-delay, 0ms) * 2) backwards;
+  }
+  .photo-load > img {
+    animation: photo-settle 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* The footer photo is never hidden, it only settles */
+  .photo-settle[data-reveal='waiting'] {
+    opacity: 1;
+  }
+  .photo-settle[data-reveal='waiting'] > img {
+    scale: 1.1;
+  }
+  .photo-settle[data-reveal='shown'] {
+    animation: none;
+  }
+  .photo-settle[data-reveal='shown'] > img {
+    animation: photo-settle 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* The name in the nav, claret follows the moving tick across the letters */
+  .brand {
+    transition: --measured 420ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .brand-name {
+      color: transparent;
+      background: linear-gradient(
+          90deg,
+          theme('colors.30.DEFAULT') 50%,
+          theme('colors.60.dark') 50%
+        )
+        calc((1 - var(--measured)) * 100%) 0 / 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+  .brand-measure {
+    opacity: min(1, var(--measured) * 20);
+  }
+  .brand-line {
+    transform: scaleX(var(--measured));
+    transform-origin: left;
+  }
+  .brand-tick {
+    transform: translateX(calc((var(--measured) - 1) * 100%));
+  }
+  .brand:focus-visible {
+    --measured: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .brand:hover {
+      --measured: 1;
+    }
+  }
+  /* Phones have no hover, so it plays once when the site opens */
+  @media (hover: none) {
+    .brand {
+      animation: brand-measure 1600ms cubic-bezier(0.65, 0, 0.35, 1) 600ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand {
+      animation: none;
+    }
+    .brand-measure {
+      display: none;
+    }
+  }
+
   /* Our expertise, a sheet unrolls from the claret rule */
   .unroll {
     @apply relative isolate pt-5;
@@ -157,12 +259,12 @@
 
   /* How we work, claret travels along the line to the hovered step */
   .step-line::after {
-    @apply absolute inset-0 origin-top scale-y-0 bg-30 transition-transform duration-300 lg:origin-left lg:scale-x-0 lg:scale-y-100;
+    @apply absolute inset-0 origin-top scale-y-0 bg-30 transition-transform duration-200 lg:origin-left lg:scale-x-0 lg:scale-y-100;
     content: '';
   }
   .step-number,
   .step-title {
-    @apply transition-colors duration-300;
+    @apply transition-colors duration-200;
   }
   .step[data-reveal='shown'] .step-line {
     animation: reveal-line 600ms ease-out calc(var(--reveal-delay, 0ms) + 300ms)
@@ -199,15 +301,18 @@
     .step:hover .step-number,
     .step:has(~ .step:hover) .step-number {
       @apply bg-30 text-white;
-      transition-delay: calc(var(--step) * 120ms);
+      transition-duration: 140ms;
+      transition-delay: calc(var(--step) * 80ms);
     }
     .step:hover .step-title {
       @apply text-30;
-      transition-delay: calc(var(--step) * 120ms);
+      transition-duration: 140ms;
+      transition-delay: calc(var(--step) * 80ms);
     }
     .step:has(~ .step:hover) .step-line::after {
       transform: none;
-      transition-delay: calc(var(--step) * 120ms);
+      transition-duration: 140ms;
+      transition-delay: calc(var(--step) * 80ms);
     }
     .corners:hover::before {
       background-size:

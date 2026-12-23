@@ -38,7 +38,7 @@ const LinkButton = ({
   return (
     <div className={`inline-block pb-1 pr-1 ${full && 'w-full'}`}>
       <Link
-        className="group relative block min-h-12"
+        className="group/button relative block min-h-12"
         href={href}
         rel={rel}
         target={target}
@@ -47,7 +47,7 @@ const LinkButton = ({
           aria-hidden="true"
           className="absolute inset-0 translate-x-1 translate-y-1 border border-60-dark"
         ></span>
-        <span className="relative flex min-h-12 w-full items-center justify-center gap-2 bg-30 px-6 py-2 text-base font-medium text-white transition-all group-hover:bg-30-dark group-active:translate-x-1 group-active:translate-y-1 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:translate-y-1">
+        <span className="relative flex min-h-12 w-full items-center justify-center gap-2 bg-30 px-6 py-2 text-base font-medium text-white transition-all group-hover/button:bg-30-dark group-active/button:translate-x-1 group-active/button:translate-y-1 motion-safe:group-hover/button:translate-x-1 motion-safe:group-hover/button:translate-y-1">
           {icon}
           {text}
         </span>

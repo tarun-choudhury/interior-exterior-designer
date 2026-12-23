@@ -10,6 +10,7 @@ import useGetSession from '@/hooks/use-get-session'
 import useLogout from '@/hooks/use-logout'
 import whatsappLink from '@/utils/whatsapp-link'
 
+import Brand from './brand'
 import Button from './button'
 
 const Nav = () => {
@@ -69,15 +70,11 @@ const Nav = () => {
         aria-label="Main"
         className="mx-auto flex h-full max-w-site items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        <Link
-          className="font-serif text-xl font-semibold text-60-dark transition-colors hover:text-30 sm:text-2xl"
-          href="/"
-          onClick={() => {
+        <Brand
+          onclick={() => {
             setOpen(false)
           }}
-        >
-          Interior Exterior Designer
-        </Link>
+        />
 
         <div className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
