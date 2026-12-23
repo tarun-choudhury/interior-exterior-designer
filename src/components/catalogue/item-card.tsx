@@ -36,9 +36,9 @@ const ItemCard = ({
   const [showMore, setShowMore] = useState(false)
   const [showLink, setShowLink] = useState(false)
   const priceText = formatPrice(price)
-  const pageUrl = `${siteUrl}/catalogue/${category}#item-${_id}`
+  const pagePath = `/catalogue/${category}#item-${_id}`
   const priceNote = price === null || price === '' ? '' : ` (${priceText})`
-  const message = `Hi, I'm interested in "${title}"${priceNote} from your catalogue: ${pageUrl}`
+  const message = `Hi, I'm interested in "${title}"${priceNote} from your catalogue: ${siteUrl}${pagePath}`
 
   useEffect(() => {
     if (descRef.current) {
@@ -114,8 +114,9 @@ const ItemCard = ({
               setSelectedItem({
                 title,
                 image_url: images[0],
-                price: priceText,
-                desc: `${desc || title}\n\nPage: ${pageUrl}`
+                price,
+                desc,
+                page: pagePath
               })
               setPopup(true)
             }}

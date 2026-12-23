@@ -3,7 +3,6 @@ import { ChangeEvent, FormEvent, useState } from 'react'
 
 import Button from '@/common/button'
 import Field from '@/common/field'
-import { siteUrl } from '@/helpers/site'
 import useSendEmail from '@/hooks/use-send-email'
 import isEmail from '@/utils/is-email'
 import isOptionalPhone from '@/utils/is-optional-phone'
@@ -50,17 +49,12 @@ const EnquiryForm = () => {
         .querySelector<HTMLElement>(`#enquiry-${wrong[0]}`)
         ?.focus()
     else {
-      // /api/email takes item fields, so the enquiry is sent in them
       const success = await sendEmail({
         from: email.trim(),
-        subject: `New enquiry from the website: ${name}`,
-        message: {
-          title: `Enquiry from ${name}`,
-          image_url: `${siteUrl}/contact-us`,
-          price: 'Not given',
-          desc: `${message}\n\nName: ${name}`
-        },
+        name,
+        message,
         phone,
+        page: '/contact-us',
         website
       })
       if (success) {

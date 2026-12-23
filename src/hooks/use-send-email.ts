@@ -5,21 +5,11 @@ import { toast } from 'react-hot-toast'
 const useSendEmail = () => {
   const [loading, setLoading] = useState(false)
 
-  // website is the honeypot field, only bots fill it in
-  const sendEmail = async ({ from, subject, message, phone, website }: any) => {
-    const { title, image_url, price, desc } = message
+  // The route tells a contact enquiry from a catalogue one by its fields, website is the honeypot
+  const sendEmail = async (data: any) => {
     setLoading(true)
     try {
-      const response = await axios.post('/api/email', {
-        from,
-        subject,
-        title,
-        image_url,
-        price,
-        desc,
-        phone,
-        website
-      })
+      const response = await axios.post('/api/email', data)
       if (response.data.error) throw new Error(response.data.error)
       if (response.data.success !== true) throw new Error(response.data.message)
       toast.success('Enquiry sent, we will get back to you soon')

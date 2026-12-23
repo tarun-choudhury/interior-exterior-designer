@@ -71,7 +71,9 @@ Copy `.env.example` to `.env.local`. Every variable the code reads:
 
 `/api/email` sends order and enquiry emails to the business through
 [Resend](https://resend.com). The customer's address is the reply-to, so
-replying from the inbox goes straight to them.
+replying from the inbox goes straight to them. `src/helpers/enquiry-email.ts`
+builds the email, as HTML and plain text. An item's photo is only shown when it
+is one of our own uploads, so `CLOUDINARY_URL` has to be set.
 
 1. Create a free Resend account with the business owner's email address.
 2. Make an API key at resend.com/api-keys with Sending access, and set it as

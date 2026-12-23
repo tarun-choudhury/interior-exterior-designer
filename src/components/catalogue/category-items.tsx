@@ -42,7 +42,8 @@ const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
     title: '',
     image_url: '',
     price: '',
-    desc: ''
+    desc: '',
+    page: ''
   })
   const { email: userEmail, setEmail: setUserEmail }: any = useUserEmailState()
 
@@ -56,9 +57,8 @@ const CategoryItems = ({ title, category, items }: CategoryItemsProps) => {
     if (emailLoading) return
 
     const success = await sendEmail({
+      ...selectedItem,
       from,
-      subject: `New enquiry from the website: ${selectedItem.title}`,
-      message: selectedItem,
       website
     })
     if (success) {

@@ -1,41 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
+import enquiryEmail from '@/helpers/enquiry-email'
 import { createRateLimit, getIp } from '@/helpers/rate-limit'
-import isEmail from '@/utils/is-email'
-import isOptionalPhone from '@/utils/is-optional-phone'
+import readEnquiry from '@/helpers/read-enquiry'
 
 const emailLimit = createRateLimit(5, 60 * 60 * 1000)
 // Resend's shared test sender, it only delivers to the Resend account's own address
 const defaultFrom = 'Interior Exterior Designer <onboarding@resend.dev>'
 
-interface EmailBody {
-  from: string
-  subject: string
-  title: string
-  image_url: string
-  price: string
-  desc: string
-  phone?: string
-  website?: string
-}
-
 export async function POST(request: NextRequest) {
   try {
     const reqBody = await request.json()
-    const {
-      from,
-      subject,
-      title,
-      image_url,
-      price,
-      desc,
-      phone,
-      website
-    }: EmailBody = reqBody
 
     // Hidden honeypot field, only bots fill it in, so pretend it worked
-    if (website)
+    if (reqBody.website)
       return NextResponse.json({
         message: 'Order placed successfully',
         success: true
@@ -49,22 +28,9 @@ export async function POST(request: NextRequest) {
         { status: 429 }
       )
 
-    if (!from || !subject || !title || !image_url || !price || !desc)
-      return NextResponse.json({
-        message:
-          'Email, subject, title, image_url, price, and description are all required',
-        success: false
-      })
-    else if (!isEmail(from))
-      return NextResponse.json({
-        message: 'Invalid email address',
-        success: false
-      })
-    else if (!isOptionalPhone(phone))
-      return NextResponse.json({
-        message: 'Invalid phone number',
-        success: false
-      })
+    const { enquiry, message } = readEnquiry(reqBody)
+
+    if (!enquiry) return NextResponse.json({ message, success: false })
 
     const apiKey = process.env.RESEND_API_KEY
     const to = process.env.ORDER_EMAIL_TO || process.env.EMAIL
@@ -82,17 +48,12 @@ export async function POST(request: NextRequest) {
 
     emailLimit.hit(ip)
 
-    // Only the enquiry form sends a phone field, the catalogue popup doesn't ask for one
-    const phoneLine =
-      typeof phone === 'string' ? `\nPhone: ${phone.trim() || 'Not given'}` : ''
-
     const resend = new Resend(apiKey)
     const { error } = await resend.emails.send({
       from: process.env.EMAIL_FROM || defaultFrom,
       to,
-      replyTo: from.trim(),
-      subject: String(subject),
-      text: `Title: ${title}\n\nPrice: ${price}\n\nDescription:\n${desc}${phoneLine}\n\nImage: ${image_url}\n\nCustomer Email: ${from}`
+      replyTo: enquiry.from,
+      ...enquiryEmail(enquiry)
     })
     if (error) throw new Error(error.message)
 
