@@ -4,6 +4,8 @@ import { usePathname } from 'next/navigation'
 import WhatsappIcon from '@/assets/svg/whatsapp-icon'
 import whatsappLink from '@/utils/whatsapp-link'
 
+import LinkButton from './link-button'
+
 const WhatsappButton = () => {
   const pathname = usePathname()
   const adminPaths = ['/login', '/create-items', '/delete-items', '/edit-item']
@@ -12,15 +14,21 @@ const WhatsappButton = () => {
   if (isAdminPath) return null
 
   return (
-    <a
-      className="fixed bottom-4 right-4 z-20 flex min-h-12 items-center gap-2 bg-30 px-4 text-base font-medium text-white shadow-lg ring-1 ring-white/40 transition-colors hover:bg-30-dark md:hidden [body:has(dialog[open])_&]:invisible"
-      href={whatsappLink()}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      <WhatsappIcon className="size-5" />
-      WhatsApp us
-    </a>
+    <div className="fixed bottom-3 right-4 z-20 flex md:hidden [body:has(dialog[open])_&]:invisible">
+      {/* Fills the gap behind the offset rule, so the rule reads over photos and the claret footer */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 left-1 top-1 bg-60-light shadow-lg"
+      ></span>
+      <LinkButton
+        compact
+        external
+        href={whatsappLink()}
+        icon={<WhatsappIcon className="size-5" />}
+        text="WhatsApp us"
+        variant="primary"
+      />
+    </div>
   )
 }
 

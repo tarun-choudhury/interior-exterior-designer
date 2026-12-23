@@ -12,6 +12,7 @@ import whatsappLink from '@/utils/whatsapp-link'
 
 import Brand from './brand'
 import Button from './button'
+import LinkButton from './link-button'
 
 const Nav = () => {
   const pathname = usePathname()
@@ -96,15 +97,14 @@ const Nav = () => {
               width={0}
             />
           ) : (
-            <a
-              className="inline-flex min-h-10 items-center gap-2 bg-30 px-4 text-sm font-medium text-white transition-colors hover:bg-30-dark"
+            <LinkButton
+              compact
+              external
               href={whatsappLink()}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <WhatsappIcon className="size-4" />
-              WhatsApp us
-            </a>
+              icon={<WhatsappIcon className="size-4" />}
+              text="WhatsApp us"
+              variant="primary"
+            />
           )}
         </div>
 
@@ -154,15 +154,14 @@ const Nav = () => {
               width={0}
             />
           ) : (
-            <a
-              className="flex min-h-12 w-full items-center justify-center gap-2 bg-30 px-4 text-base font-medium text-white transition-colors hover:bg-30-dark"
+            <LinkButton
+              external
+              full
               href={whatsappLink()}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <WhatsappIcon className="size-5" />
-              WhatsApp us
-            </a>
+              icon={<WhatsappIcon className="size-5" />}
+              text="WhatsApp us"
+              variant="primary"
+            />
           )}
         </div>
       </div>

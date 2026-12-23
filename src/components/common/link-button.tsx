@@ -8,6 +8,7 @@ interface LinkButtonProps {
   icon?: ReactNode
   external?: boolean
   full?: boolean
+  compact?: boolean
 }
 
 // Looks like the common Button, which renders a <button> and can't sit inside a link
@@ -17,7 +18,8 @@ const LinkButton = ({
   variant,
   icon,
   external,
-  full
+  full,
+  compact
 }: LinkButtonProps) => {
   const target = external ? '_blank' : undefined
   const rel = external ? 'noopener noreferrer' : undefined
@@ -36,9 +38,11 @@ const LinkButton = ({
     )
 
   return (
-    <div className={`inline-block pb-1 pr-1 ${full && 'w-full'}`}>
+    <div
+      className={`inline-block pb-1 pr-1 ${compact && 'lg:pt-1'} ${full && 'w-full'}`}
+    >
       <Link
-        className="group/button relative block min-h-12"
+        className="group/button relative block"
         href={href}
         rel={rel}
         target={target}
@@ -47,7 +51,9 @@ const LinkButton = ({
           aria-hidden="true"
           className="absolute inset-0 translate-x-1 translate-y-1 border border-60-dark"
         ></span>
-        <span className="relative flex min-h-12 w-full items-center justify-center gap-2 bg-30 px-6 py-2 text-base font-medium text-white transition-all group-hover/button:bg-30-dark group-active/button:translate-x-1 group-active/button:translate-y-1 motion-safe:group-hover/button:translate-x-1 motion-safe:group-hover/button:translate-y-1">
+        <span
+          className={`${compact ? 'px-4 lg:min-h-10 lg:text-sm' : 'px-6'} relative flex min-h-12 w-full items-center justify-center gap-2 bg-30 py-2 text-base font-medium text-white transition-all group-hover/button:bg-30-dark group-active/button:translate-x-1 group-active/button:translate-y-1 motion-safe:group-hover/button:translate-x-1 motion-safe:group-hover/button:translate-y-1`}
+        >
           {icon}
           {text}
         </span>
